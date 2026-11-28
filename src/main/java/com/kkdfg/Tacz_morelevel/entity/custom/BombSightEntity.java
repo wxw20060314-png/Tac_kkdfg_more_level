@@ -6,6 +6,7 @@ import com.kkdfg.Tacz_morelevel.SoldierSpawnArmorProfile;
 import com.kkdfg.Tacz_morelevel.armor.skill.ArmorNightVisionHandler;
 import com.kkdfg.Tacz_morelevel.armor.skill.impl.ShockwaveDashSkill;
 import com.kkdfg.Tacz_morelevel.effect.ShockwaveImpactEffect;
+import com.kkdfg.Tacz_morelevel.entity.ai.MobGunNearestAttackablePassthroughTargetGoal;
 import com.kkdfg.Tacz_morelevel.entity.ai.MobGunReloadGoal;
 import com.kkdfg.Tacz_morelevel.entity.ai.FlashedStunGoal;
 import com.kkdfg.Tacz_morelevel.entity.ai.MobGunRangedPassthroughAttackGoal;
@@ -230,6 +231,7 @@ public final class BombSightEntity extends AbstractHolsterGunSoldierEntity {
     @Override
     protected void registerGoals() {
         super.registerGoals();
+        this.targetSelector.addGoal(2, new MobGunNearestAttackablePassthroughTargetGoal<>(this, BerserkWarMachineEntity.class, false));
         this.targetSelector.addGoal(1, new SoldierHurtByTargetGoal(this, BombSightEntity.class).setAlertOthers());
         this.goalSelector.addGoal(0, new FlashedStunGoal(this));
         this.goalSelector.addGoal(0, new FloatGoal(this));

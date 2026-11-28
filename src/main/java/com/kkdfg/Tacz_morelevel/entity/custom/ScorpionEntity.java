@@ -7,6 +7,7 @@ import com.kkdfg.Tacz_morelevel.armor.skill.ArmorLegendarySkillRegistry;
 import com.kkdfg.Tacz_morelevel.armor.skill.ArmorStealthSeventhHandler;
 import com.kkdfg.Tacz_morelevel.armor.skill.impl.StealthSeventhSkill;
 import com.kkdfg.Tacz_morelevel.entity.ai.MobGunFindCoverRequestGoal;
+import com.kkdfg.Tacz_morelevel.entity.ai.MobGunNearestAttackablePassthroughTargetGoal;
 import com.kkdfg.Tacz_morelevel.entity.ai.MobGunSimThreadCoverStrafeMoveGoal;
 import com.kkdfg.Tacz_morelevel.entity.ai.FlashedStunGoal;
 import com.kkdfg.Tacz_morelevel.entity.ai.riding.HorseArmorEquipGoal;
@@ -250,6 +251,7 @@ public final class ScorpionEntity extends AbstractHolsterGunSoldierEntity {
     @Override
     protected void registerGoals() {
         super.registerGoals();
+        this.targetSelector.addGoal(2, new MobGunNearestAttackablePassthroughTargetGoal<>(this, BerserkWarMachineEntity.class, false));
         this.targetSelector.addGoal(1, new SoldierHurtByTargetGoal(this, ScorpionEntity.class).setAlertOthers());
         this.goalSelector.addGoal(0, new FlashedStunGoal(this));
         this.goalSelector.addGoal(0, new FloatGoal(this));

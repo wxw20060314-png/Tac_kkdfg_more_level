@@ -1,11 +1,14 @@
 package com.kkdfg.Tacz_morelevel.client.hud;
 
 import com.kkdfg.Tacz_morelevel.Tacz_MoreLevel;
+import com.kkdfg.Tacz_morelevel.item.custom.PowerMechBulletproofArmorItem;
 import com.kkdfg.Tacz_morelevel.item.custom.PowerMechFlightState;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.RenderGuiEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -39,6 +42,12 @@ public final class PowerMechFlightHudOverlay {
     private static final ResourceLocation FLIGHT_BAR =
             ResourceLocation.fromNamespaceAndPath(
                     Tacz_MoreLevel.MOD_ID, "textures/gui/power_mech/flight_bar.png");
+    private static final ResourceLocation BLACK_FLIGHT_FRAME =
+            ResourceLocation.fromNamespaceAndPath(
+                    Tacz_MoreLevel.MOD_ID, "textures/gui/black_power_mech/flight_frame.png");
+    private static final ResourceLocation BLACK_FLIGHT_BAR =
+            ResourceLocation.fromNamespaceAndPath(
+                    Tacz_MoreLevel.MOD_ID, "textures/gui/black_power_mech/flight_bar.png");
 
     private PowerMechFlightHudOverlay() {}
 
@@ -51,15 +60,31 @@ public final class PowerMechFlightHudOverlay {
         if (!PowerMechFlightState.hasChestplate(mc.player)) {
             return;
         }
+        ItemStack chest = mc.player.getItemBySlot(EquipmentSlot.CHEST);
+        boolean black =
+                chest.getItem() instanceof PowerMechBulletproofArmorItem armor
+                        && "black_power_mech_bulletproof".equals(armor.skin());
         render(
                 event.getGuiGraphics(),
                 mc.getWindow().getGuiScaledWidth(),
                 mc.getWindow().getGuiScaledHeight(),
-                PowerMechFlightState.getFlightEnergyRatio(mc.player));
+                PowerMechFlightState.getFlightEnergyRatio(mc.player),
+                black ? BLACK_FLIGHT_FRAME : FLIGHT_FRAME,
+                black ? BLACK_FLIGHT_BAR : FLIGHT_BAR);
     }
 
     public static void render(
             GuiGraphics graphics, int screenWidth, int screenHeight, float energyRatio) {
+        render(graphics, screenWidth, screenHeight, energyRatio, FLIGHT_FRAME, FLIGHT_BAR);
+    }
+
+    public static void render(
+            GuiGraphics graphics,
+            int screenWidth,
+            int screenHeight,
+            float energyRatio,
+            ResourceLocation frame,
+            ResourceLocation bar) {
         int frameX = screenWidth - marginRight - FRAME_WIDTH;
         int frameY = (int) (screenHeight * anchorYFraction) - FRAME_HEIGHT / 2;
 
@@ -72,7 +97,7 @@ public final class PowerMechFlightHudOverlay {
             int fillTop = clipY + BAR_HEIGHT - fillHeight;
             graphics.enableScissor(clipX, fillTop, clipX + BAR_WIDTH, clipY + BAR_HEIGHT);
             graphics.blit(
-                    FLIGHT_BAR,
+                    bar,
                     clipX,
                     clipY,
                     0,
@@ -84,7 +109,7 @@ public final class PowerMechFlightHudOverlay {
             graphics.disableScissor();
         }
         graphics.blit(
-                FLIGHT_FRAME,
+                frame,
                 frameX,
                 frameY,
                 0,

@@ -906,7 +906,7 @@ public abstract class AbstractPlayerLikeSoldierEntity extends Monster
         this.targetSelector.addGoal(5, new MobGunNearestAttackablePassthroughTargetGoal<>(this, WitherBoss.class, false));
         this.targetSelector.addGoal(5, new MobGunNearestAttackablePassthroughTargetGoal<>(this, Warden.class, false));
         this.targetSelector.addGoal(2, new MobGunNearestAttackablePassthroughTargetGoal<>(this, Player.class, false));
-        this.targetSelector.addGoal(3, new MobGunNearestAttackablePassthroughTargetGoal<>(this, AbstractFriendEntity.class, false));
+        this.targetSelector.addGoal(2, new MobGunNearestAttackablePassthroughTargetGoal<>(this, AbstractFriendEntity.class, false));
         this.goalSelector.addGoal(0, new SoldierFleeFireGoal(this));
         this.goalSelector.addGoal(1, new SoldierAvoidThrowableGoal<>(this));
         this.goalSelector.addGoal(1, new SoldierAvoidFlashbangLookGoal<>(this));

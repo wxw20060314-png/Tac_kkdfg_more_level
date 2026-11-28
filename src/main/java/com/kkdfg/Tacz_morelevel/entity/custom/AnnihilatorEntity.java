@@ -111,8 +111,8 @@ public final class AnnihilatorEntity extends AbstractPlayerLikeSoldierEntity {
     public static final double BLINK_NEAR_TARGET_DISTANCE = 2.5D;
     /** 仇恨目标优先级：玩家。*/
     public static final int TARGET_PRIORITY_PLAYER = 1;
-    /** 仇恨目标优先级：护航（低于玩家）。*/
-    public static final int TARGET_PRIORITY_BODYGUARD = 2;
+    /** 仇恨目标优先级：护航（与玩家同级）。*/
+    public static final int TARGET_PRIORITY_BODYGUARD = 1;
 
     /** 受伤闪避：受到伤害时按概率立即随机传送（见 {@link #hurt}）。*/
     public static final float DAMAGE_BLINK_CHANCE = 0.25F;
@@ -291,6 +291,9 @@ public final class AnnihilatorEntity extends AbstractPlayerLikeSoldierEntity {
         this.targetSelector.addGoal(
                 TARGET_PRIORITY_PLAYER,
                 new MobGunNearestAttackablePassthroughTargetGoal<>(this, Player.class, false));
+        this.targetSelector.addGoal(
+                TARGET_PRIORITY_PLAYER,
+                new MobGunNearestAttackablePassthroughTargetGoal<>(this, BerserkWarMachineEntity.class, false));
         this.targetSelector.addGoal(
                 TARGET_PRIORITY_BODYGUARD,
                 new MobGunNearestAttackablePassthroughTargetGoal<>(

@@ -1,7 +1,7 @@
 package com.kkdfg.Tacz_morelevel.entity.ai.war_machine;
 
 import com.kkdfg.Tacz_morelevel.entity.ai.SoldierHurtByTargetGoal;
-import com.kkdfg.Tacz_morelevel.entity.custom.WarMachineEntity;
+import com.kkdfg.Tacz_morelevel.entity.custom.WarMachineCombat;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.function.Predicate;
@@ -96,7 +96,7 @@ public final class WarMachineTargetGoal<T extends LivingEntity> extends TargetGo
 
     /** 当前目标读本拍缓存；其他人仍当场射。 */
     private static boolean hasRpgSightOnCurrentTarget(Mob mob, LivingEntity target) {
-        if (target == mob.getTarget() && mob instanceof WarMachineEntity warMachine) {
+        if (target == mob.getTarget() && mob instanceof WarMachineCombat warMachine) {
             return warMachine.hasRpgGunSight();
         }
         return WarMachineGunSight.hasRpgLineOfSight(mob, target);

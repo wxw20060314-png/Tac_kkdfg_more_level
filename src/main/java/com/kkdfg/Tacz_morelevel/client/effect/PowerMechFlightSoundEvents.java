@@ -1,7 +1,7 @@
 package com.kkdfg.Tacz_morelevel.client.effect;
 
 import com.kkdfg.Tacz_morelevel.Tacz_MoreLevel;
-import com.kkdfg.Tacz_morelevel.entity.custom.WarMachineEntity;
+import com.kkdfg.Tacz_morelevel.entity.custom.WarMachineCombat;
 import com.kkdfg.Tacz_morelevel.power_mech.PowerMechFlightSoundConstants;
 import com.kkdfg.Tacz_morelevel.power_mech.PowerMechFlightSync;
 import com.kkdfg.Tacz_morelevel.item.custom.PowerMechFlightState;
@@ -47,7 +47,8 @@ public final class PowerMechFlightSoundEvents {
         }
         if (mc.player != null) {
             AABB box = mc.player.getBoundingBox().inflate(128.0D);
-            for (WarMachineEntity warMachine : mc.level.getEntitiesOfClass(WarMachineEntity.class, box)) {
+            for (LivingEntity warMachine :
+                    mc.level.getEntitiesOfClass(LivingEntity.class, box, entity -> entity instanceof WarMachineCombat)) {
                 tickEntityFlightSound(mc, warMachine);
             }
         }

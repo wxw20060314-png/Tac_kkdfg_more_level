@@ -3,6 +3,7 @@ package com.kkdfg.Tacz_morelevel.power_mech;
 import com.kkdfg.Tacz_morelevel.item.custom.PowerMechBulletproofArmorItem;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
 
 /**
  * 动力机甲飞行粒子发射点（相对玩家本地坐标）。
@@ -50,23 +51,23 @@ public final class PowerMechFlightParticleLayout {
 
     private PowerMechFlightParticleLayout() {}
 
-    public static int getEmitIntervalTicks(int energy) {
-        float multiplier = PowerMechBulletproofArmorItem.getFlightSpeedMultiplier(energy);
+    public static int getEmitIntervalTicks(ItemStack chestStack, int energy) {
+        float multiplier = PowerMechBulletproofArmorItem.getFlightSpeedMultiplier(chestStack, energy);
         int base = Math.max(1, emitIntervalTicks);
         int min = Mth.clamp(emitIntervalMin, 1, base);
         return Mth.clamp(Mth.floor(base / multiplier), min, base);
     }
 
-    public static int getFlameCount(int energy) {
-        float multiplier = PowerMechBulletproofArmorItem.getFlightSpeedMultiplier(energy);
-        int interval = getEmitIntervalTicks(energy);
+    public static int getFlameCount(ItemStack chestStack, int energy) {
+        float multiplier = PowerMechBulletproofArmorItem.getFlightSpeedMultiplier(chestStack, energy);
+        int interval = getEmitIntervalTicks(chestStack, energy);
         float raw = multiplier * flameCountScale / interval;
         return Mth.clamp(Mth.floor(raw), flameCountMin, flameCountMax);
     }
 
-    public static int getSmokeCount(int energy) {
-        float multiplier = PowerMechBulletproofArmorItem.getFlightSpeedMultiplier(energy);
-        int interval = getEmitIntervalTicks(energy);
+    public static int getSmokeCount(ItemStack chestStack, int energy) {
+        float multiplier = PowerMechBulletproofArmorItem.getFlightSpeedMultiplier(chestStack, energy);
+        int interval = getEmitIntervalTicks(chestStack, energy);
         float raw = multiplier * smokeCountScale * 0.75f / interval;
         return Mth.clamp(Mth.floor(raw), smokeCountMin, smokeCountMax);
     }

@@ -247,7 +247,9 @@ public final class PunisherEntity extends AbstractHolsterGunSoldierEntity {
         this.targetSelector.addGoal(
                 2, new MobGunNearestAttackablePassthroughTargetGoal<>(this, Player.class, false));
         this.targetSelector.addGoal(
-                3, new MobGunNearestAttackablePassthroughTargetGoal<>(this, AbstractFriendEntity.class, false));
+                2, new MobGunNearestAttackablePassthroughTargetGoal<>(this, BerserkWarMachineEntity.class, false));
+        this.targetSelector.addGoal(
+                2, new MobGunNearestAttackablePassthroughTargetGoal<>(this, AbstractFriendEntity.class, false));
         this.goalSelector.addGoal(1, new SoldierAvoidThrowableGoal<>(this));
         this.goalSelector.addGoal(1, new SoldierAvoidFlashbangLookGoal<>(this));
         this.targetSelector.addGoal(

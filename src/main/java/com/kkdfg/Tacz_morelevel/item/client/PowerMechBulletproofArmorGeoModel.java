@@ -8,24 +8,22 @@ import software.bernie.geckolib.model.GeoModel;
 
 public final class PowerMechBulletproofArmorGeoModel extends GeoModel<PowerMechBulletproofArmorItem> {
 
-    private static final String GEO = "power_mech_bulletproof";
-
     @Override
     public ResourceLocation getModelResource(PowerMechBulletproofArmorItem animatable) {
         return ResourceLocation.fromNamespaceAndPath(
-                Tacz_MoreLevel.MOD_ID, "geo/armor/" + GEO + ".geo.json");
+                Tacz_MoreLevel.MOD_ID, "geo/armor/" + animatable.skin() + ".geo.json");
     }
 
     @Override
     public ResourceLocation getTextureResource(PowerMechBulletproofArmorItem animatable) {
         return ResourceLocation.fromNamespaceAndPath(
-                Tacz_MoreLevel.MOD_ID, "textures/item/armor/" + GEO + ".png");
+                Tacz_MoreLevel.MOD_ID, "textures/item/armor/" + animatable.skin() + ".png");
     }
 
     @Override
     public ResourceLocation getAnimationResource(PowerMechBulletproofArmorItem animatable) {
         return ResourceLocation.fromNamespaceAndPath(
-                Tacz_MoreLevel.MOD_ID, "animations/armor/" + GEO + ".animation.json");
+                Tacz_MoreLevel.MOD_ID, "animations/armor/" + animatable.skin() + ".animation.json");
     }
 
     @Nullable

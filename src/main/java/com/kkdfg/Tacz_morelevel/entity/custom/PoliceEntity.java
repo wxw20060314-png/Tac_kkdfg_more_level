@@ -11,6 +11,7 @@ import com.kkdfg.Tacz_morelevel.entity.ai.riding.HorseDismountGoal;
 import com.kkdfg.Tacz_morelevel.entity.ai.riding.HorseMountGoal;
 import com.kkdfg.Tacz_morelevel.entity.ai.GunCombatSight;
 import com.kkdfg.Tacz_morelevel.entity.ai.MobGunFindCoverRequestGoal;
+import com.kkdfg.Tacz_morelevel.entity.ai.MobGunNearestAttackablePassthroughTargetGoal;
 import com.kkdfg.Tacz_morelevel.entity.ai.MobGunRangedFireGoal;
 import com.kkdfg.Tacz_morelevel.entity.ai.MobGunReloadGoal;
 import com.kkdfg.Tacz_morelevel.entity.ai.MobGunSimThreadCoverStrafeMoveGoal;
@@ -170,6 +171,8 @@ public final class PoliceEntity extends AbstractNeutralGunNpcEntity implements M
                 new SoldierHurtByTargetGoal(this, PoliceEntity.class, PunisherEntity.class)
                         .setAlertOthers()
                         .setAlertAllyTypes(PunisherEntity.class));
+        this.targetSelector.addGoal(
+                2, new MobGunNearestAttackablePassthroughTargetGoal<>(this, BerserkWarMachineEntity.class, false));
     }
 
     private void ensureCombatGoalsCreated() {

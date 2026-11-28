@@ -21,6 +21,7 @@ import com.kkdfg.Tacz_morelevel.entity.custom.MechanicalCowboyEntity;
 import com.kkdfg.Tacz_morelevel.entity.custom.MechanicalHorseEntity;
 import com.kkdfg.Tacz_morelevel.entity.custom.RefugeeEntity;
 import com.kkdfg.Tacz_morelevel.entity.custom.SpecialForcesSoldierEntity;
+import com.kkdfg.Tacz_morelevel.entity.custom.BerserkWarMachineEntity;
 import com.kkdfg.Tacz_morelevel.entity.custom.WarMachineEntity;
 import com.kkdfg.Tacz_morelevel.entity.custom.SuperSpecialSoldierEntity;
 import com.kkdfg.Tacz_morelevel.entity.custom.LevMarshalEntity;
@@ -55,6 +56,7 @@ public final class ModEntityAttributes {
         event.put(ModEntities.LEV_MARSHAL.get(), LevMarshalEntity.createAttributes().build());
         event.put(ModEntities.MARSHAL_GUARD.get(), MarshalGuardEntity.createAttributes().build());
         event.put(ModEntities.WAR_MACHINE.get(), WarMachineEntity.createAttributes().build());
+        event.put(ModEntities.BERSERK_WAR_MACHINE.get(), BerserkWarMachineEntity.createAttributes().build());
         event.put(ModEntities.ANNIHILATOR.get(), AnnihilatorEntity.createAttributes().build());
         event.put(ModEntities.SCORPION.get(), ScorpionEntity.createAttributes().build());
         event.put(ModEntities.SLIME_COMMANDER.get(),
@@ -69,6 +71,9 @@ public final class ModEntityAttributes {
         event.put(ModEntities.MECHANICAL_HORSE.get(), MechanicalHorseEntity.createAttributes().build());
         event.put(
                 ModEntities.PUNISHER_SHOULDER_CANNON.get(),
+                AbstractShoulderCannonEntity.createAttributes().build());
+        event.put(
+                ModEntities.GATLING_SHOULDER_CANNON.get(),
                 AbstractShoulderCannonEntity.createAttributes().build());
         event.put(ModEntities.BEAUTY_BODYGUARD.get(), BeautyBodyguardEntity.createAttributes().build());
         event.put(ModEntities.STANDARD_BODYGUARD.get(), StandardBodyguardEntity.createAttributes().build());

@@ -88,6 +88,7 @@ public final class MercenarySoldierEntity extends AbstractPlayerLikeSoldierEntit
     @Override
     protected void registerGoals() {
         super.registerGoals();
+        this.targetSelector.addGoal(2, new MobGunNearestAttackablePassthroughTargetGoal<>(this, BerserkWarMachineEntity.class, false));
         this.targetSelector.addGoal(1, new SoldierHurtByTargetGoal(this, MercenarySoldierEntity.class));
         this.goalSelector.addGoal(0, new FlashedStunGoal(this));
         this.goalSelector.addGoal(0, new FloatGoal(this));

@@ -5,6 +5,7 @@ import com.kkdfg.Tacz_morelevel.api.JumpController;
 import com.kkdfg.Tacz_morelevel.api.MilitiaAcquireTargetVoice;
 import com.kkdfg.Tacz_morelevel.entity.ConfiguredLivingAttributes;
 import com.kkdfg.Tacz_morelevel.entity.ai.GunCombatSight;
+import com.kkdfg.Tacz_morelevel.entity.ai.MobGunNearestAttackablePassthroughTargetGoal;
 import com.kkdfg.Tacz_morelevel.entity.ai.MobGunRangedFireGoal;
 import com.kkdfg.Tacz_morelevel.entity.ai.MobGunRangedPassthroughAttackGoal;
 import com.kkdfg.Tacz_morelevel.entity.ai.FlashedStunGoal;
@@ -168,6 +169,8 @@ public final class MysteriousMerchantEntity extends AbstractNeutralGunNpcEntity
         this.goalSelector.addGoal(2, new MobRandomJumpGoal(this, g.jumpChance, g.jumpEnabled, g.jumpMaxDistance));
         this.targetSelector.addGoal(
                 1, new SoldierHurtByTargetGoal(this, MysteriousMerchantEntity.class).setAlertOthers());
+        this.targetSelector.addGoal(
+                2, new MobGunNearestAttackablePassthroughTargetGoal<>(this, BerserkWarMachineEntity.class, false));
         this.goalSelector.addGoal(1, new MysteriousMerchantTradeWithPlayerGoal(this));
         this.goalSelector.addGoal(2, new MysteriousMerchantLookAtTradingPlayerGoal(this));
         this.goalSelector.addGoal(8, new LookAtPlayerGoal(this, Player.class, 8.0F));

@@ -1,5 +1,6 @@
 package com.kkdfg.Tacz_morelevel.armor.skill.power_mech;
 
+import com.kkdfg.Tacz_morelevel.item.custom.PowerMechBulletproofArmorItem;
 import com.kkdfg.Tacz_morelevel.sound.ModSounds;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -44,7 +45,9 @@ public final class PowerMechOverloadEffects {
         double spreadY = Math.max(entity.getBbHeight() * 0.35, SPREAD_Y);
 
         level.sendParticles(
-                ParticleTypes.FLAME,
+                PowerMechBulletproofArmorItem.isBlackChest(entity)
+                        ? ParticleTypes.SOUL_FIRE_FLAME
+                        : ParticleTypes.FLAME,
                 x,
                 y,
                 z,

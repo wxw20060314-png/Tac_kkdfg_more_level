@@ -2,6 +2,8 @@ package com.kkdfg.Tacz_morelevel.network;
 
 import com.kkdfg.Tacz_morelevel.Tacz_MoreLevel;
 import com.kkdfg.Tacz_morelevel.network.packet.ArmorLegendarySkillPacket;
+import com.kkdfg.Tacz_morelevel.network.packet.BerserkWarMachineSkySyncPacket;
+import java.util.Optional;
 import com.kkdfg.Tacz_morelevel.network.packet.ArmorNightVisionPacket;
 import com.kkdfg.Tacz_morelevel.network.packet.PowerMechFlightSyncPacket;
 import com.kkdfg.Tacz_morelevel.network.packet.FlashedVisualSyncPacket;
@@ -13,6 +15,7 @@ import com.kkdfg.Tacz_morelevel.network.packet.GrenadeControlPacket;
 import com.kkdfg.Tacz_morelevel.network.packet.MechanicalHorseMissilePacket;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.network.NetworkRegistry;
+import net.minecraftforge.network.NetworkDirection;
 import net.minecraftforge.network.simple.SimpleChannel;
 
 public final class ModNetwork {
@@ -87,6 +90,13 @@ public final class ModNetwork {
                 MechanicalHorseMissilePacket::encode,
                 MechanicalHorseMissilePacket::decode,
                 MechanicalHorseMissilePacket::handle);
+        CHANNEL.registerMessage(
+                nextId++,
+                BerserkWarMachineSkySyncPacket.class,
+                BerserkWarMachineSkySyncPacket::encode,
+                BerserkWarMachineSkySyncPacket::decode,
+                BerserkWarMachineSkySyncPacket::handle,
+                Optional.of(NetworkDirection.PLAY_TO_CLIENT));
     }
 
     private ModNetwork() {}

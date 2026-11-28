@@ -74,6 +74,7 @@ public final class ModCreativeModeTabs {
                                                 ModItems.PUNISHER_BULLETPROOF_ITEMS.forEach(ro -> output.accept(ro.get()));
                                                 ModItems.SEVENTH_RADIATION_BULLETPROOF_ITEMS.forEach(ro -> output.accept(ro.get()));
                                                 ModItems.POWER_MECH_BULLETPROOF_ITEMS.forEach(ro -> output.accept(ro.get()));
+                                                ModItems.BLACK_POWER_MECH_BULLETPROOF_ITEMS.forEach(ro -> output.accept(ro.get()));
                                                 ModItems.MYSTERIOUS_MERCHANT_BULLETPROOF_ITEMS.forEach(ro -> output.accept(ro.get()));
                                                 ModItems.SPECIAL_OPS_BULLETPROOF_ITEMS.forEach(ro -> output.accept(ro.get()));
                                                 ModItems.OFFICER_UNIFORM_ITEMS.forEach(ro -> output.accept(ro.get()));

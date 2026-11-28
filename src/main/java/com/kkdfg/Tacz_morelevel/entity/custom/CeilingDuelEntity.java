@@ -580,7 +580,9 @@ public final class CeilingDuelEntity extends AbstractHolsterGunSoldierEntity {
         this.targetSelector.addGoal(
                 1, new MobGunNearestAttackablePassthroughTargetGoal<>(this, Player.class, false));
         this.targetSelector.addGoal(
-                2,
+                1, new MobGunNearestAttackablePassthroughTargetGoal<>(this, BerserkWarMachineEntity.class, false));
+        this.targetSelector.addGoal(
+                1,
                 new MobGunNearestAttackablePassthroughTargetGoal<>(
                         this, AbstractFriendEntity.class, false));
         this.targetSelector.addGoal(

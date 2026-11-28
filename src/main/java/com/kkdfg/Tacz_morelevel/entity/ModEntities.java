@@ -7,6 +7,7 @@ import com.kkdfg.Tacz_morelevel.entity.custom.SlimeCommanderEntity;
 import com.kkdfg.Tacz_morelevel.entity.custom.SlimeWarriorEntity;
 import com.kkdfg.Tacz_morelevel.entity.custom.BombBabyEntity;
 import com.kkdfg.Tacz_morelevel.entity.custom.BombCartEntity;
+import com.kkdfg.Tacz_morelevel.entity.custom.shoulder_cannon.GatlingShoulderCannonEntity;
 import com.kkdfg.Tacz_morelevel.entity.custom.shoulder_cannon.PunisherShoulderCannonEntity;
 import com.kkdfg.Tacz_morelevel.entity.custom.BombSightEntity;
 import com.kkdfg.Tacz_morelevel.entity.custom.CeilingDuelEntity;
@@ -26,6 +27,7 @@ import com.kkdfg.Tacz_morelevel.entity.custom.MechanicalHorseEntity;
 import com.kkdfg.Tacz_morelevel.entity.custom.MechanicalHorseMissileEntity;
 import com.kkdfg.Tacz_morelevel.entity.custom.RefugeeEntity;
 import com.kkdfg.Tacz_morelevel.entity.custom.SpecialForcesSoldierEntity;
+import com.kkdfg.Tacz_morelevel.entity.custom.BerserkWarMachineEntity;
 import com.kkdfg.Tacz_morelevel.entity.custom.WarMachineEntity;
 import com.kkdfg.Tacz_morelevel.entity.custom.SuperSpecialSoldierEntity;
 import com.kkdfg.Tacz_morelevel.entity.custom.LevMarshalEntity;
@@ -142,6 +144,16 @@ public final class ModEntities {
                                     .sized(0.6F, 1.8F)
                                     .clientTrackingRange(10)
                                     .build(Tacz_MoreLevel.MOD_ID + ":war_machine"));
+
+    /** 狂化战争机器：黑色动力机甲四件，头盔防闪镜、胸甲加特林肩炮。 */
+    public static final RegistryObject<EntityType<BerserkWarMachineEntity>> BERSERK_WAR_MACHINE =
+            ENTITY_TYPES.register(
+                    "berserk_war_machine",
+                    () ->
+                            EntityType.Builder.of(BerserkWarMachineEntity::new, MobCategory.MONSTER)
+                                    .sized(0.6F, 1.8F)
+                                    .clientTrackingRange(10)
+                                    .build(Tacz_MoreLevel.MOD_ID + ":berserk_war_machine"));
 
     public static final RegistryObject<EntityType<AnnihilatorEntity>> ANNIHILATOR =
             ENTITY_TYPES.register(
@@ -293,6 +305,17 @@ public final class ModEntities {
                                     .clientTrackingRange(10)
                                     .updateInterval(1)
                                     .build(Tacz_MoreLevel.MOD_ID + ":punisher_shoulder_cannon"));
+
+    public static final RegistryObject<EntityType<GatlingShoulderCannonEntity>> GATLING_SHOULDER_CANNON =
+            ENTITY_TYPES.register(
+                    "gatling_shoulder_cannon",
+                    () ->
+                            EntityType.Builder.<GatlingShoulderCannonEntity>of(
+                                            GatlingShoulderCannonEntity::new, MobCategory.MISC)
+                                    .sized(0.4F, 0.4F)
+                                    .clientTrackingRange(10)
+                                    .updateInterval(1)
+                                    .build(Tacz_MoreLevel.MOD_ID + ":gatling_shoulder_cannon"));
 
     public static final RegistryObject<EntityType<GrenadeEntity>> GRENADE =
             ENTITY_TYPES.register(

@@ -15,6 +15,7 @@ import com.kkdfg.Tacz_morelevel.entity.ai.MarshalGuardOwnerHurtByTargetGoal;
 import com.kkdfg.Tacz_morelevel.entity.ai.MarshalGuardOwnerHurtTargetGoal;
 import com.kkdfg.Tacz_morelevel.entity.ai.MarshalGuardShareTargetToOwnerGoal;
 import com.kkdfg.Tacz_morelevel.entity.ai.MobGunFindCoverRequestGoal;
+import com.kkdfg.Tacz_morelevel.entity.ai.MobGunNearestAttackablePassthroughTargetGoal;
 import com.kkdfg.Tacz_morelevel.entity.ai.MobGunSimThreadCoverStrafeMoveGoal;
 import com.kkdfg.Tacz_morelevel.entity.ai.MobGunReloadGoal;
 import com.kkdfg.Tacz_morelevel.entity.ai.MobInvestigateGunSoundGoal;
@@ -346,6 +347,7 @@ public final class MarshalGuardEntity extends AbstractPlayerLikeSoldierEntity
     @Override
     protected void registerGoals() {
         super.registerGoals();
+        this.targetSelector.addGoal(2, new MobGunNearestAttackablePassthroughTargetGoal<>(this, BerserkWarMachineEntity.class, false));
         this.targetSelector.addGoal(1, new MarshalGuardOwnerHurtByTargetGoal(this));
         this.targetSelector.addGoal(2, new MarshalGuardHurtByTargetGoal(this));
         this.targetSelector.addGoal(3, new MarshalGuardOwnerHurtTargetGoal(this));

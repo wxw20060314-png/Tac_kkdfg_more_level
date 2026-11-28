@@ -1,6 +1,8 @@
 package com.kkdfg.Tacz_morelevel.entity.ai.war_machine;
 
 import com.kkdfg.Tacz_morelevel.armor.skill.power_mech.PowerMechLegendarySkills;
+import com.kkdfg.Tacz_morelevel.entity.custom.AbstractDualGunSoldierEntity;
+import com.kkdfg.Tacz_morelevel.entity.custom.WarMachineCombat;
 import com.kkdfg.Tacz_morelevel.entity.custom.WarMachineEntity;
 import com.kkdfg.Tacz_morelevel.item.custom.PowerMechBulletproofArmorItem;
 import com.kkdfg.Tacz_morelevel.item.custom.PowerMechFlightState;
@@ -15,11 +17,15 @@ import net.minecraft.world.item.ItemStack;
  */
 public final class WarMachinePowerMechSkillGoal extends net.minecraft.world.entity.ai.goal.Goal {
 
-    private final WarMachineEntity mob;
+    private final AbstractDualGunSoldierEntity mob;
     private int flightRollCooldown;
 
-    public WarMachinePowerMechSkillGoal(WarMachineEntity mob) {
+    public WarMachinePowerMechSkillGoal(AbstractDualGunSoldierEntity mob) {
         this.mob = mob;
+    }
+
+    private WarMachineCombat combat() {
+        return (WarMachineCombat) this.mob;
     }
 
     @Override
@@ -48,28 +54,24 @@ public final class WarMachinePowerMechSkillGoal extends net.minecraft.world.enti
         int energy = PowerMechBulletproofArmorItem.getFlightEnergy(chest);
         int pieces = PowerMechBulletproofArmorItem.countEquippedPieces(this.mob);
 
-        if (pieces > 0 && energy < PowerMechBulletproofArmorItem.FLIGHT_ENERGY_MAX) {
-            energy += PowerMechBulletproofArmorItem.FLIGHT_REGEN_PER_PIECE * pieces;
+        int max = PowerMechBulletproofArmorItem.flightEnergyMax(chest);
+        energy += PowerMechBulletproofArmorItem.flightRegen(chest, pieces);
+        if (this.combat().isPowerMechFlying()) {
+            energy -= PowerMechBulletproofArmorItem.warMachineFlightDrain(chest);
         }
-        if (this.mob.isPowerMechFlying()) {
-            energy -= PowerMechBulletproofArmorItem.FLIGHT_DRAIN_PER_TICK;
-        }
-        energy =
-                Mth.clamp(
-                        energy, 0, PowerMechBulletproofArmorItem.FLIGHT_ENERGY_MAX);
+        energy = Mth.clamp(energy, 0, max);
         PowerMechBulletproofArmorItem.setFlightEnergy(chest, energy);
 
         float threshold = WarMachineEntity.FLIGHT_ENERGY_THRESHOLD;
-        int thresholdEnergy =
-                Mth.floor(PowerMechBulletproofArmorItem.FLIGHT_ENERGY_MAX * threshold);
+        int thresholdEnergy = Mth.floor(max * threshold);
         boolean hasTarget = target != null && target.isAlive();
-        boolean energyFull = energy >= PowerMechBulletproofArmorItem.FLIGHT_ENERGY_MAX;
+        boolean energyFull = energy >= max;
         boolean energyAboveThreshold = energy > thresholdEnergy;
 
-        if (this.mob.isPowerMechFlying()) {
+        if (this.combat().isPowerMechFlying()) {
             WarMachineFlightEffects.tickEmit(this.mob);
             if (!hasTarget || energy <= thresholdEnergy || energy <= 0) {
-                this.mob.setPowerMechFlying(false);
+                this.combat().setPowerMechFlying(false);
             }
             return;
         }
@@ -83,7 +85,7 @@ public final class WarMachinePowerMechSkillGoal extends net.minecraft.world.enti
             if (this.mob.getHealth() < WarMachineEntity.OVERLOAD_HEALTH_THRESHOLD) {
                 PowerMechLegendarySkills.tryOverload(this.mob);
             } else {
-                this.mob.setPowerMechFlying(true);
+                this.combat().setPowerMechFlying(true);
             }
             this.flightRollCooldown = 0;
             return;
@@ -101,7 +103,7 @@ public final class WarMachinePowerMechSkillGoal extends net.minecraft.world.enti
         this.flightRollCooldown = WarMachineEntity.FLIGHT_ROLL_INTERVAL_TICKS;
 
         if (this.mob.getRandom().nextDouble() < WarMachineEntity.FLIGHT_ROLL_CHANCE) {
-            this.mob.setPowerMechFlying(true);
+            this.combat().setPowerMechFlying(true);
         }
     }
 }

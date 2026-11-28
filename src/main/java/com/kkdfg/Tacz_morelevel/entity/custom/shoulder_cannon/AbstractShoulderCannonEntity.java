@@ -4,13 +4,19 @@ import com.kkdfg.Tacz_morelevel.armor.plugin.shoulder_cannon.AbstractShoulderCan
 import com.kkdfg.Tacz_morelevel.entity.ai.ShoulderCannonLookControl;
 import com.kkdfg.Tacz_morelevel.event.ShoulderCannonKilledEvent;
 import com.kkdfg.Tacz_morelevel.item.custom.BulletproofArmor;
+import com.kkdfg.Tacz_morelevel.integration.tacz.TaczGunMobHelper;
 import com.kkdfg.Tacz_morelevel.sound.ModSounds;
+import com.tacz.guns.api.entity.IGunOperator;
 import com.tacz.guns.entity.EntityKineticBullet;
+import com.tacz.guns.resource.modifier.AttachmentCacheProperty;
+import com.tacz.guns.resource.pojo.data.gun.BulletData;
+import com.tacz.guns.resource.pojo.data.gun.GunData;
 import java.util.Collections;
 import java.util.Optional;
 import java.util.UUID;
 import javax.annotation.Nullable;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -55,6 +61,12 @@ public abstract class AbstractShoulderCannonEntity extends Mob {
     private int pluginSlot;
     private boolean specialDeathStarted;
 
+    // Server-side, per-cannon gun context. Rebuilt lazily after gun data reloads.
+    private ItemStack cachedGunStack = ItemStack.EMPTY;
+    @Nullable private ResourceLocation cachedGunId;
+    @Nullable private GunData cachedGunData;
+    @Nullable private AttachmentCacheProperty cachedGunProperties;
+
     protected AbstractShoulderCannonEntity(
             EntityType<? extends AbstractShoulderCannonEntity> type, Level level) {
         super(type, level);
@@ -64,6 +76,49 @@ public abstract class AbstractShoulderCannonEntity extends Mob {
         this.setPersistenceRequired();
         this.xpReward = 0;
         this.pluginSlot = 0;
+    }
+
+    /**
+     * Creates a bullet using this cannon's gun properties, then assigns damage credit to the host.
+     * Gun data reloads replace the GunData instance, invalidating this transient cache.
+     * No host gun state or equipment is changed.
+     */
+    @Nullable
+    public EntityKineticBullet createShoulderBullet(
+            LivingEntity host, ResourceLocation gunId, GunData gunData, BulletData bulletData) {
+        if (this.level().isClientSide() || !host.isAlive() || host.level() != this.level()) {
+            return null;
+        }
+        ResourceLocation ammoId = gunData.getAmmoId();
+        if (ammoId == null) {
+            return null;
+        }
+        if (this.cachedGunProperties == null
+                || this.cachedGunStack.isEmpty()
+                || !gunId.equals(this.cachedGunId)
+                || this.cachedGunData != gunData) {
+            ItemStack gunStack = TaczGunMobHelper.createPlayerGunStack(gunId);
+            if (gunStack.isEmpty()) {
+                return null;
+            }
+            AttachmentCacheProperty properties = new AttachmentCacheProperty();
+            properties.eval(gunStack, gunData);
+            this.cachedGunStack = gunStack;
+            this.cachedGunId = gunId;
+            this.cachedGunData = gunData;
+            this.cachedGunProperties = properties;
+        }
+        IGunOperator operator = IGunOperator.fromLivingEntity(this);
+        if (operator.getCacheProperty() != this.cachedGunProperties) {
+            operator.updateCacheProperty(this.cachedGunProperties);
+        }
+        EntityKineticBullet bullet =
+                new EntityKineticBullet(
+                        this.level(), this, this.cachedGunStack, ammoId, gunId, false,
+                        gunData, bulletData);
+        bullet.setOwner(host);
+        markShoulderBullet(bullet);
+        return bullet;
     }
 
     public static AttributeSupplier.Builder createAttributes() {

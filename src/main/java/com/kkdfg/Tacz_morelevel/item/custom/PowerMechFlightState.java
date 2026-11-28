@@ -1,6 +1,6 @@
 package com.kkdfg.Tacz_morelevel.item.custom;
 
-import com.kkdfg.Tacz_morelevel.entity.custom.WarMachineEntity;
+import com.kkdfg.Tacz_morelevel.entity.custom.WarMachineCombat;
 import com.kkdfg.Tacz_morelevel.power_mech.PowerMechFlightSync;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -22,7 +22,7 @@ public final class PowerMechFlightState {
     }
 
     public static boolean isPowerMechFlying(LivingEntity entity) {
-        if (entity instanceof WarMachineEntity warMachine) {
+        if (entity instanceof WarMachineCombat warMachine) {
             return warMachine.isPowerMechFlying();
         }
         if (!(entity instanceof Player player)) {
@@ -51,11 +51,13 @@ public final class PowerMechFlightState {
     }
 
     public static boolean isFlightEnergyFull(LivingEntity entity) {
-        return getFlightEnergy(entity) >= PowerMechBulletproofArmorItem.FLIGHT_ENERGY_MAX;
+        ItemStack chest = entity.getItemBySlot(EquipmentSlot.CHEST);
+        return getFlightEnergy(entity) >= PowerMechBulletproofArmorItem.flightEnergyMax(chest);
     }
 
     public static float getFlightEnergyRatio(LivingEntity entity) {
-        return getFlightEnergy(entity) / (float) PowerMechBulletproofArmorItem.FLIGHT_ENERGY_MAX;
+        ItemStack chest = entity.getItemBySlot(EquipmentSlot.CHEST);
+        return getFlightEnergy(entity) / (float) PowerMechBulletproofArmorItem.flightEnergyMax(chest);
     }
 
     public static boolean isRegeneratingFlightEnergy(Player player) {

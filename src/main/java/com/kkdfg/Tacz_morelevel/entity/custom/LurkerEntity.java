@@ -7,6 +7,7 @@ import com.kkdfg.Tacz_morelevel.armor.skill.ArmorLegendarySkillRegistry;
 import com.kkdfg.Tacz_morelevel.armor.skill.ArmorStealthHandler;
 import com.kkdfg.Tacz_morelevel.armor.skill.impl.StealthCloakSkill;
 import com.kkdfg.Tacz_morelevel.entity.ai.MobGunFindCoverRequestGoal;
+import com.kkdfg.Tacz_morelevel.entity.ai.MobGunNearestAttackablePassthroughTargetGoal;
 import com.kkdfg.Tacz_morelevel.entity.ai.MobGunSimThreadCoverStrafeMoveGoal;
 import com.kkdfg.Tacz_morelevel.entity.ai.FlashedStunGoal;
 import com.kkdfg.Tacz_morelevel.entity.ai.riding.HorseArmorEquipGoal;
@@ -143,6 +144,7 @@ public final class LurkerEntity extends AbstractPlayerLikeSoldierEntity {
     @Override
     protected void registerGoals() {
         super.registerGoals();
+        this.targetSelector.addGoal(2, new MobGunNearestAttackablePassthroughTargetGoal<>(this, BerserkWarMachineEntity.class, false));
         this.targetSelector.addGoal(
                 1, new SoldierHurtByTargetGoal(this, LurkerEntity.class).setAlertOthers());
         this.goalSelector.addGoal(0, new FlashedStunGoal(this));

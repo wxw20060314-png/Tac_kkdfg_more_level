@@ -120,20 +120,16 @@ public final class PowerMechFlightEvents {
             energy = PowerMechBulletproofArmorItem.getFlightEnergy(chest);
             int pieces = PowerMechBulletproofArmorItem.countEquippedPieces(player);
 
-            if (pieces > 0) {
-                energy += PowerMechBulletproofArmorItem.FLIGHT_REGEN_PER_PIECE * pieces;
-            }
+            energy += PowerMechBulletproofArmorItem.flightRegen(chest, pieces);
             if (PowerMechFlightState.isPowerMechFlying(player)) {
-                float multiplier = PowerMechBulletproofArmorItem.getFlightSpeedMultiplier(energy);
-                energy -=
-                        Mth.ceil(
-                                PowerMechBulletproofArmorItem.FLIGHT_DRAIN_PER_TICK * multiplier);
+                float multiplier = PowerMechBulletproofArmorItem.getFlightSpeedMultiplier(chest, energy);
+                energy -= PowerMechBulletproofArmorItem.flightDrain(chest, multiplier);
             }
             energy =
                     Mth.clamp(
                             energy,
                             0,
-                            PowerMechBulletproofArmorItem.FLIGHT_ENERGY_MAX);
+                            PowerMechBulletproofArmorItem.flightEnergyMax(chest));
             PowerMechBulletproofArmorItem.setFlightEnergy(chest, energy);
             shouldFly = energy > 0;
         }
@@ -153,7 +149,8 @@ public final class PowerMechFlightEvents {
 
     /** A==1：开 mayfly、按能量写飞速、同步视觉/音效。 */
     private static void applyPowerMechFlight(Player player, int energy) {
-        float speed = PowerMechBulletproofArmorItem.getFlightSpeed(energy);
+        ItemStack chest = player.getItemBySlot(EquipmentSlot.CHEST);
+        float speed = PowerMechBulletproofArmorItem.getFlightSpeed(chest, energy);
         boolean changed = false;
         if (!player.getAbilities().mayfly) {
             player.getAbilities().mayfly = true;

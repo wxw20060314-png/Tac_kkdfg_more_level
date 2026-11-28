@@ -1,6 +1,7 @@
 package com.kkdfg.Tacz_morelevel.entity.ai.war_machine;
 
-import com.kkdfg.Tacz_morelevel.entity.custom.WarMachineEntity;
+import com.kkdfg.Tacz_morelevel.entity.custom.AbstractDualGunSoldierEntity;
+import com.kkdfg.Tacz_morelevel.entity.custom.WarMachineCombat;
 import com.tacz.guns.api.item.IGun;
 import java.util.EnumSet;
 import net.minecraft.world.entity.LivingEntity;
@@ -19,13 +20,13 @@ public final class WarMachineWeaponSwapGoal extends Goal {
 
     private static final int SWAP_COOLDOWN_TICKS = 4;
 
-    private final WarMachineEntity mob;
+    private final AbstractDualGunSoldierEntity mob;
     private int swapCooldown;
     private int strictSeeTime;
     private int noStrictSeeTime;
     private boolean lastStrictSee;
 
-    public WarMachineWeaponSwapGoal(WarMachineEntity mob) {
+    public WarMachineWeaponSwapGoal(AbstractDualGunSoldierEntity mob) {
         this.mob = mob;
         this.setFlags(EnumSet.noneOf(Flag.class));
     }
@@ -66,7 +67,7 @@ public final class WarMachineWeaponSwapGoal extends Goal {
         if (this.swapCooldown > 0) {
             this.swapCooldown--;
         }
-        boolean strictSee = this.mob.hasStrictGunSight();
+        boolean strictSee = ((WarMachineCombat) this.mob).hasStrictGunSight();
         if (strictSee != this.lastStrictSee) {
             this.strictSeeTime = 0;
             this.noStrictSeeTime = 0;

@@ -166,7 +166,9 @@ public final class SlimeWarriorEntity extends AbstractSlimeExperimentEntity {
         this.targetSelector.addGoal(
                 2, new MobGunNearestAttackablePassthroughTargetGoal<>(this, Player.class, false));
         this.targetSelector.addGoal(
-                3,
+                2, new MobGunNearestAttackablePassthroughTargetGoal<>(this, BerserkWarMachineEntity.class, false));
+        this.targetSelector.addGoal(
+                2,
                 new MobGunNearestAttackablePassthroughTargetGoal<>(
                         this, AbstractFriendEntity.class, false));
         // 对齐列夫护卫 ShareTargetToOwner：小弟有仇、指挥官无仇时上送

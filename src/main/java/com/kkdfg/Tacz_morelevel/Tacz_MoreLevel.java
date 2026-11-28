@@ -138,6 +138,10 @@ public class Tacz_MoreLevel
                         GeoItem.registerSyncedAnimatable(
                                 (software.bernie.geckolib.core.animatable.GeoAnimatable) ro.get());
                     }
+                    for (var ro : ModItems.BLACK_POWER_MECH_BULLETPROOF_ITEMS) {
+                        GeoItem.registerSyncedAnimatable(
+                                (software.bernie.geckolib.core.animatable.GeoAnimatable) ro.get());
+                    }
                     for (var ro : ModItems.MYSTERIOUS_MERCHANT_BULLETPROOF_ITEMS) {
                         GeoItem.registerSyncedAnimatable(
                                 (software.bernie.geckolib.core.animatable.GeoAnimatable) ro.get());
@@ -301,6 +305,7 @@ public class Tacz_MoreLevel
             event.registerEntityRenderer(ModEntities.LEV_MARSHAL.get(), PlayerLikeHostileRenderer::new);
             event.registerEntityRenderer(ModEntities.MARSHAL_GUARD.get(), PlayerLikeHostileRenderer::new);
             event.registerEntityRenderer(ModEntities.WAR_MACHINE.get(), PlayerLikeHostileRenderer::new);
+            event.registerEntityRenderer(ModEntities.BERSERK_WAR_MACHINE.get(), PlayerLikeHostileRenderer::new);
             event.registerEntityRenderer(ModEntities.ANNIHILATOR.get(), PlayerLikeHostileRenderer::new);
             event.registerEntityRenderer(ModEntities.SCORPION.get(), ScorpionRenderer::new);
             event.registerEntityRenderer(
@@ -327,6 +332,9 @@ public class Tacz_MoreLevel
             event.registerEntityRenderer(
                     ModEntities.PUNISHER_SHOULDER_CANNON.get(),
                     com.kkdfg.Tacz_morelevel.entity.client.PunisherShoulderCannonRenderer::new);
+            event.registerEntityRenderer(
+                    ModEntities.GATLING_SHOULDER_CANNON.get(),
+                    com.kkdfg.Tacz_morelevel.entity.client.GatlingShoulderCannonRenderer::new);
             event.registerEntityRenderer(ModEntities.GRENADE.get(), GrenadeEntityRenderer::new);
             event.registerEntityRenderer(ModEntities.FLASHBANG.get(), ThrownItemRenderer::new);
             event.registerEntityRenderer(ModEntities.MOLOTOV.get(), ThrownItemRenderer::new);

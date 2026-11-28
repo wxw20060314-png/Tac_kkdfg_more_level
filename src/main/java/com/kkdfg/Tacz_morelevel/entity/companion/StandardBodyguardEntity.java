@@ -9,6 +9,7 @@ import com.kkdfg.Tacz_morelevel.Tacz_MoreLevel;
 import com.kkdfg.Tacz_morelevel.entity.ai.MobGunRangedPassthroughAttackGoal;
 import com.kkdfg.Tacz_morelevel.entity.ai.riding.HorseRidingMoveGoal;
 import com.kkdfg.Tacz_morelevel.entity.ai.FlashedStunGoal;
+import com.kkdfg.Tacz_morelevel.entity.companion.ai.CompanionAttackBerserkGoal;
 import com.kkdfg.Tacz_morelevel.entity.companion.ai.CompanionAttackMonsterGoal;
 import com.kkdfg.Tacz_morelevel.entity.ai.SoldierAvoidFlashbangLookGoal;
 import com.kkdfg.Tacz_morelevel.entity.ai.SoldierAvoidThrowableGoal;
@@ -179,6 +180,7 @@ public final class StandardBodyguardEntity extends AbstractFriendlyCompanionEnti
         this.targetSelector.addGoal(1, new CompanionOwnerHurtByTargetGoal(this));
         this.targetSelector.addGoal(2, new CompanionHurtByTargetGoal(this));
         this.targetSelector.addGoal(3, new CompanionOwnerHurtTargetGoal(this));
+        this.targetSelector.addGoal(4, new CompanionAttackBerserkGoal(this));
         this.targetSelector.addGoal(4, new CompanionAttackMonsterGoal(this));
         //__________________________________________________________________________________
         Config.CombatGoalStats g = Config.bodyguardCombatGoalsFor(PROFILE);

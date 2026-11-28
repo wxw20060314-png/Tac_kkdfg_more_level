@@ -10,6 +10,7 @@ import com.kkdfg.Tacz_morelevel.armor.plugin.BlastSteelArmorPlateItem;
 import com.kkdfg.Tacz_morelevel.armor.plugin.CarbonFiberArmorPlateItem;
 import com.kkdfg.Tacz_morelevel.armor.plugin.FlashResistGogglesItem;
 import com.kkdfg.Tacz_morelevel.armor.plugin.RadiationResistArmorPlateItem;
+import com.kkdfg.Tacz_morelevel.armor.plugin.shoulder_cannon.GatlingShoulderCannonPluginItem;
 import com.kkdfg.Tacz_morelevel.armor.plugin.shoulder_cannon.PunisherShoulderCannonPluginItem;
 import com.kkdfg.Tacz_morelevel.item.medicine.ChannelMedicineItem;
 import com.kkdfg.Tacz_morelevel.item.medicine.HealSpec;
@@ -135,6 +136,14 @@ public final class ModItems {
                     () ->
                             new ForgeSpawnEggItem(
                                     ModEntities.WAR_MACHINE, 0xFFAA00, 0x884400, new Item.Properties()));
+
+    /** 狂化战争机器：红底黑斑刷怪蛋。 */
+    public static final RegistryObject<Item> BERSERK_WAR_MACHINE_SPAWN_EGG =
+            ITEMS.register(
+                    "berserk_war_machine_spawn_egg",
+                    () ->
+                            new ForgeSpawnEggItem(
+                                    ModEntities.BERSERK_WAR_MACHINE, 0xCC1A1A, 0x1A1A1A, new Item.Properties()));
 
     /** 歼灭者：深灰刷怪蛋（与 HK-416D 歼灭者 §8 配色一致）。 */
     public static final RegistryObject<Item> ANNIHILATOR_SPAWN_EGG =
@@ -472,6 +481,11 @@ public final class ModItems {
                     "punisher_shoulder_cannon_plugin",
                     () -> new PunisherShoulderCannonPluginItem(new Item.Properties().stacksTo(1)));
 
+    public static final RegistryObject<Item> GATLING_SHOULDER_CANNON_PLUGIN =
+            ITEMS.register(
+                    "gatling_shoulder_cannon_plugin",
+                    () -> new GatlingShoulderCannonPluginItem(new Item.Properties().stacksTo(1)));
+
     public static final List<RegistryObject<Item>> ALL_ARMOR_PLATE_ITEMS =
             List.of(
                     CARBON_FIBER_ARMOR_PLATE_JUNIOR,
@@ -489,7 +503,8 @@ public final class ModItems {
                     FLASH_RESIST_GOGGLES_JUNIOR,
                     FLASH_RESIST_GOGGLES_MEDIUM,
                     FLASH_RESIST_GOGGLES_ADVANCED,
-                    PUNISHER_SHOULDER_CANNON_PLUGIN);
+                    PUNISHER_SHOULDER_CANNON_PLUGIN,
+                    GATLING_SHOULDER_CANNON_PLUGIN);
 
     /** 超级升级模板（仅注册占位，无锻造逻辑；展示名见语言文件 §6 金色）。 */
     public static final RegistryObject<Item> SUPER_UPGRADE_TEMPLATE =
@@ -507,6 +522,7 @@ public final class ModItems {
                     SUPER_SPECIAL_SOLDIER_SPAWN_EGG,
                     LEV_MARSHAL_SPAWN_EGG,
                     WAR_MACHINE_SPAWN_EGG,
+                    BERSERK_WAR_MACHINE_SPAWN_EGG,
                     ANNIHILATOR_SPAWN_EGG,
                     SCORPION_SPAWN_EGG,
                     SLIME_COMMANDER_SPAWN_EGG,
@@ -537,6 +553,7 @@ public final class ModItems {
                     SUPER_SPECIAL_SOLDIER_SPAWN_EGG,
                     LEV_MARSHAL_SPAWN_EGG,
                     WAR_MACHINE_SPAWN_EGG,
+                    BERSERK_WAR_MACHINE_SPAWN_EGG,
                     ANNIHILATOR_SPAWN_EGG,
                     SCORPION_SPAWN_EGG,
                     SLIME_COMMANDER_SPAWN_EGG,
@@ -846,19 +863,69 @@ public final class ModItems {
     public static final RegistryObject<Item> POWER_MECH_BULLETPROOF_HELMET =
             ITEMS.register(
                     "power_mech_bulletproof_helmet",
-                    () -> new PowerMechBulletproofArmorItem(ArmorItem.Type.HELMET, new Item.Properties()));
+                    () ->
+                            new PowerMechBulletproofArmorItem(
+                                    ArmorItem.Type.HELMET,
+                                    new Item.Properties(),
+                                    PowerMechBulletproofArmorItem.Kind.POWER_MECH));
     public static final RegistryObject<Item> POWER_MECH_BULLETPROOF_CHESTPLATE =
             ITEMS.register(
                     "power_mech_bulletproof_chestplate",
-                    () -> new PowerMechBulletproofArmorItem(ArmorItem.Type.CHESTPLATE, new Item.Properties()));
+                    () ->
+                            new PowerMechBulletproofArmorItem(
+                                    ArmorItem.Type.CHESTPLATE,
+                                    new Item.Properties(),
+                                    PowerMechBulletproofArmorItem.Kind.POWER_MECH));
     public static final RegistryObject<Item> POWER_MECH_BULLETPROOF_LEGGINGS =
             ITEMS.register(
                     "power_mech_bulletproof_leggings",
-                    () -> new PowerMechBulletproofArmorItem(ArmorItem.Type.LEGGINGS, new Item.Properties()));
+                    () ->
+                            new PowerMechBulletproofArmorItem(
+                                    ArmorItem.Type.LEGGINGS,
+                                    new Item.Properties(),
+                                    PowerMechBulletproofArmorItem.Kind.POWER_MECH));
     public static final RegistryObject<Item> POWER_MECH_BULLETPROOF_BOOTS =
             ITEMS.register(
                     "power_mech_bulletproof_boots",
-                    () -> new PowerMechBulletproofArmorItem(ArmorItem.Type.BOOTS, new Item.Properties()));
+                    () ->
+                            new PowerMechBulletproofArmorItem(
+                                    ArmorItem.Type.BOOTS,
+                                    new Item.Properties(),
+                                    PowerMechBulletproofArmorItem.Kind.POWER_MECH));
+
+    /** 黑色动力机甲防弹套：与动力机甲同一类，{@link PowerMechBulletproofArmorItem.Kind#BLACK}。 */
+    public static final RegistryObject<Item> BLACK_POWER_MECH_BULLETPROOF_HELMET =
+            ITEMS.register(
+                    "black_power_mech_bulletproof_helmet",
+                    () ->
+                            new PowerMechBulletproofArmorItem(
+                                    ArmorItem.Type.HELMET,
+                                    new Item.Properties(),
+                                    PowerMechBulletproofArmorItem.Kind.BLACK));
+    public static final RegistryObject<Item> BLACK_POWER_MECH_BULLETPROOF_CHESTPLATE =
+            ITEMS.register(
+                    "black_power_mech_bulletproof_chestplate",
+                    () ->
+                            new PowerMechBulletproofArmorItem(
+                                    ArmorItem.Type.CHESTPLATE,
+                                    new Item.Properties(),
+                                    PowerMechBulletproofArmorItem.Kind.BLACK));
+    public static final RegistryObject<Item> BLACK_POWER_MECH_BULLETPROOF_LEGGINGS =
+            ITEMS.register(
+                    "black_power_mech_bulletproof_leggings",
+                    () ->
+                            new PowerMechBulletproofArmorItem(
+                                    ArmorItem.Type.LEGGINGS,
+                                    new Item.Properties(),
+                                    PowerMechBulletproofArmorItem.Kind.BLACK));
+    public static final RegistryObject<Item> BLACK_POWER_MECH_BULLETPROOF_BOOTS =
+            ITEMS.register(
+                    "black_power_mech_bulletproof_boots",
+                    () ->
+                            new PowerMechBulletproofArmorItem(
+                                    ArmorItem.Type.BOOTS,
+                                    new Item.Properties(),
+                                    PowerMechBulletproofArmorItem.Kind.BLACK));
 
     /** 神秘商人防弹套：数值同四级甲；穿戴 Gecko 见 {@code geo/armor/mysterious_merchant_bulletproof.geo.json}。 */
     public static final RegistryObject<Item> MYSTERIOUS_MERCHANT_BULLETPROOF_HELMET =
@@ -1358,6 +1425,14 @@ public final class ModItems {
                     POWER_MECH_BULLETPROOF_CHESTPLATE,
                     POWER_MECH_BULLETPROOF_LEGGINGS,
                     POWER_MECH_BULLETPROOF_BOOTS);
+
+    /** 黑色动力机甲四件：资源与金色套分开复制，皮肤名 {@code black_power_mech_bulletproof}。 */
+    public static final List<RegistryObject<Item>> BLACK_POWER_MECH_BULLETPROOF_ITEMS =
+            List.of(
+                    BLACK_POWER_MECH_BULLETPROOF_HELMET,
+                    BLACK_POWER_MECH_BULLETPROOF_CHESTPLATE,
+                    BLACK_POWER_MECH_BULLETPROOF_LEGGINGS,
+                    BLACK_POWER_MECH_BULLETPROOF_BOOTS);
 
     /** 神秘商人四件：背包 item 模型暂未配置；穿戴贴图 {@code textures/item/armor/mysterious_merchant_bulletproof.png}。 */
     public static final List<RegistryObject<Item>> MYSTERIOUS_MERCHANT_BULLETPROOF_ITEMS =

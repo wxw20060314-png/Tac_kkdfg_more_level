@@ -12,6 +12,7 @@ import com.kkdfg.Tacz_morelevel.entity.ai.riding.HorseMountGoal;
 import com.kkdfg.Tacz_morelevel.entity.ai.riding.MechanicalHorseMissileGoal;
 import com.kkdfg.Tacz_morelevel.entity.ai.riding.MechanicalHorseRecallGoal;
 import com.kkdfg.Tacz_morelevel.entity.ai.MobGunFindCoverRequestGoal;
+import com.kkdfg.Tacz_morelevel.entity.ai.MobGunNearestAttackablePassthroughTargetGoal;
 import com.kkdfg.Tacz_morelevel.entity.ai.MobGunReloadGoal;
 import com.kkdfg.Tacz_morelevel.entity.ai.MobGunSimThreadCoverStrafeMoveGoal;
 import com.kkdfg.Tacz_morelevel.entity.ai.MobInvestigateGunSoundGoal;
@@ -215,6 +216,7 @@ public final class MechanicalCowboyEntity extends AbstractHolsterGunSoldierEntit
     @Override
     protected void registerGoals() {
         super.registerGoals();
+        this.targetSelector.addGoal(2, new MobGunNearestAttackablePassthroughTargetGoal<>(this, BerserkWarMachineEntity.class, false));
         this.targetSelector.addGoal(
                 1, new SoldierHurtByTargetGoal(this, MechanicalCowboyEntity.class).setAlertOthers());
         this.goalSelector.addGoal(0, new FlashedStunGoal(this));

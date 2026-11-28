@@ -1,0 +1,29 @@
+{
+  "parent": "tacz_morelevel:main/root1",
+  "criteria": {
+    "killed_mechanical_cowboy": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "tacz_morelevel:mechanical_cowboy"
+        }
+      }
+    }
+  },
+  "requirements": [["killed_mechanical_cowboy"]],
+  "display": {
+    "icon": {
+      "item": "tacz_morelevel:dark_cowboy_helmet"
+    },
+    "title": {
+      "translate": "advancements.tacz_morelevel.main.kill_mechanical_cowboy.title"
+    },
+    "description": {
+      "translate": "advancements.tacz_morelevel.main.kill_mechanical_cowboy.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  }
+}

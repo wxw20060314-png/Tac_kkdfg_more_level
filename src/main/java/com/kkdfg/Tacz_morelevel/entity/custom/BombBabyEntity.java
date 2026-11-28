@@ -10,6 +10,7 @@ import com.kkdfg.Tacz_morelevel.entity.ai.BombBabyGrenadeMoveGoal;
 import com.kkdfg.Tacz_morelevel.entity.ai.BombBabyGrenadeWeaponSwapGoal;
 import com.kkdfg.Tacz_morelevel.entity.ai.FlashedStunGoal;
 import com.kkdfg.Tacz_morelevel.entity.ai.GunCombatSight;
+import com.kkdfg.Tacz_morelevel.entity.ai.MobGunNearestAttackablePassthroughTargetGoal;
 import com.kkdfg.Tacz_morelevel.entity.ai.MobGunReloadGoal;
 import com.kkdfg.Tacz_morelevel.entity.ai.MobGunRangedBombBabyAttackGoal;
 import com.kkdfg.Tacz_morelevel.entity.ai.MobGunRangedFireGoal;
@@ -310,6 +311,7 @@ public final class BombBabyEntity extends AbstractDualGunSoldierEntity {
     @Override
     protected void registerGoals() {
         super.registerGoals();
+        this.targetSelector.addGoal(2, new MobGunNearestAttackablePassthroughTargetGoal<>(this, BerserkWarMachineEntity.class, false));
         this.targetSelector.addGoal(1, new SoldierHurtByTargetGoal(this, BombBabyEntity.class).setAlertOthers());
         this.goalSelector.addGoal(0, new FlashedStunGoal(this));
         this.goalSelector.addGoal(0, new FloatGoal(this));

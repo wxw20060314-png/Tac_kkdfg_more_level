@@ -74,7 +74,7 @@ import net.minecraft.world.level.ServerLevelAccessor;
  * 金色能量核心 1–2、金色动力推进器 3–5。
  * 免疫自身发射的 TaCZ 子弹/火箭爆炸伤害（见 {@link #hurt}）。
  */
-public final class WarMachineEntity extends AbstractDualGunSoldierEntity {
+public final class WarMachineEntity extends AbstractDualGunSoldierEntity implements WarMachineCombat {
 
     @Override
     public boolean adoptsHorseRiding() {
@@ -149,6 +149,9 @@ public final class WarMachineEntity extends AbstractDualGunSoldierEntity {
         }
         this.entityData.set(DATA_POWER_MECH_FLYING, flying);
         if (flying) {
+            if (this.flyingGunGoal != null) {
+                this.flyingGunGoal.onFlightStarted();
+            }
             this.groundMoveControl = this.moveControl;
             this.moveControl = new FlyingMoveControl(this, 10, true);
             this.setNoGravity(true);
@@ -158,6 +161,7 @@ public final class WarMachineEntity extends AbstractDualGunSoldierEntity {
                 this.groundMoveControl = null;
             }
             this.setNoGravity(false);
+            this.setYya(0.0F);
             // 关飞时砍掉向上冲量，避免落地瞬间「窜高」
             var velocity = this.getDeltaMovement();
             if (velocity.y > 0.0D) {
@@ -362,7 +366,8 @@ public final class WarMachineEntity extends AbstractDualGunSoldierEntity {
         this.targetSelector.addGoal(5, new WarMachineTargetGoal<>(this, WitherBoss.class));
         this.targetSelector.addGoal(5, new WarMachineTargetGoal<>(this, Warden.class));
         this.targetSelector.addGoal(2, new WarMachineTargetGoal<>(this, Player.class));
-        this.targetSelector.addGoal(3, new WarMachineTargetGoal<>(this, AbstractFriendEntity.class));
+        this.targetSelector.addGoal(2, new WarMachineTargetGoal<>(this, BerserkWarMachineEntity.class));
+        this.targetSelector.addGoal(2, new WarMachineTargetGoal<>(this, AbstractFriendEntity.class));
         this.targetSelector.addGoal(
                 1, new WarMachineTargetGoal.HurtBy(this, WarMachineEntity.class).setAlertOthers());
         this.goalSelector.addGoal(1, new SoldierAvoidThrowableGoal<>(this));
@@ -406,7 +411,8 @@ public final class WarMachineEntity extends AbstractDualGunSoldierEntity {
                         (float) attrs.gunRadius,
                         attrs.seeTimeToStopMove,
                         (float) attrs.gunStrafeOuterRingFrac,
-                        (float) attrs.gunStrafeInnerRingFrac);
+                        (float) attrs.gunStrafeInnerRingFrac,
+                        10.0D);
         this.gunGoal =
                 new MobGunRangedMoveGoal<>(
                         this,

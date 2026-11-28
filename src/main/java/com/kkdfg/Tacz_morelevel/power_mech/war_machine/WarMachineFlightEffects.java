@@ -1,16 +1,17 @@
 package com.kkdfg.Tacz_morelevel.power_mech.war_machine;
 
-import com.kkdfg.Tacz_morelevel.entity.custom.WarMachineEntity;
+import com.kkdfg.Tacz_morelevel.item.custom.PowerMechBulletproofArmorItem;
 import com.kkdfg.Tacz_morelevel.item.custom.PowerMechFlightState;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.Mob;
 
 /** 战争机器飞行持续粒子：固定间隔与数量，不读胸甲能量。 */
 public final class WarMachineFlightEffects {
 
     private WarMachineFlightEffects() {}
 
-    public static void tickEmit(WarMachineEntity entity) {
+    public static void tickEmit(Mob entity) {
         if (entity.level().isClientSide()) {
             return;
         }
@@ -33,7 +34,7 @@ public final class WarMachineFlightEffects {
     }
 
     private static void emitAt(
-            ServerLevel level, WarMachineEntity entity, float[] local, int flames, int smokes) {
+            ServerLevel level, Mob entity, float[] local, int flames, int smokes) {
         double[] world =
                 WarMachineFlightParticleLayout.toWorldPosition(
                         entity, local[0], local[1], local[2]);
@@ -42,7 +43,9 @@ public final class WarMachineFlightEffects {
         double z = world[2];
         if (flames > 0) {
             level.sendParticles(
-                    ParticleTypes.FLAME,
+                    PowerMechBulletproofArmorItem.isBlackChest(entity)
+                            ? ParticleTypes.SOUL_FIRE_FLAME
+                            : ParticleTypes.FLAME,
                     x,
                     y,
                     z,

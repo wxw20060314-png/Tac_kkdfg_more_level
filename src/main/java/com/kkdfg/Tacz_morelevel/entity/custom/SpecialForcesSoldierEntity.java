@@ -106,6 +106,7 @@ public final class SpecialForcesSoldierEntity extends AbstractPlayerLikeSoldierE
     @Override
     protected void registerGoals() {
         super.registerGoals();
+        this.targetSelector.addGoal(2, new MobGunNearestAttackablePassthroughTargetGoal<>(this, BerserkWarMachineEntity.class, false));
         this.targetSelector.addGoal(1, new SoldierHurtByTargetGoal(this,SpecialForcesSoldierEntity.class).setAlertOthers());
         this.goalSelector.addGoal(0, new FlashedStunGoal(this));
         this.goalSelector.addGoal(0, new FloatGoal(this));

@@ -21,7 +21,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import org.slf4j.Logger;
@@ -97,10 +96,6 @@ public final class PunisherShoulderCannonShoot {
     private static void fireOnce(
             AbstractShoulderCannonEntity cannon, LivingEntity host, LivingEntity target) {
         Level level = cannon.level();
-        ItemStack gunStack = TaczGunMobHelper.createPlayerGunStack(RPG_GUN_ID);
-        if (gunStack.isEmpty()) {
-            return;
-        }
         Optional<CommonGunIndex> indexOpt = TimelessAPI.getCommonGunIndex(RPG_GUN_ID);
         if (indexOpt.isEmpty()) {
             return;
@@ -123,10 +118,11 @@ public final class PunisherShoulderCannonShoot {
         }
         dir = dir.normalize();
         EntityKineticBullet bullet =
-                new EntityKineticBullet(
-                        level, host, gunStack, ammoId, RPG_GUN_ID, false, gunData, bulletData);
+                cannon.createShoulderBullet(host, RPG_GUN_ID, gunData, bulletData);
+        if (bullet == null) {
+            return;
+        }
         applySmallExplosion(bullet);
-        AbstractShoulderCannonEntity.markShoulderBullet(bullet);
         CompoundTag data = bullet.getPersistentData();
         data.putBoolean(TAG_PUNISHER_SHOULDER, true);
         double x = from.x + dir.x * 0.35D;
