@@ -51,3 +51,5 @@ _tmp_cataclysm/
 
 # Files from Forge MDK
 forge*changelog.txt
+# Generated outputs
+/outputs/

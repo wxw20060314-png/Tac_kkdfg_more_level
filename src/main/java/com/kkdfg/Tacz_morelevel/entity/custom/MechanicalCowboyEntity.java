@@ -80,7 +80,7 @@ public final class MechanicalCowboyEntity extends AbstractHolsterGunSoldierEntit
                     .build();
 
     /** 防御显示等级。{@code amplifier + 1}，伤害先除以 {@code 等级 + 1}。 */
-    private static final int DEFENCE_LEVEL = 10;
+    private static final int DEFENCE_LEVEL = 7;
 
     private final MobGunSimThreadCoverStrafeMoveGoal<MechanicalCowboyEntity> gunGoal =
             new MobGunSimThreadCoverStrafeMoveGoal<>(
