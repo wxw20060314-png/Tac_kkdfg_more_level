@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "texture": "tacz_morelevel:textures/guidebook/book_flip.png",
+  "x": 0,
+  "y": -80,
+  "width": 480,
+  "height": 480,
+  "frames": [
+    {
+      "rect": [
+        0,
+        0,
+        444,
+        444
+      ],
+      "duration_ms": 40
+    },
+    {
+      "rect": [
+        444,
+        0,
+        443,
+        444
+      ],
+      "duration_ms": 40
+    },
+    {
+      "rect": [
+        887,
+        0,
+        443,
+        444
+      ],
+      "duration_ms": 40
+    },
+    {
+      "rect": [
+        1330,
+        0,
+        444,
+        444
+      ],
+      "duration_ms": 40
+    },
+    {
+      "rect": [
+        0,
+        444,
+        444,
+        443
+      ],
+      "duration_ms": 40
+    },
+    {
+      "rect": [
+        444,
+        444,
+        443,
+        443
+      ],
+      "duration_ms": 40
+    },
+    {
+      "rect": [
+        887,
+        444,
+        443,
+        443
+      ],
+      "duration_ms": 40
+    },
+    {
+      "rect": [
+        1330,
+        444,
+        444,
+        443
+      ],
+      "duration_ms": 40
+    }
+  ]
+}

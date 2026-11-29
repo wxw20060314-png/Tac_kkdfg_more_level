@@ -28,6 +28,7 @@ public final class ModCreativeModeTabs {
                                     .title(Component.translatable("itemGroup.tacz_morelevel.main"))
                                     .displayItems(
                                             (params, output) -> {
+                                                output.accept(ModItems.GUIDE_BOOK.get());
                                                 output.accept(ModItems.GRENADE.get());
                                                 output.accept(ModItems.FLASHBANG.get());
                                                 output.accept(ModItems.MOLOTOV.get());

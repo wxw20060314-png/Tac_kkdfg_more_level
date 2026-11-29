@@ -1,0 +1,245 @@
+{
+  "schema_version": 1,
+  "components": [
+    {
+      "type": "text",
+      "x": 40,
+      "y": 34,
+      "width": 176,
+      "height": 26,
+      "line_height": 11,
+      "color": "#49352A",
+      "text": {
+        "translate": "guide.tacz_morelevel.armor.entry.sixth_bulletproof.title"
+      }
+    },
+    {
+      "type": "text",
+      "x": 266,
+      "y": 34,
+      "width": 130,
+      "height": 18,
+      "line_height": 11,
+      "color": "#49352A",
+      "spans": [
+        {
+          "text": {
+            "translate": "guide.tacz_morelevel.recipe.crafting"
+          },
+          "bold": true,
+          "color": "#49352A"
+        }
+      ]
+    },
+    {
+      "type": "item",
+      "x": 410,
+      "y": 34,
+      "size": 18,
+      "item": "minecraft:crafting_table"
+    },
+    {
+      "type": "text",
+      "x": 40,
+      "y": 64,
+      "width": 170,
+      "height": 12,
+      "line_height": 11,
+      "color": "#49352A",
+      "spans": [
+        {
+          "text": {
+            "translate": "guide.tacz_morelevel.recipe.helmet"
+          },
+          "bold": true,
+          "color": "#49352A"
+        }
+      ]
+    },
+    {
+      "type": "recipe",
+      "id": "recipe_helmet",
+      "x": 40,
+      "y": 82,
+      "width": 170,
+      "height": 66,
+      "slot_size": 20,
+      "gap": 2,
+      "columns": 3,
+      "rows": 2,
+      "ingredients": [
+        "minecraft:string",
+        "tacz_morelevel:sixth_steel_ingot",
+        "minecraft:string",
+        "tacz_morelevel:sixth_steel_ingot",
+        "tacz_morelevel:obsidian_helmet",
+        "tacz_morelevel:sixth_steel_ingot"
+      ],
+      "result": {
+        "id": "tacz_morelevel:sixth_bulletproof_helmet",
+        "count": 1
+      }
+    },
+    {
+      "type": "text",
+      "x": 40,
+      "y": 166,
+      "width": 170,
+      "height": 12,
+      "line_height": 11,
+      "color": "#49352A",
+      "spans": [
+        {
+          "text": {
+            "translate": "guide.tacz_morelevel.recipe.chestplate"
+          },
+          "bold": true,
+          "color": "#49352A"
+        }
+      ]
+    },
+    {
+      "type": "recipe",
+      "id": "recipe_chestplate",
+      "x": 40,
+      "y": 184,
+      "width": 170,
+      "height": 66,
+      "slot_size": 20,
+      "gap": 2,
+      "columns": 3,
+      "rows": 3,
+      "ingredients": [
+        "minecraft:string",
+        null,
+        "minecraft:string",
+        "tacz_morelevel:sixth_steel_ingot",
+        "tacz_morelevel:obsidian_chestplate",
+        "tacz_morelevel:sixth_steel_ingot",
+        "tacz_morelevel:sixth_steel_ingot",
+        "tacz_morelevel:sixth_steel_ingot",
+        "tacz_morelevel:sixth_steel_ingot"
+      ],
+      "result": {
+        "id": "tacz_morelevel:sixth_bulletproof_chestplate",
+        "count": 1
+      }
+    },
+    {
+      "type": "text",
+      "x": 266,
+      "y": 64,
+      "width": 170,
+      "height": 12,
+      "line_height": 11,
+      "color": "#49352A",
+      "spans": [
+        {
+          "text": {
+            "translate": "guide.tacz_morelevel.recipe.leggings"
+          },
+          "bold": true,
+          "color": "#49352A"
+        }
+      ]
+    },
+    {
+      "type": "recipe",
+      "id": "recipe_leggings",
+      "x": 266,
+      "y": 82,
+      "width": 170,
+      "height": 66,
+      "slot_size": 20,
+      "gap": 2,
+      "columns": 3,
+      "rows": 3,
+      "ingredients": [
+        "minecraft:string",
+        null,
+        "minecraft:string",
+        "tacz_morelevel:sixth_steel_ingot",
+        "tacz_morelevel:obsidian_leggings",
+        "tacz_morelevel:sixth_steel_ingot",
+        "tacz_morelevel:sixth_steel_ingot",
+        "tacz_morelevel:sixth_steel_ingot",
+        "tacz_morelevel:sixth_steel_ingot"
+      ],
+      "result": {
+        "id": "tacz_morelevel:sixth_bulletproof_leggings",
+        "count": 1
+      }
+    },
+    {
+      "type": "text",
+      "x": 266,
+      "y": 166,
+      "width": 170,
+      "height": 12,
+      "line_height": 11,
+      "color": "#49352A",
+      "spans": [
+        {
+          "text": {
+            "translate": "guide.tacz_morelevel.recipe.boots"
+          },
+          "bold": true,
+          "color": "#49352A"
+        }
+      ]
+    },
+    {
+      "type": "recipe",
+      "id": "recipe_boots",
+      "x": 266,
+      "y": 184,
+      "width": 170,
+      "height": 66,
+      "slot_size": 20,
+      "gap": 2,
+      "columns": 3,
+      "rows": 3,
+      "ingredients": [
+        "tacz_morelevel:sixth_steel_ingot",
+        null,
+        "tacz_morelevel:sixth_steel_ingot",
+        "minecraft:string",
+        "tacz_morelevel:obsidian_boots",
+        "minecraft:string",
+        "tacz_morelevel:sixth_steel_ingot",
+        null,
+        "tacz_morelevel:sixth_steel_ingot"
+      ],
+      "result": {
+        "id": "tacz_morelevel:sixth_bulletproof_boots",
+        "count": 1
+      }
+    },
+    {
+      "type": "link",
+      "x": 65,
+      "y": 266,
+      "width": 150,
+      "height": 16,
+      "text": {
+        "translate": "guide.tacz_morelevel.recipe.back"
+      },
+      "target": "tacz_morelevel:armor/sixth_bulletproof",
+      "color": "#6B4730",
+      "hover_color": "#B86125"
+    },
+    {
+      "type": "link",
+      "x": 280,
+      "y": 266,
+      "width": 125,
+      "height": 16,
+      "text": {
+        "translate": "guide.tacz_morelevel.nav.home"
+      },
+      "target": "tacz_morelevel:root",
+      "color": "#6B4730",
+      "hover_color": "#B86125"
+    }
+  ]
+}

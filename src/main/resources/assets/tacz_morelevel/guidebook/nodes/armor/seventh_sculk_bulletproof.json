@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "components": [
+    {
+      "type": "text",
+      "x": 40,
+      "y": 34,
+      "width": 176,
+      "height": 26,
+      "line_height": 11,
+      "color": "#49352A",
+      "text": {
+        "translate": "guide.tacz_morelevel.armor.entry.seventh_sculk_bulletproof.title"
+      }
+    },
+    {
+      "type": "text",
+      "x": 266,
+      "y": 36,
+      "width": 170,
+      "height": 14,
+      "line_height": 11,
+      "color": "#49352A",
+      "spans": [
+        {
+          "text": {
+            "translate": "guide.tacz_morelevel.armor.catalog.entry"
+          },
+          "bold": true,
+          "color": "#49352A"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "guide_armor_level",
+      "x": 266,
+      "y": 52,
+      "width": 170,
+      "height": 12,
+      "line_height": 11,
+      "color": "#49352A",
+      "text": {
+        "translate": "guide.tacz_morelevel.armor.level.8"
+      }
+    },
+    {
+      "type": "entity",
+      "x": 48,
+      "y": 68,
+      "width": 160,
+      "height": 146,
+      "entity": "minecraft:armor_stand",
+      "nbt": "{ShowArms:1b,NoBasePlate:1b}",
+      "rotation": 150,
+      "auto_rotate": false,
+      "follow_mouse": true,
+      "equipment": {
+        "head": "tacz_morelevel:seventh_sculk_bulletproof_helmet",
+        "chest": "tacz_morelevel:seventh_sculk_bulletproof_chestplate",
+        "legs": "tacz_morelevel:seventh_sculk_bulletproof_leggings",
+        "feet": "tacz_morelevel:seventh_sculk_bulletproof_boots"
+      }
+    },
+    {
+      "type": "item",
+      "x": 54,
+      "y": 224,
+      "size": 24,
+      "item": "tacz_morelevel:seventh_sculk_bulletproof_helmet"
+    },
+    {
+      "type": "item",
+      "x": 95,
+      "y": 224,
+      "size": 24,
+      "item": "tacz_morelevel:seventh_sculk_bulletproof_chestplate"
+    },
+    {
+      "type": "item",
+      "x": 136,
+      "y": 224,
+      "size": 24,
+      "item": "tacz_morelevel:seventh_sculk_bulletproof_leggings"
+    },
+    {
+      "type": "item",
+      "x": 177,
+      "y": 224,
+      "size": 24,
+      "item": "tacz_morelevel:seventh_sculk_bulletproof_boots"
+    },
+    {
+      "type": "text",
+      "x": 266,
+      "y": 70,
+      "width": 170,
+      "height": 144,
+      "line_height": 11,
+      "color": "#49352A",
+      "text": {
+        "translate": "guide.tacz_morelevel.armor.entry.seventh_sculk_bulletproof.summary"
+      }
+    },
+    {
+      "type": "link",
+      "x": 266,
+      "y": 224,
+      "width": 170,
+      "height": 16,
+      "text": {
+        "translate": "guide.tacz_morelevel.armor.catalog.read"
+      },
+      "target": "tacz_morelevel:armor/seventh_sculk_bulletproof/background",
+      "color": "#6B4730",
+      "hover_color": "#B86125"
+    },
+    {
+      "type": "link",
+      "x": 65,
+      "y": 266,
+      "width": 150,
+      "height": 16,
+      "text": {
+        "translate": "guide.tacz_morelevel.armor.catalog.back"
+      },
+      "target": "tacz_morelevel:armor/index_3",
+      "color": "#6B4730",
+      "hover_color": "#B86125"
+    },
+    {
+      "type": "link",
+      "x": 280,
+      "y": 266,
+      "width": 125,
+      "height": 16,
+      "text": {
+        "translate": "guide.tacz_morelevel.nav.home"
+      },
+      "target": "tacz_morelevel:root",
+      "color": "#6B4730",
+      "hover_color": "#B86125"
+    },
+    {
+      "type": "link",
+      "id": "guide_recipe_link",
+      "x": 266,
+      "y": 244,
+      "width": 170,
+      "height": 16,
+      "text": {
+        "translate": "guide.tacz_morelevel.recipe.nav"
+      },
+      "target": "tacz_morelevel:armor/seventh_sculk_bulletproof/recipes",
+      "color": "#6B4730",
+      "hover_color": "#B86125"
+    }
+  ]
+}

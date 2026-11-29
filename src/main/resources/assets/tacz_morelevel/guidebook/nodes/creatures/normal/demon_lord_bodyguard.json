@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "components": [
+    {
+      "type": "text",
+      "x": 40,
+      "y": 34,
+      "width": 176,
+      "height": 18,
+      "line_height": 12,
+      "color": "#49352A",
+      "text": {
+        "translate": "entity.tacz_morelevel.demon_lord_bodyguard"
+      }
+    },
+    {
+      "type": "entity",
+      "x": 48,
+      "y": 62,
+      "width": 160,
+      "height": 188,
+      "entity": "tacz_morelevel:demon_lord_bodyguard",
+      "rotation": 150,
+      "auto_rotate": false,
+      "follow_mouse": true
+    },
+    {
+      "type": "text",
+      "x": 266,
+      "y": 36,
+      "width": 170,
+      "height": 18,
+      "line_height": 12,
+      "color": "#49352A",
+      "spans": [
+        {
+          "text": {
+            "translate": "guide.tacz_morelevel.entry.creature"
+          },
+          "bold": true,
+          "color": "#49352A"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 266,
+      "y": 78,
+      "width": 170,
+      "height": 48,
+      "line_height": 12,
+      "color": "#81694E",
+      "text": {
+        "translate": "guide.tacz_morelevel.entry.pending"
+      }
+    },
+    {
+      "type": "link",
+      "x": 85,
+      "y": 266,
+      "width": 125,
+      "height": 16,
+      "text": {
+        "translate": "guide.tacz_morelevel.nav.normal"
+      },
+      "target": "tacz_morelevel:creatures/normal_2",
+      "color": "#6B4730",
+      "hover_color": "#B86125"
+    },
+    {
+      "type": "link",
+      "x": 280,
+      "y": 266,
+      "width": 125,
+      "height": 16,
+      "text": {
+        "translate": "guide.tacz_morelevel.nav.home"
+      },
+      "target": "tacz_morelevel:root",
+      "color": "#6B4730",
+      "hover_color": "#B86125"
+    }
+  ]
+}

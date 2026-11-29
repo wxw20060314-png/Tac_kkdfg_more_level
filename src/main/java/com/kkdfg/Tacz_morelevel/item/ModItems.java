@@ -43,6 +43,9 @@ public final class ModItems {
     public static final DeferredRegister<Item> ITEMS =
             DeferredRegister.create(ForgeRegistries.ITEMS, Tacz_MoreLevel.MOD_ID);
 
+    public static final RegistryObject<Item> GUIDE_BOOK =
+            ITEMS.register("guide_book", () -> new GuideBookItem(new Item.Properties().stacksTo(1)));
+
     /** 刷怪蛋底色均为红色系，斑点略深以便辨认；等级越高底色越深（民兵→超级特种兵）。 */
     public static final RegistryObject<Item> MILITIA_SPAWN_EGG =
             ITEMS.register(

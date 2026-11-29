@@ -1,0 +1,449 @@
+{
+  "schema_version": 1,
+  "components": [
+    {
+      "type": "text",
+      "x": 40,
+      "y": 34,
+      "width": 176,
+      "height": 26,
+      "line_height": 11,
+      "color": "#49352A",
+      "text": {
+        "translate": "guide.tacz_morelevel.armor.entry.first_bulletproof.title"
+      }
+    },
+    {
+      "type": "text",
+      "x": 266,
+      "y": 34,
+      "width": 130,
+      "height": 18,
+      "line_height": 11,
+      "color": "#49352A",
+      "spans": [
+        {
+          "text": {
+            "translate": "guide.tacz_morelevel.recipe.crafting"
+          },
+          "bold": true,
+          "color": "#49352A"
+        }
+      ]
+    },
+    {
+      "type": "item",
+      "x": 410,
+      "y": 34,
+      "size": 18,
+      "item": "minecraft:crafting_table"
+    },
+    {
+      "type": "text",
+      "x": 40,
+      "y": 64,
+      "width": 170,
+      "height": 12,
+      "line_height": 11,
+      "color": "#49352A",
+      "spans": [
+        {
+          "text": {
+            "translate": "guide.tacz_morelevel.recipe.helmet"
+          },
+          "bold": true,
+          "color": "#49352A"
+        }
+      ]
+    },
+    {
+      "type": "recipe",
+      "id": "recipe_helmet",
+      "x": 40,
+      "y": 82,
+      "width": 170,
+      "height": 66,
+      "slot_size": 20,
+      "gap": 2,
+      "columns": 3,
+      "rows": 2,
+      "ingredients": [
+        "minecraft:string",
+        [
+          "minecraft:oak_planks",
+          "minecraft:birch_planks",
+          "minecraft:spruce_planks",
+          "minecraft:jungle_planks",
+          "minecraft:acacia_planks",
+          "minecraft:dark_oak_planks",
+          "minecraft:mangrove_planks",
+          "minecraft:cherry_planks",
+          "minecraft:bamboo_planks",
+          "minecraft:crimson_planks",
+          "minecraft:warped_planks"
+        ],
+        "minecraft:string",
+        [
+          "minecraft:oak_planks",
+          "minecraft:birch_planks",
+          "minecraft:spruce_planks",
+          "minecraft:jungle_planks",
+          "minecraft:acacia_planks",
+          "minecraft:dark_oak_planks",
+          "minecraft:mangrove_planks",
+          "minecraft:cherry_planks",
+          "minecraft:bamboo_planks",
+          "minecraft:crimson_planks",
+          "minecraft:warped_planks"
+        ],
+        "minecraft:leather_helmet",
+        [
+          "minecraft:oak_planks",
+          "minecraft:birch_planks",
+          "minecraft:spruce_planks",
+          "minecraft:jungle_planks",
+          "minecraft:acacia_planks",
+          "minecraft:dark_oak_planks",
+          "minecraft:mangrove_planks",
+          "minecraft:cherry_planks",
+          "minecraft:bamboo_planks",
+          "minecraft:crimson_planks",
+          "minecraft:warped_planks"
+        ]
+      ],
+      "result": {
+        "id": "tacz_morelevel:first_bulletproof_helmet",
+        "count": 1
+      }
+    },
+    {
+      "type": "text",
+      "x": 40,
+      "y": 166,
+      "width": 170,
+      "height": 12,
+      "line_height": 11,
+      "color": "#49352A",
+      "spans": [
+        {
+          "text": {
+            "translate": "guide.tacz_morelevel.recipe.chestplate"
+          },
+          "bold": true,
+          "color": "#49352A"
+        }
+      ]
+    },
+    {
+      "type": "recipe",
+      "id": "recipe_chestplate",
+      "x": 40,
+      "y": 184,
+      "width": 170,
+      "height": 66,
+      "slot_size": 20,
+      "gap": 2,
+      "columns": 3,
+      "rows": 3,
+      "ingredients": [
+        "minecraft:string",
+        null,
+        "minecraft:string",
+        [
+          "minecraft:oak_planks",
+          "minecraft:birch_planks",
+          "minecraft:spruce_planks",
+          "minecraft:jungle_planks",
+          "minecraft:acacia_planks",
+          "minecraft:dark_oak_planks",
+          "minecraft:mangrove_planks",
+          "minecraft:cherry_planks",
+          "minecraft:bamboo_planks",
+          "minecraft:crimson_planks",
+          "minecraft:warped_planks"
+        ],
+        "minecraft:leather_chestplate",
+        [
+          "minecraft:oak_planks",
+          "minecraft:birch_planks",
+          "minecraft:spruce_planks",
+          "minecraft:jungle_planks",
+          "minecraft:acacia_planks",
+          "minecraft:dark_oak_planks",
+          "minecraft:mangrove_planks",
+          "minecraft:cherry_planks",
+          "minecraft:bamboo_planks",
+          "minecraft:crimson_planks",
+          "minecraft:warped_planks"
+        ],
+        [
+          "minecraft:oak_planks",
+          "minecraft:birch_planks",
+          "minecraft:spruce_planks",
+          "minecraft:jungle_planks",
+          "minecraft:acacia_planks",
+          "minecraft:dark_oak_planks",
+          "minecraft:mangrove_planks",
+          "minecraft:cherry_planks",
+          "minecraft:bamboo_planks",
+          "minecraft:crimson_planks",
+          "minecraft:warped_planks"
+        ],
+        [
+          "minecraft:oak_planks",
+          "minecraft:birch_planks",
+          "minecraft:spruce_planks",
+          "minecraft:jungle_planks",
+          "minecraft:acacia_planks",
+          "minecraft:dark_oak_planks",
+          "minecraft:mangrove_planks",
+          "minecraft:cherry_planks",
+          "minecraft:bamboo_planks",
+          "minecraft:crimson_planks",
+          "minecraft:warped_planks"
+        ],
+        [
+          "minecraft:oak_planks",
+          "minecraft:birch_planks",
+          "minecraft:spruce_planks",
+          "minecraft:jungle_planks",
+          "minecraft:acacia_planks",
+          "minecraft:dark_oak_planks",
+          "minecraft:mangrove_planks",
+          "minecraft:cherry_planks",
+          "minecraft:bamboo_planks",
+          "minecraft:crimson_planks",
+          "minecraft:warped_planks"
+        ]
+      ],
+      "result": {
+        "id": "tacz_morelevel:first_bulletproof_chestplate",
+        "count": 1
+      }
+    },
+    {
+      "type": "text",
+      "x": 266,
+      "y": 64,
+      "width": 170,
+      "height": 12,
+      "line_height": 11,
+      "color": "#49352A",
+      "spans": [
+        {
+          "text": {
+            "translate": "guide.tacz_morelevel.recipe.leggings"
+          },
+          "bold": true,
+          "color": "#49352A"
+        }
+      ]
+    },
+    {
+      "type": "recipe",
+      "id": "recipe_leggings",
+      "x": 266,
+      "y": 82,
+      "width": 170,
+      "height": 66,
+      "slot_size": 20,
+      "gap": 2,
+      "columns": 3,
+      "rows": 3,
+      "ingredients": [
+        "minecraft:string",
+        null,
+        "minecraft:string",
+        [
+          "minecraft:oak_planks",
+          "minecraft:birch_planks",
+          "minecraft:spruce_planks",
+          "minecraft:jungle_planks",
+          "minecraft:acacia_planks",
+          "minecraft:dark_oak_planks",
+          "minecraft:mangrove_planks",
+          "minecraft:cherry_planks",
+          "minecraft:bamboo_planks",
+          "minecraft:crimson_planks",
+          "minecraft:warped_planks"
+        ],
+        "minecraft:leather_leggings",
+        [
+          "minecraft:oak_planks",
+          "minecraft:birch_planks",
+          "minecraft:spruce_planks",
+          "minecraft:jungle_planks",
+          "minecraft:acacia_planks",
+          "minecraft:dark_oak_planks",
+          "minecraft:mangrove_planks",
+          "minecraft:cherry_planks",
+          "minecraft:bamboo_planks",
+          "minecraft:crimson_planks",
+          "minecraft:warped_planks"
+        ],
+        [
+          "minecraft:oak_planks",
+          "minecraft:birch_planks",
+          "minecraft:spruce_planks",
+          "minecraft:jungle_planks",
+          "minecraft:acacia_planks",
+          "minecraft:dark_oak_planks",
+          "minecraft:mangrove_planks",
+          "minecraft:cherry_planks",
+          "minecraft:bamboo_planks",
+          "minecraft:crimson_planks",
+          "minecraft:warped_planks"
+        ],
+        [
+          "minecraft:oak_planks",
+          "minecraft:birch_planks",
+          "minecraft:spruce_planks",
+          "minecraft:jungle_planks",
+          "minecraft:acacia_planks",
+          "minecraft:dark_oak_planks",
+          "minecraft:mangrove_planks",
+          "minecraft:cherry_planks",
+          "minecraft:bamboo_planks",
+          "minecraft:crimson_planks",
+          "minecraft:warped_planks"
+        ],
+        [
+          "minecraft:oak_planks",
+          "minecraft:birch_planks",
+          "minecraft:spruce_planks",
+          "minecraft:jungle_planks",
+          "minecraft:acacia_planks",
+          "minecraft:dark_oak_planks",
+          "minecraft:mangrove_planks",
+          "minecraft:cherry_planks",
+          "minecraft:bamboo_planks",
+          "minecraft:crimson_planks",
+          "minecraft:warped_planks"
+        ]
+      ],
+      "result": {
+        "id": "tacz_morelevel:first_bulletproof_leggings",
+        "count": 1
+      }
+    },
+    {
+      "type": "text",
+      "x": 266,
+      "y": 166,
+      "width": 170,
+      "height": 12,
+      "line_height": 11,
+      "color": "#49352A",
+      "spans": [
+        {
+          "text": {
+            "translate": "guide.tacz_morelevel.recipe.boots"
+          },
+          "bold": true,
+          "color": "#49352A"
+        }
+      ]
+    },
+    {
+      "type": "recipe",
+      "id": "recipe_boots",
+      "x": 266,
+      "y": 184,
+      "width": 170,
+      "height": 66,
+      "slot_size": 20,
+      "gap": 2,
+      "columns": 3,
+      "rows": 3,
+      "ingredients": [
+        [
+          "minecraft:oak_planks",
+          "minecraft:birch_planks",
+          "minecraft:spruce_planks",
+          "minecraft:jungle_planks",
+          "minecraft:acacia_planks",
+          "minecraft:dark_oak_planks",
+          "minecraft:mangrove_planks",
+          "minecraft:cherry_planks",
+          "minecraft:bamboo_planks",
+          "minecraft:crimson_planks",
+          "minecraft:warped_planks"
+        ],
+        null,
+        [
+          "minecraft:oak_planks",
+          "minecraft:birch_planks",
+          "minecraft:spruce_planks",
+          "minecraft:jungle_planks",
+          "minecraft:acacia_planks",
+          "minecraft:dark_oak_planks",
+          "minecraft:mangrove_planks",
+          "minecraft:cherry_planks",
+          "minecraft:bamboo_planks",
+          "minecraft:crimson_planks",
+          "minecraft:warped_planks"
+        ],
+        "minecraft:string",
+        "minecraft:leather_boots",
+        "minecraft:string",
+        [
+          "minecraft:oak_planks",
+          "minecraft:birch_planks",
+          "minecraft:spruce_planks",
+          "minecraft:jungle_planks",
+          "minecraft:acacia_planks",
+          "minecraft:dark_oak_planks",
+          "minecraft:mangrove_planks",
+          "minecraft:cherry_planks",
+          "minecraft:bamboo_planks",
+          "minecraft:crimson_planks",
+          "minecraft:warped_planks"
+        ],
+        null,
+        [
+          "minecraft:oak_planks",
+          "minecraft:birch_planks",
+          "minecraft:spruce_planks",
+          "minecraft:jungle_planks",
+          "minecraft:acacia_planks",
+          "minecraft:dark_oak_planks",
+          "minecraft:mangrove_planks",
+          "minecraft:cherry_planks",
+          "minecraft:bamboo_planks",
+          "minecraft:crimson_planks",
+          "minecraft:warped_planks"
+        ]
+      ],
+      "result": {
+        "id": "tacz_morelevel:first_bulletproof_boots",
+        "count": 1
+      }
+    },
+    {
+      "type": "link",
+      "x": 65,
+      "y": 266,
+      "width": 150,
+      "height": 16,
+      "text": {
+        "translate": "guide.tacz_morelevel.recipe.back"
+      },
+      "target": "tacz_morelevel:armor/first_bulletproof",
+      "color": "#6B4730",
+      "hover_color": "#B86125"
+    },
+    {
+      "type": "link",
+      "x": 280,
+      "y": 266,
+      "width": 125,
+      "height": 16,
+      "text": {
+        "translate": "guide.tacz_morelevel.nav.home"
+      },
+      "target": "tacz_morelevel:root",
+      "color": "#6B4730",
+      "hover_color": "#B86125"
+    }
+  ]
+}

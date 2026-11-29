@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "components": [
+    {
+      "type": "image",
+      "x": 52,
+      "y": 38,
+      "width": 152,
+      "height": 52,
+      "texture": "tacz_morelevel:textures/guidebook/manual_logo.png"
+    },
+    {
+      "type": "text",
+      "x": 40,
+      "y": 112,
+      "width": 176,
+      "height": 20,
+      "color": "#49352A",
+      "line_height": 12,
+      "spans": [
+        {
+          "text": {
+            "translate": "guide.tacz_morelevel.items.title"
+          },
+          "bold": true,
+          "color": "#49352A"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 40,
+      "y": 141,
+      "width": 176,
+      "height": 72,
+      "color": "#49352A",
+      "line_height": 12,
+      "text": {
+        "translate": "guide.tacz_morelevel.items.introduction"
+      }
+    },
+    {
+      "type": "link",
+      "x": 85,
+      "y": 266,
+      "width": 125,
+      "height": 16,
+      "text": {
+        "translate": "guide.tacz_morelevel.nav.home"
+      },
+      "target": "tacz_morelevel:root",
+      "color": "#6B4730",
+      "hover_color": "#B86125"
+    },
+    {
+      "type": "text",
+      "x": 266,
+      "y": 36,
+      "width": 170,
+      "height": 16,
+      "color": "#49352A",
+      "line_height": 12,
+      "spans": [
+        {
+          "text": {
+            "translate": "guide.tacz_morelevel.items.subtitle"
+          },
+          "bold": true,
+          "color": "#49352A"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 266,
+      "y": 84,
+      "width": 170,
+      "height": 48,
+      "color": "#81694E",
+      "line_height": 12,
+      "text": {
+        "translate": "guide.tacz_morelevel.chapter.pending"
+      }
+    }
+  ]
+}

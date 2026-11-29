@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "components": [
+    {
+      "type": "text",
+      "x": 40,
+      "y": 34,
+      "width": 176,
+      "height": 18,
+      "line_height": 12,
+      "color": "#49352A",
+      "text": {
+        "translate": "entity.tacz_morelevel.annihilator"
+      }
+    },
+    {
+      "type": "entity",
+      "x": 48,
+      "y": 62,
+      "width": 160,
+      "height": 188,
+      "entity": "tacz_morelevel:annihilator",
+      "rotation": 150,
+      "auto_rotate": false,
+      "follow_mouse": true,
+      "equipment": {
+        "head": "tacz_morelevel:spacetime_bulletproof_helmet",
+        "chest": "tacz_morelevel:spacetime_bulletproof_chestplate",
+        "legs": "tacz_morelevel:spacetime_bulletproof_leggings",
+        "feet": "tacz_morelevel:spacetime_bulletproof_boots"
+      }
+    },
+    {
+      "type": "text",
+      "x": 266,
+      "y": 36,
+      "width": 170,
+      "height": 18,
+      "line_height": 12,
+      "color": "#49352A",
+      "spans": [
+        {
+          "text": {
+            "translate": "guide.tacz_morelevel.entry.boss"
+          },
+          "bold": true,
+          "color": "#49352A"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 266,
+      "y": 62,
+      "width": 170,
+      "height": 48,
+      "line_height": 12,
+      "color": "#49352A",
+      "text": {
+        "translate": "guide.tacz_morelevel.creature.annihilator.background.summary"
+      }
+    },
+    {
+      "type": "link",
+      "x": 266,
+      "y": 116,
+      "width": 170,
+      "height": 16,
+      "text": {
+        "translate": "guide.tacz_morelevel.nav.background"
+      },
+      "target": "tacz_morelevel:creatures/bosses/annihilator/background",
+      "color": "#6B4730",
+      "hover_color": "#B86125"
+    },
+    {
+      "type": "link",
+      "x": 85,
+      "y": 266,
+      "width": 125,
+      "height": 16,
+      "text": {
+        "translate": "guide.tacz_morelevel.nav.bosses"
+      },
+      "target": "tacz_morelevel:creatures/bosses",
+      "color": "#6B4730",
+      "hover_color": "#B86125"
+    },
+    {
+      "type": "link",
+      "x": 280,
+      "y": 266,
+      "width": 125,
+      "height": 16,
+      "text": {
+        "translate": "guide.tacz_morelevel.nav.home"
+      },
+      "target": "tacz_morelevel:root",
+      "color": "#6B4730",
+      "hover_color": "#B86125"
+    },
+    {
+      "type": "text",
+      "id": "guide_armor_title",
+      "x": 266,
+      "y": 137,
+      "width": 170,
+      "height": 16,
+      "spans": [
+        {
+          "text": {
+            "translate": "guide.tacz_morelevel.armor.level.equipped.7"
+          },
+          "bold": true,
+          "color": "#49352A"
+        }
+      ]
+    },
+    {
+      "type": "item",
+      "id": "guide_armor_head",
+      "x": 266,
+      "y": 163,
+      "size": 24,
+      "item": "tacz_morelevel:spacetime_bulletproof_helmet"
+    },
+    {
+      "type": "item",
+      "id": "guide_armor_chest",
+      "x": 300,
+      "y": 163,
+      "size": 24,
+      "item": "tacz_morelevel:spacetime_bulletproof_chestplate"
+    },
+    {
+      "type": "item",
+      "id": "guide_armor_legs",
+      "x": 334,
+      "y": 163,
+      "size": 24,
+      "item": "tacz_morelevel:spacetime_bulletproof_leggings"
+    },
+    {
+      "type": "item",
+      "id": "guide_armor_feet",
+      "x": 368,
+      "y": 163,
+      "size": 24,
+      "item": "tacz_morelevel:spacetime_bulletproof_boots"
+    },
+    {
+      "type": "link",
+      "id": "guide_armor_link",
+      "x": 266,
+      "y": 188,
+      "width": 170,
+      "height": 16,
+      "text": {
+        "translate": "guide.tacz_morelevel.armor.catalog.equipped"
+      },
+      "target": "tacz_morelevel:armor/spacetime_bulletproof",
+      "color": "#6B4730",
+      "hover_color": "#B86125"
+    }
+  ]
+}

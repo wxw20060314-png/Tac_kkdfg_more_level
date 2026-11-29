@@ -1,0 +1,213 @@
+{
+  "schema_version": 1,
+  "components": [
+    {
+      "type": "image",
+      "x": 40,
+      "y": 33,
+      "width": 176,
+      "height": 60,
+      "texture": "tacz_morelevel:textures/guidebook/manual_logo.png"
+    },
+    {
+      "type": "image",
+      "x": 40,
+      "y": 103,
+      "width": 176,
+      "height": 99,
+      "texture": "tacz_morelevel:textures/guidebook/ensemble_poster.png"
+    },
+    {
+      "type": "text",
+      "x": 40,
+      "y": 212,
+      "width": 176,
+      "height": 44,
+      "color": "#49352A",
+      "line_height": 12,
+      "text": {
+        "translate": "guide.tacz_morelevel.root.introduction"
+      }
+    },
+    {
+      "type": "link",
+      "x": 85,
+      "y": 266,
+      "width": 125,
+      "height": 16,
+      "text": {
+        "translate": "guide.tacz_morelevel.nav.start"
+      },
+      "target": "tacz_morelevel:prologue",
+      "color": "#6B4730",
+      "hover_color": "#B86125"
+    },
+    {
+      "type": "text",
+      "x": 266,
+      "y": 34,
+      "width": 170,
+      "height": 14,
+      "color": "#49352A",
+      "line_height": 12,
+      "spans": [
+        {
+          "text": {
+            "translate": "guide.tacz_morelevel.book.title"
+          },
+          "bold": true,
+          "color": "#49352A"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 266,
+      "y": 54,
+      "width": 170,
+      "height": 12,
+      "color": "#8B7054",
+      "line_height": 12,
+      "text": {
+        "translate": "guide.tacz_morelevel.root.contents"
+      }
+    },
+    {
+      "type": "button",
+      "x": 266,
+      "y": 74,
+      "width": 170,
+      "height": 24,
+      "text": {
+        "translate": "guide.tacz_morelevel.chapter.prologue"
+      },
+      "target": "tacz_morelevel:prologue",
+      "color": "#FFF0CC",
+      "hover_color": "#FFFFFF"
+    },
+    {
+      "type": "text",
+      "x": 272,
+      "y": 100,
+      "width": 164,
+      "height": 12,
+      "color": "#81694E",
+      "line_height": 12,
+      "text": {
+        "translate": "guide.tacz_morelevel.root.prologue_summary"
+      }
+    },
+    {
+      "type": "button",
+      "x": 266,
+      "y": 112,
+      "width": 170,
+      "height": 24,
+      "text": {
+        "translate": "guide.tacz_morelevel.chapter.creatures"
+      },
+      "target": "tacz_morelevel:creatures",
+      "color": "#FFF0CC",
+      "hover_color": "#FFFFFF"
+    },
+    {
+      "type": "text",
+      "x": 272,
+      "y": 138,
+      "width": 164,
+      "height": 12,
+      "color": "#81694E",
+      "line_height": 12,
+      "text": {
+        "translate": "guide.tacz_morelevel.root.creatures_summary"
+      }
+    },
+    {
+      "type": "button",
+      "x": 266,
+      "y": 150,
+      "width": 170,
+      "height": 24,
+      "text": {
+        "translate": "guide.tacz_morelevel.chapter.armor"
+      },
+      "target": "tacz_morelevel:armor",
+      "color": "#FFF0CC",
+      "hover_color": "#FFFFFF"
+    },
+    {
+      "type": "text",
+      "x": 272,
+      "y": 176,
+      "width": 164,
+      "height": 12,
+      "color": "#81694E",
+      "line_height": 12,
+      "text": {
+        "translate": "guide.tacz_morelevel.root.armor_summary"
+      }
+    },
+    {
+      "type": "button",
+      "x": 266,
+      "y": 188,
+      "width": 170,
+      "height": 24,
+      "text": {
+        "translate": "guide.tacz_morelevel.chapter.items"
+      },
+      "target": "tacz_morelevel:items",
+      "color": "#FFF0CC",
+      "hover_color": "#FFFFFF"
+    },
+    {
+      "type": "text",
+      "x": 272,
+      "y": 214,
+      "width": 164,
+      "height": 12,
+      "color": "#81694E",
+      "line_height": 12,
+      "text": {
+        "translate": "guide.tacz_morelevel.root.items_summary"
+      }
+    },
+    {
+      "type": "button",
+      "x": 266,
+      "y": 226,
+      "width": 170,
+      "height": 24,
+      "text": {
+        "translate": "guide.tacz_morelevel.chapter.gun_upgrade"
+      },
+      "target": "tacz_morelevel:gun_upgrade",
+      "color": "#FFF0CC",
+      "hover_color": "#FFFFFF"
+    },
+    {
+      "type": "text",
+      "x": 272,
+      "y": 252,
+      "width": 164,
+      "height": 12,
+      "color": "#81694E",
+      "line_height": 12,
+      "text": {
+        "translate": "guide.tacz_morelevel.root.upgrade_summary"
+      }
+    },
+    {
+      "type": "text",
+      "x": 278,
+      "y": 268,
+      "width": 150,
+      "height": 16,
+      "color": "#8B7054",
+      "line_height": 12,
+      "text": {
+        "translate": "guide.tacz_morelevel.root.hint"
+      }
+    }
+  ]
+}

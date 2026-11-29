@@ -275,3 +275,15 @@ publishing {
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8' // Use the UTF-8 charset for Java compilation
 }
+
+// Exercise guide resource reloads without starting Minecraft or adding test dependencies.
+tasks.register('guidebookSmokeTest', JavaExec) {
+    group = 'verification'
+    description = 'Checks guide JSON reload, deletion, and invalid-resource isolation.'
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.kkdfg.Tacz_morelevel.client.guide.GuideResourcesSmokeTest'
+    javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(17) }
+}
+
+tasks.named('check') { dependsOn tasks.named('guidebookSmokeTest') }

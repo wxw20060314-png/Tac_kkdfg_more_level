@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "components": [
+    {
+      "type": "text",
+      "x": 40,
+      "y": 34,
+      "width": 176,
+      "height": 26,
+      "line_height": 11,
+      "color": "#49352A",
+      "text": {
+        "translate": "guide.tacz_morelevel.recipe.material_title"
+      }
+    },
+    {
+      "type": "text",
+      "x": 266,
+      "y": 34,
+      "width": 170,
+      "height": 18,
+      "line_height": 11,
+      "color": "#49352A",
+      "spans": [
+        {
+          "text": {
+            "translate": "guide.tacz_morelevel.recipe.material_header"
+          },
+          "bold": true,
+          "color": "#49352A"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 40,
+      "y": 64,
+      "width": 176,
+      "height": 55,
+      "line_height": 11,
+      "color": "#49352A",
+      "text": {
+        "translate": "guide.tacz_morelevel.recipe.material_hint"
+      }
+    },
+    {
+      "type": "recipe",
+      "x": 40,
+      "y": 130,
+      "width": 170,
+      "height": 66,
+      "slot_size": 20,
+      "columns": 3,
+      "rows": 3,
+      "ingredients": [
+        "minecraft:obsidian",
+        "minecraft:obsidian",
+        "minecraft:obsidian",
+        "minecraft:obsidian",
+        "minecraft:netherite_ingot",
+        "minecraft:obsidian",
+        "minecraft:obsidian",
+        "minecraft:obsidian",
+        "minecraft:obsidian"
+      ],
+      "result": "tacz_morelevel:obsidian_item"
+    },
+    {
+      "type": "text",
+      "x": 266,
+      "y": 64,
+      "width": 170,
+      "height": 160,
+      "line_height": 11,
+      "color": "#49352A",
+      "text": {
+        "translate": "guide.tacz_morelevel.armor.entry.obsidian.summary"
+      }
+    },
+    {
+      "type": "link",
+      "x": 65,
+      "y": 266,
+      "width": 150,
+      "height": 16,
+      "text": {
+        "translate": "guide.tacz_morelevel.recipe.back_recipes"
+      },
+      "target": "tacz_morelevel:armor/obsidian/recipes",
+      "color": "#6B4730",
+      "hover_color": "#B86125"
+    },
+    {
+      "type": "link",
+      "x": 280,
+      "y": 266,
+      "width": 125,
+      "height": 16,
+      "text": {
+        "translate": "guide.tacz_morelevel.nav.home"
+      },
+      "target": "tacz_morelevel:root",
+      "color": "#6B4730",
+      "hover_color": "#B86125"
+    }
+  ]
+}

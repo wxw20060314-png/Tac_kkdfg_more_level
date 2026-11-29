@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "components": [
+    {
+      "type": "text",
+      "x": 40,
+      "y": 34,
+      "width": 176,
+      "height": 18,
+      "line_height": 12,
+      "color": "#49352A",
+      "text": {
+        "translate": "entity.tacz_morelevel.police"
+      }
+    },
+    {
+      "type": "entity",
+      "x": 48,
+      "y": 62,
+      "width": 160,
+      "height": 188,
+      "entity": "tacz_morelevel:police",
+      "rotation": 150,
+      "auto_rotate": false,
+      "follow_mouse": true,
+      "equipment": {
+        "head": {
+          "id": "tacz_morelevel:police_helmet",
+          "nbt": "{Enchantments:[{id:\"minecraft:protection\",lvl:4s}]}"
+        },
+        "chest": {
+          "id": "tacz_morelevel:police_chestplate",
+          "nbt": "{Enchantments:[{id:\"minecraft:protection\",lvl:4s}]}"
+        },
+        "legs": {
+          "id": "tacz_morelevel:police_leggings",
+          "nbt": "{Enchantments:[{id:\"minecraft:protection\",lvl:4s}]}"
+        },
+        "feet": {
+          "id": "tacz_morelevel:police_boots",
+          "nbt": "{Enchantments:[{id:\"minecraft:protection\",lvl:4s}]}"
+        }
+      }
+    },
+    {
+      "type": "text",
+      "x": 266,
+      "y": 36,
+      "width": 170,
+      "height": 18,
+      "line_height": 12,
+      "color": "#49352A",
+      "spans": [
+        {
+          "text": {
+            "translate": "guide.tacz_morelevel.entry.creature"
+          },
+          "bold": true,
+          "color": "#49352A"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 266,
+      "y": 78,
+      "width": 170,
+      "height": 48,
+      "line_height": 12,
+      "color": "#81694E",
+      "text": {
+        "translate": "guide.tacz_morelevel.entry.pending"
+      }
+    },
+    {
+      "type": "link",
+      "x": 85,
+      "y": 266,
+      "width": 125,
+      "height": 16,
+      "text": {
+        "translate": "guide.tacz_morelevel.nav.normal"
+      },
+      "target": "tacz_morelevel:creatures/normal_2",
+      "color": "#6B4730",
+      "hover_color": "#B86125"
+    },
+    {
+      "type": "link",
+      "x": 280,
+      "y": 266,
+      "width": 125,
+      "height": 16,
+      "text": {
+        "translate": "guide.tacz_morelevel.nav.home"
+      },
+      "target": "tacz_morelevel:root",
+      "color": "#6B4730",
+      "hover_color": "#B86125"
+    },
+    {
+      "type": "text",
+      "id": "guide_armor_title",
+      "x": 266,
+      "y": 137,
+      "width": 170,
+      "height": 16,
+      "spans": [
+        {
+          "text": {
+            "translate": "guide.tacz_morelevel.armor.level.equipped.4"
+          },
+          "bold": true,
+          "color": "#49352A"
+        }
+      ]
+    },
+    {
+      "type": "item",
+      "id": "guide_armor_head",
+      "x": 266,
+      "y": 163,
+      "size": 24,
+      "item": {
+        "id": "tacz_morelevel:police_helmet",
+        "nbt": "{Enchantments:[{id:\"minecraft:protection\",lvl:4s}]}"
+      }
+    },
+    {
+      "type": "item",
+      "id": "guide_armor_chest",
+      "x": 300,
+      "y": 163,
+      "size": 24,
+      "item": {
+        "id": "tacz_morelevel:police_chestplate",
+        "nbt": "{Enchantments:[{id:\"minecraft:protection\",lvl:4s}]}"
+      }
+    },
+    {
+      "type": "item",
+      "id": "guide_armor_legs",
+      "x": 334,
+      "y": 163,
+      "size": 24,
+      "item": {
+        "id": "tacz_morelevel:police_leggings",
+        "nbt": "{Enchantments:[{id:\"minecraft:protection\",lvl:4s}]}"
+      }
+    },
+    {
+      "type": "item",
+      "id": "guide_armor_feet",
+      "x": 368,
+      "y": 163,
+      "size": 24,
+      "item": {
+        "id": "tacz_morelevel:police_boots",
+        "nbt": "{Enchantments:[{id:\"minecraft:protection\",lvl:4s}]}"
+      }
+    },
+    {
+      "type": "link",
+      "id": "guide_armor_link",
+      "x": 266,
+      "y": 188,
+      "width": 170,
+      "height": 16,
+      "text": {
+        "translate": "guide.tacz_morelevel.armor.catalog.equipped"
+      },
+      "target": "tacz_morelevel:armor/police",
+      "color": "#6B4730",
+      "hover_color": "#B86125"
+    }
+  ]
+}

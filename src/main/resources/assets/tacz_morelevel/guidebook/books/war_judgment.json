@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "root": "tacz_morelevel:root",
+  "canvas": [
+    480,
+    320
+  ],
+  "background": "tacz_morelevel:textures/guidebook/book_open.png",
+  "transition": "tacz_morelevel:page_turn",
+  "animations": true,
+  "sounds": {
+    "open": "minecraft:item.book.page_turn",
+    "turn": "minecraft:item.book.page_turn",
+    "close": ""
+  },
+  "buttons": []
+}

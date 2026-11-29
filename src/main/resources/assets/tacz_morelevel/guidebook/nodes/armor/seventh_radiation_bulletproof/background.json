@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "components": [
+    {
+      "type": "text",
+      "x": 40,
+      "y": 34,
+      "width": 176,
+      "height": 26,
+      "line_height": 11,
+      "color": "#49352A",
+      "text": {
+        "translate": "guide.tacz_morelevel.armor.entry.seventh_radiation_bulletproof.title"
+      }
+    },
+    {
+      "type": "text",
+      "x": 266,
+      "y": 34,
+      "width": 170,
+      "height": 24,
+      "line_height": 11,
+      "color": "#49352A",
+      "text": {
+        "translate": "guide.tacz_morelevel.armor.entry.seventh_radiation_bulletproof.page_1.title"
+      }
+    },
+    {
+      "type": "text",
+      "x": 40,
+      "y": 60,
+      "width": 176,
+      "height": 196,
+      "line_height": 11,
+      "color": "#49352A",
+      "text": {
+        "translate": "guide.tacz_morelevel.armor.entry.seventh_radiation_bulletproof.page_1.left"
+      }
+    },
+    {
+      "type": "text",
+      "x": 266,
+      "y": 60,
+      "width": 170,
+      "height": 196,
+      "line_height": 11,
+      "color": "#49352A",
+      "text": {
+        "translate": "guide.tacz_morelevel.armor.entry.seventh_radiation_bulletproof.page_1.right"
+      }
+    },
+    {
+      "type": "link",
+      "x": 65,
+      "y": 266,
+      "width": 150,
+      "height": 16,
+      "text": {
+        "translate": "guide.tacz_morelevel.armor.catalog.return_entry"
+      },
+      "target": "tacz_morelevel:armor/seventh_radiation_bulletproof",
+      "color": "#6B4730",
+      "hover_color": "#B86125"
+    },
+    {
+      "type": "link",
+      "x": 280,
+      "y": 266,
+      "width": 125,
+      "height": 16,
+      "text": {
+        "translate": "guide.tacz_morelevel.nav.home"
+      },
+      "target": "tacz_morelevel:root",
+      "color": "#6B4730",
+      "hover_color": "#B86125"
+    }
+  ]
+}
