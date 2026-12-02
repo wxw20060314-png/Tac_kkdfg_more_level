@@ -6,7 +6,7 @@
       "x": 40,
       "y": 34,
       "width": 176,
-      "height": 18,
+      "height": 14,
       "line_height": 12,
       "color": "#49352A",
       "text": {
@@ -197,6 +197,53 @@
         "translate": "guide.tacz_morelevel.armor.catalog.helmet"
       },
       "target": "tacz_morelevel:armor/joker_seventh_bulletproof_helmet",
+      "color": "#6B4730",
+      "hover_color": "#B86125"
+    },
+    {
+      "type": "link",
+      "id": "guide_weapon_types",
+      "x": 40,
+      "y": 50,
+      "width": 176,
+      "height": 12,
+      "text": {
+        "translate": "guide.tacz_morelevel.creature_weapons.ceiling_duel.nav"
+      },
+      "target": "tacz_morelevel:creatures/bosses/ceiling_duel/weapons",
+      "color": "#6B4730",
+      "hover_color": "#B86125"
+    },
+    {
+      "type": "text",
+      "x": 266,
+      "y": 208,
+      "width": 170,
+      "height": 12,
+      "line_height": 11,
+      "color": "#49352A",
+      "spans": [
+        {
+          "text": {
+            "translate": "guide.tacz_morelevel.creature_weapons.main"
+          },
+          "bold": true,
+          "color": "#49352A"
+        }
+      ],
+      "id": "guide_weapon_title"
+    },
+    {
+      "type": "link",
+      "id": "guide_weapon_0",
+      "x": 266,
+      "y": 222,
+      "width": 170,
+      "height": 16,
+      "text": {
+        "translate": "guide.tacz_morelevel.creature_weapons.ceiling_duel.short.0"
+      },
+      "target": "tacz_morelevel:gun_upgrade/legendary/m4a1_ceiling",
       "color": "#6B4730",
       "hover_color": "#B86125"
     }

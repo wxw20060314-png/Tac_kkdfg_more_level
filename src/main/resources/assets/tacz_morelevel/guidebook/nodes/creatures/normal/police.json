@@ -6,7 +6,7 @@
       "x": 40,
       "y": 34,
       "width": 176,
-      "height": 18,
+      "height": 14,
       "line_height": 12,
       "color": "#49352A",
       "text": {
@@ -170,6 +170,20 @@
         "translate": "guide.tacz_morelevel.armor.catalog.equipped"
       },
       "target": "tacz_morelevel:armor/police",
+      "color": "#6B4730",
+      "hover_color": "#B86125"
+    },
+    {
+      "type": "link",
+      "id": "guide_weapon_types",
+      "x": 40,
+      "y": 50,
+      "width": 176,
+      "height": 12,
+      "text": {
+        "translate": "guide.tacz_morelevel.creature_weapons.police.nav"
+      },
+      "target": "tacz_morelevel:creatures/normal/police/weapons",
       "color": "#6B4730",
       "hover_color": "#B86125"
     }

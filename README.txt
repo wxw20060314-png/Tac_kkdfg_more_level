@@ -1,3 +1,14 @@
+TaCZ More Level - License
+========================
+Except for separately licensed and third-party content, this project is
+licensed under CC BY-NC-SA 4.0 (Attribution-NonCommercial-ShareAlike).
+See LICENSE.txt and https://creativecommons.org/licenses/by-nc-sa/4.0/
+Third-party material retains its original licenses; Forge/MDK notices
+are preserved in LICENSE-Forge.txt.
+
+Publishing corresponding source code for modified releases is encouraged;
+this is a request, not an additional condition of the CC license.
+
 
 Source installation information for modders
 -------------------------------------------

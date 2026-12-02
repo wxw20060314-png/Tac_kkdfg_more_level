@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "components": [
+    {
+      "type": "image",
+      "x": 52,
+      "y": 38,
+      "width": 152,
+      "height": 52,
+      "texture": "tacz_morelevel:textures/guidebook/manual_logo.png"
+    },
+    {
+      "type": "text",
+      "x": 40,
+      "y": 112,
+      "width": 176,
+      "height": 26,
+      "line_height": 11,
+      "color": "#49352A",
+      "spans": [
+        {
+          "text": {
+            "translate": "guide.tacz_morelevel.guns.legendary"
+          },
+          "bold": true,
+          "color": "#49352A"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 40,
+      "y": 145,
+      "width": 176,
+      "height": 90,
+      "line_height": 11,
+      "color": "#49352A",
+      "text": {
+        "translate": "guide.tacz_morelevel.guns.legend_intro"
+      }
+    },
+    {
+      "type": "link",
+      "x": 85,
+      "y": 266,
+      "width": 125,
+      "height": 16,
+      "text": {
+        "translate": "guide.tacz_morelevel.nav.home"
+      },
+      "target": "tacz_morelevel:root",
+      "color": "#6B4730",
+      "hover_color": "#B86125"
+    },
+    {
+      "type": "text",
+      "x": 266,
+      "y": 36,
+      "width": 170,
+      "height": 22,
+      "line_height": 11,
+      "color": "#49352A",
+      "spans": [
+        {
+          "text": {
+            "translate": "guide.tacz_morelevel.guns.legend_page_1"
+          },
+          "bold": true,
+          "color": "#49352A"
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "x": 266,
+      "y": 64,
+      "width": 170,
+      "height": 20,
+      "text": {
+        "translate": "guide.tacz_morelevel.guns.hk416d_annihilator.title"
+      },
+      "target": "tacz_morelevel:gun_upgrade/legendary/hk416d_annihilator"
+    },
+    {
+      "type": "button",
+      "x": 266,
+      "y": 87,
+      "width": 170,
+      "height": 20,
+      "text": {
+        "translate": "guide.tacz_morelevel.guns.m4a1_ceiling.title"
+      },
+      "target": "tacz_morelevel:gun_upgrade/legendary/m4a1_ceiling"
+    },
+    {
+      "type": "button",
+      "x": 266,
+      "y": 110,
+      "width": 170,
+      "height": 20,
+      "text": {
+        "translate": "guide.tacz_morelevel.guns.minigun_legendary.title"
+      },
+      "target": "tacz_morelevel:gun_upgrade/legendary/minigun_legendary"
+    },
+    {
+      "type": "button",
+      "x": 266,
+      "y": 133,
+      "width": 170,
+      "height": 20,
+      "text": {
+        "translate": "guide.tacz_morelevel.guns.minigun_vulcan.title"
+      },
+      "target": "tacz_morelevel:gun_upgrade/legendary/minigun_vulcan"
+    },
+    {
+      "type": "button",
+      "x": 266,
+      "y": 156,
+      "width": 170,
+      "height": 20,
+      "text": {
+        "translate": "guide.tacz_morelevel.guns.rpg7_legendary.title"
+      },
+      "target": "tacz_morelevel:gun_upgrade/legendary/rpg7_legendary"
+    },
+    {
+      "type": "button",
+      "x": 266,
+      "y": 179,
+      "width": 170,
+      "height": 20,
+      "text": {
+        "translate": "guide.tacz_morelevel.guns.mk14_blast.title"
+      },
+      "target": "tacz_morelevel:gun_upgrade/legendary/mk14_blast"
+    },
+    {
+      "type": "button",
+      "x": 266,
+      "y": 202,
+      "width": 170,
+      "height": 20,
+      "text": {
+        "translate": "guide.tacz_morelevel.guns.m320_legendary.title"
+      },
+      "target": "tacz_morelevel:gun_upgrade/legendary/m320_legendary"
+    },
+    {
+      "type": "button",
+      "x": 266,
+      "y": 225,
+      "width": 170,
+      "height": 20,
+      "text": {
+        "translate": "guide.tacz_morelevel.guns.aa12_shockwave.title"
+      },
+      "target": "tacz_morelevel:gun_upgrade/legendary/aa12_shockwave"
+    },
+    {
+      "type": "link",
+      "x": 266,
+      "y": 266,
+      "width": 78,
+      "height": 16,
+      "text": {
+        "translate": "guide.tacz_morelevel.guns.entry_short"
+      },
+      "target": "tacz_morelevel:gun_upgrade",
+      "color": "#6B4730",
+      "hover_color": "#B86125"
+    },
+    {
+      "type": "link",
+      "x": 350,
+      "y": 266,
+      "width": 86,
+      "height": 16,
+      "text": {
+        "translate": "guide.tacz_morelevel.nav.next"
+      },
+      "target": "tacz_morelevel:gun_upgrade/legendary_2",
+      "color": "#6B4730",
+      "hover_color": "#B86125"
+    }
+  ]
+}

@@ -6,7 +6,7 @@
       "x": 40,
       "y": 34,
       "width": 176,
-      "height": 18,
+      "height": 14,
       "line_height": 12,
       "color": "#49352A",
       "text": {
@@ -172,6 +172,20 @@
       "text": {
         "translate": "guide.tacz_morelevel.armor.level.spawn_note"
       }
+    },
+    {
+      "type": "link",
+      "id": "guide_weapon_types",
+      "x": 40,
+      "y": 50,
+      "width": 176,
+      "height": 12,
+      "text": {
+        "translate": "guide.tacz_morelevel.creature_weapons.militia.nav"
+      },
+      "target": "tacz_morelevel:creatures/normal/militia/weapons",
+      "color": "#6B4730",
+      "hover_color": "#B86125"
     }
   ]
 }

@@ -6,7 +6,7 @@
       "x": 40,
       "y": 34,
       "width": 176,
-      "height": 18,
+      "height": 14,
       "line_height": 12,
       "color": "#49352A",
       "text": {
@@ -159,6 +159,53 @@
         "translate": "guide.tacz_morelevel.armor.catalog.equipped"
       },
       "target": "tacz_morelevel:armor/shockwave_bulletproof",
+      "color": "#6B4730",
+      "hover_color": "#B86125"
+    },
+    {
+      "type": "link",
+      "id": "guide_weapon_types",
+      "x": 40,
+      "y": 50,
+      "width": 176,
+      "height": 12,
+      "text": {
+        "translate": "guide.tacz_morelevel.creature_weapons.bomb_sight.nav"
+      },
+      "target": "tacz_morelevel:creatures/bosses/bomb_sight/weapons",
+      "color": "#6B4730",
+      "hover_color": "#B86125"
+    },
+    {
+      "type": "text",
+      "x": 266,
+      "y": 208,
+      "width": 170,
+      "height": 12,
+      "line_height": 11,
+      "color": "#49352A",
+      "spans": [
+        {
+          "text": {
+            "translate": "guide.tacz_morelevel.creature_weapons.main"
+          },
+          "bold": true,
+          "color": "#49352A"
+        }
+      ],
+      "id": "guide_weapon_title"
+    },
+    {
+      "type": "link",
+      "id": "guide_weapon_0",
+      "x": 266,
+      "y": 222,
+      "width": 170,
+      "height": 16,
+      "text": {
+        "translate": "guide.tacz_morelevel.creature_weapons.bomb_sight.short.0"
+      },
+      "target": "tacz_morelevel:gun_upgrade/legendary/aa12_shockwave",
       "color": "#6B4730",
       "hover_color": "#B86125"
     }

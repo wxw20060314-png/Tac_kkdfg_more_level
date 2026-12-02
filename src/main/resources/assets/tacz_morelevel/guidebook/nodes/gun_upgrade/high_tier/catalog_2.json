@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "components": [
+    {
+      "type": "image",
+      "x": 52,
+      "y": 38,
+      "width": 152,
+      "height": 52,
+      "texture": "tacz_morelevel:textures/guidebook/manual_logo.png"
+    },
+    {
+      "type": "text",
+      "x": 40,
+      "y": 112,
+      "width": 176,
+      "height": 26,
+      "line_height": 11,
+      "color": "#49352A",
+      "spans": [
+        {
+          "text": {
+            "translate": "guide.tacz_morelevel.high_guns.title"
+          },
+          "bold": true,
+          "color": "#49352A"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 40,
+      "y": 145,
+      "width": 176,
+      "height": 100,
+      "line_height": 11,
+      "color": "#49352A",
+      "text": {
+        "translate": "guide.tacz_morelevel.high_guns.intro"
+      }
+    },
+    {
+      "type": "text",
+      "x": 266,
+      "y": 36,
+      "width": 170,
+      "height": 20,
+      "line_height": 11,
+      "color": "#49352A",
+      "spans": [
+        {
+          "text": {
+            "translate": "guide.tacz_morelevel.high_guns.page.2"
+          },
+          "bold": true,
+          "color": "#49352A"
+        }
+      ]
+    },
+    {
+      "type": "link",
+      "x": 65,
+      "y": 266,
+      "width": 150,
+      "height": 16,
+      "text": {
+        "translate": "guide.tacz_morelevel.high_guns.back_guns"
+      },
+      "target": "tacz_morelevel:gun_upgrade",
+      "color": "#6B4730",
+      "hover_color": "#B86125"
+    },
+    {
+      "type": "button",
+      "x": 266,
+      "y": 64,
+      "width": 170,
+      "height": 20,
+      "text": {
+        "translate": "guide.tacz_morelevel.high_guns.hk_g3.alias"
+      },
+      "target": "tacz_morelevel:gun_upgrade/high_tier/hk_g3"
+    },
+    {
+      "type": "button",
+      "x": 266,
+      "y": 87,
+      "width": 170,
+      "height": 20,
+      "text": {
+        "translate": "guide.tacz_morelevel.high_guns.m16a1.alias"
+      },
+      "target": "tacz_morelevel:gun_upgrade/high_tier/m16a1"
+    },
+    {
+      "type": "button",
+      "x": 266,
+      "y": 110,
+      "width": 170,
+      "height": 20,
+      "text": {
+        "translate": "guide.tacz_morelevel.high_guns.m16a4.alias"
+      },
+      "target": "tacz_morelevel:gun_upgrade/high_tier/m16a4"
+    },
+    {
+      "type": "button",
+      "x": 266,
+      "y": 133,
+      "width": 170,
+      "height": 20,
+      "text": {
+        "translate": "guide.tacz_morelevel.high_guns.m4a1.alias"
+      },
+      "target": "tacz_morelevel:gun_upgrade/high_tier/m4a1"
+    },
+    {
+      "type": "button",
+      "x": 266,
+      "y": 156,
+      "width": 170,
+      "height": 20,
+      "text": {
+        "translate": "guide.tacz_morelevel.high_guns.mcx_spear_lt.alias"
+      },
+      "target": "tacz_morelevel:gun_upgrade/high_tier/mcx_spear_lt"
+    },
+    {
+      "type": "button",
+      "x": 266,
+      "y": 179,
+      "width": 170,
+      "height": 20,
+      "text": {
+        "translate": "guide.tacz_morelevel.high_guns.mk18.alias"
+      },
+      "target": "tacz_morelevel:gun_upgrade/high_tier/mk18"
+    },
+    {
+      "type": "button",
+      "x": 266,
+      "y": 202,
+      "width": 170,
+      "height": 20,
+      "text": {
+        "translate": "guide.tacz_morelevel.high_guns.qbz_191.alias"
+      },
+      "target": "tacz_morelevel:gun_upgrade/high_tier/qbz_191"
+    },
+    {
+      "type": "button",
+      "x": 266,
+      "y": 225,
+      "width": 170,
+      "height": 20,
+      "text": {
+        "translate": "guide.tacz_morelevel.high_guns.qbz_95.alias"
+      },
+      "target": "tacz_morelevel:gun_upgrade/high_tier/qbz_95"
+    },
+    {
+      "type": "link",
+      "x": 266,
+      "y": 266,
+      "width": 78,
+      "height": 16,
+      "text": {
+        "translate": "guide.tacz_morelevel.nav.previous"
+      },
+      "target": "tacz_morelevel:gun_upgrade/high_tier",
+      "color": "#6B4730",
+      "hover_color": "#B86125"
+    },
+    {
+      "type": "link",
+      "x": 350,
+      "y": 266,
+      "width": 86,
+      "height": 16,
+      "text": {
+        "translate": "guide.tacz_morelevel.nav.next"
+      },
+      "target": "tacz_morelevel:gun_upgrade/high_tier/catalog_3",
+      "color": "#6B4730",
+      "hover_color": "#B86125"
+    }
+  ]
+}

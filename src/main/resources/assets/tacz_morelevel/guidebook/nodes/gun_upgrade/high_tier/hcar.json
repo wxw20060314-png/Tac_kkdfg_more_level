@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "components": [
+    {
+      "type": "text",
+      "x": 40,
+      "y": 34,
+      "width": 176,
+      "height": 26,
+      "line_height": 11,
+      "color": "#49352A",
+      "text": {
+        "translate": "guide.tacz_morelevel.high_guns.hcar.name"
+      }
+    },
+    {
+      "type": "text",
+      "x": 266,
+      "y": 34,
+      "width": 170,
+      "height": 20,
+      "line_height": 11,
+      "color": "#49352A",
+      "spans": [
+        {
+          "text": {
+            "translate": "guide.tacz_morelevel.high_guns.title"
+          },
+          "bold": true,
+          "color": "#49352A"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 40,
+      "y": 66,
+      "width": 176,
+      "height": 16,
+      "line_height": 11,
+      "color": "#49352A",
+      "spans": [
+        {
+          "text": {
+            "translate": "guide.tacz_morelevel.high_guns.perfect"
+          },
+          "bold": true,
+          "color": "#49352A"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 266,
+      "y": 66,
+      "width": 170,
+      "height": 16,
+      "line_height": 11,
+      "color": "#49352A",
+      "spans": [
+        {
+          "text": {
+            "translate": "guide.tacz_morelevel.high_guns.excellent"
+          },
+          "bold": true,
+          "color": "#49352A"
+        }
+      ]
+    },
+    {
+      "type": "item",
+      "x": 72,
+      "y": 88,
+      "size": 96,
+      "item": {
+        "id": "tacz:modern_kinetic_gun",
+        "nbt": "{GunId:\"tacz:hcar_perfect\"}"
+      }
+    },
+    {
+      "type": "item",
+      "x": 298,
+      "y": 88,
+      "size": 96,
+      "item": {
+        "id": "tacz:modern_kinetic_gun",
+        "nbt": "{GunId:\"tacz:hcar_excellent\"}"
+      }
+    },
+    {
+      "type": "text",
+      "x": 40,
+      "y": 190,
+      "width": 176,
+      "height": 68,
+      "line_height": 11,
+      "color": "#49352A",
+      "text": {
+        "translate": "guide.tacz_morelevel.high_guns.hcar.meta"
+      }
+    },
+    {
+      "type": "text",
+      "x": 266,
+      "y": 190,
+      "width": 170,
+      "height": 68,
+      "line_height": 11,
+      "color": "#49352A",
+      "text": {
+        "translate": "guide.tacz_morelevel.high_guns.hcar.trait"
+      }
+    },
+    {
+      "type": "link",
+      "x": 65,
+      "y": 266,
+      "width": 150,
+      "height": 16,
+      "text": {
+        "translate": "guide.tacz_morelevel.high_guns.back"
+      },
+      "target": "tacz_morelevel:gun_upgrade/high_tier",
+      "color": "#6B4730",
+      "hover_color": "#B86125"
+    },
+    {
+      "type": "link",
+      "x": 280,
+      "y": 266,
+      "width": 125,
+      "height": 16,
+      "text": {
+        "translate": "guide.tacz_morelevel.nav.home"
+      },
+      "target": "tacz_morelevel:root",
+      "color": "#6B4730",
+      "hover_color": "#B86125"
+    }
+  ]
+}

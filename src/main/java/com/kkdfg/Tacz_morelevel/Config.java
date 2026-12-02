@@ -108,6 +108,31 @@ public final class Config {
                     "1.0 = unchanged.")
             .defineInRange("npcOutgoingDamageToPlayerScale", 1.0, 0.01, 100.0);
 
+    private static final ForgeConfigSpec.DoubleValue PLAYER_DAMAGE_TO_SOLDIER_SCALE = BUILDER
+            .comment(
+                    "Multiplier for player damage to player-like soldiers, including holster, dual-gun,",
+                    "and bosses that extend that base (LivingHurtEvent, source.getEntity() is a player).",
+                    "1.0 = unchanged.")
+            .defineInRange("playerDamageToSoldierScale", 1.0, 0.01, 100.0);
+
+    private static final ForgeConfigSpec.DoubleValue PLAYER_DAMAGE_TO_NEUTRAL_NPC_SCALE = BUILDER
+            .comment(
+                    "Multiplier for player damage to neutral gun NPCs (LivingHurtEvent,",
+                    "source.getEntity() is a player). 1.0 = unchanged.")
+            .defineInRange("playerDamageToNeutralNpcScale", 1.0, 0.01, 100.0);
+
+    private static final ForgeConfigSpec.DoubleValue PLAYER_DAMAGE_TO_SLIME_SCALE = BUILDER
+            .comment(
+                    "Multiplier for player damage to slime experiment entities (LivingHurtEvent,",
+                    "source.getEntity() is a player). 1.0 = unchanged.")
+            .defineInRange("playerDamageToSlimeScale", 1.0, 0.01, 100.0);
+
+    private static final ForgeConfigSpec.DoubleValue PLAYER_DAMAGE_TO_FRIEND_SCALE = BUILDER
+            .comment(
+                    "Multiplier for player damage to friendly companions (LivingHurtEvent,",
+                    "source.getEntity() is a player). 1.0 = unchanged.")
+            .defineInRange("playerDamageToFriendScale", 1.0, 0.01, 100.0);
+
     private static final SoldierSpawnArmorProfile[] NPC_ATTRIBUTE_PROFILE_ORDER = {
         SoldierSpawnArmorProfile.REFUGEE,
         SoldierSpawnArmorProfile.MILITIA,
@@ -129,6 +154,26 @@ public final class Config {
     /** Cloth：本模组 NPC 对玩家伤害倍率。 */
     public static ForgeConfigSpec.DoubleValue npcOutgoingDamageToPlayerScaleSpec() {
         return NPC_OUTGOING_DAMAGE_TO_PLAYER_SCALE;
+    }
+
+    /** Cloth：玩家对敌对士兵伤害倍率。 */
+    public static ForgeConfigSpec.DoubleValue playerDamageToSoldierScaleSpec() {
+        return PLAYER_DAMAGE_TO_SOLDIER_SCALE;
+    }
+
+    /** Cloth：玩家对中立持枪 NPC 伤害倍率。 */
+    public static ForgeConfigSpec.DoubleValue playerDamageToNeutralNpcScaleSpec() {
+        return PLAYER_DAMAGE_TO_NEUTRAL_NPC_SCALE;
+    }
+
+    /** Cloth：玩家对史莱姆实验体伤害倍率。 */
+    public static ForgeConfigSpec.DoubleValue playerDamageToSlimeScaleSpec() {
+        return PLAYER_DAMAGE_TO_SLIME_SCALE;
+    }
+
+    /** Cloth：玩家对友方伤害倍率。 */
+    public static ForgeConfigSpec.DoubleValue playerDamageToFriendScaleSpec() {
+        return PLAYER_DAMAGE_TO_FRIEND_SCALE;
     }
 
     /** 从已加载的 common Spec 刷新运行时字段（Cloth 保存后调用）。 */
@@ -852,6 +897,14 @@ public final class Config {
     public static double flashbangPointBlankFactor = 0.07;
     /** NPC 对玩家伤害倍率；对应 common.toml {@code npcOutgoingDamageToPlayerScale}（0.01–100，默认 1）。 */
     public static float npcOutgoingDamageToPlayerScale = 1.0f;
+    /** 玩家对敌对士兵伤害倍率；对应 {@code playerDamageToSoldierScale}。 */
+    public static float playerDamageToSoldierScale = 1.0f;
+    /** 玩家对中立持枪 NPC 伤害倍率；对应 {@code playerDamageToNeutralNpcScale}。 */
+    public static float playerDamageToNeutralNpcScale = 1.0f;
+    /** 玩家对史莱姆实验体伤害倍率；对应 {@code playerDamageToSlimeScale}。 */
+    public static float playerDamageToSlimeScale = 1.0f;
+    /** 玩家对友方伤害倍率；对应 {@code playerDamageToFriendScale}。 */
+    public static float playerDamageToFriendScale = 1.0f;
     public static float bodyguardDeathItemDropChance = 1.0f;
     public static boolean canFightWithotherguard = true;
 
@@ -925,5 +978,9 @@ public final class Config {
         flashbangBaseDurationSeconds = FLASHBANG_BASE_DURATION_SECONDS.get();
         flashbangPointBlankFactor = FLASHBANG_POINT_BLANK_FACTOR.get();
         npcOutgoingDamageToPlayerScale = NPC_OUTGOING_DAMAGE_TO_PLAYER_SCALE.get().floatValue();
+        playerDamageToSoldierScale = PLAYER_DAMAGE_TO_SOLDIER_SCALE.get().floatValue();
+        playerDamageToNeutralNpcScale = PLAYER_DAMAGE_TO_NEUTRAL_NPC_SCALE.get().floatValue();
+        playerDamageToSlimeScale = PLAYER_DAMAGE_TO_SLIME_SCALE.get().floatValue();
+        playerDamageToFriendScale = PLAYER_DAMAGE_TO_FRIEND_SCALE.get().floatValue();
     }
 }

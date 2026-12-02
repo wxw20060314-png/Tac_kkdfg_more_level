@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "components": [
+    {
+      "type": "text",
+      "x": 40,
+      "y": 34,
+      "width": 176,
+      "height": 26,
+      "line_height": 11,
+      "color": "#49352A",
+      "text": {
+        "translate": "entity.tacz_morelevel.lurker"
+      }
+    },
+    {
+      "type": "text",
+      "x": 266,
+      "y": 34,
+      "width": 170,
+      "height": 20,
+      "line_height": 11,
+      "color": "#49352A",
+      "spans": [
+        {
+          "text": {
+            "translate": "guide.tacz_morelevel.creature_weapons.title"
+          },
+          "bold": true,
+          "color": "#49352A"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 40,
+      "y": 70,
+      "width": 176,
+      "height": 20,
+      "line_height": 11,
+      "color": "#49352A",
+      "spans": [
+        {
+          "text": {
+            "translate": "guide.tacz_morelevel.creature_weapons.types"
+          },
+          "bold": true,
+          "color": "#49352A"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 266,
+      "y": 70,
+      "width": 170,
+      "height": 20,
+      "line_height": 11,
+      "color": "#49352A",
+      "spans": [
+        {
+          "text": {
+            "translate": "guide.tacz_morelevel.creature_weapons.notes"
+          },
+          "bold": true,
+          "color": "#49352A"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 40,
+      "y": 100,
+      "width": 176,
+      "height": 130,
+      "line_height": 11,
+      "color": "#49352A",
+      "text": {
+        "translate": "guide.tacz_morelevel.creature_weapons.pool_types"
+      }
+    },
+    {
+      "type": "text",
+      "x": 266,
+      "y": 100,
+      "width": 170,
+      "height": 140,
+      "line_height": 11,
+      "color": "#49352A",
+      "text": {
+        "translate": "guide.tacz_morelevel.creature_weapons.lurker.description"
+      }
+    },
+    {
+      "type": "text",
+      "x": 40,
+      "y": 236,
+      "width": 176,
+      "height": 16,
+      "line_height": 11,
+      "color": "#49352A",
+      "text": {
+        "translate": "guide.tacz_morelevel.creature_weapons.tier.2"
+      }
+    },
+    {
+      "type": "link",
+      "x": 65,
+      "y": 266,
+      "width": 150,
+      "height": 16,
+      "text": {
+        "translate": "guide.tacz_morelevel.creature_weapons.back"
+      },
+      "target": "tacz_morelevel:creatures/normal/lurker",
+      "color": "#6B4730",
+      "hover_color": "#B86125"
+    },
+    {
+      "type": "link",
+      "x": 280,
+      "y": 266,
+      "width": 125,
+      "height": 16,
+      "text": {
+        "translate": "guide.tacz_morelevel.nav.home"
+      },
+      "target": "tacz_morelevel:root",
+      "color": "#6B4730",
+      "hover_color": "#B86125"
+    }
+  ]
+}

@@ -14,9 +14,9 @@
       "x": 40,
       "y": 112,
       "width": 176,
-      "height": 20,
+      "height": 26,
+      "line_height": 11,
       "color": "#49352A",
-      "line_height": 12,
       "spans": [
         {
           "text": {
@@ -30,13 +30,13 @@
     {
       "type": "text",
       "x": 40,
-      "y": 141,
+      "y": 145,
       "width": 176,
-      "height": 72,
+      "height": 90,
+      "line_height": 11,
       "color": "#49352A",
-      "line_height": 12,
       "text": {
-        "translate": "guide.tacz_morelevel.items.introduction"
+        "translate": "guide.tacz_morelevel.guns.voucher_items_intro"
       }
     },
     {
@@ -57,13 +57,13 @@
       "x": 266,
       "y": 36,
       "width": 170,
-      "height": 16,
+      "height": 22,
+      "line_height": 11,
       "color": "#49352A",
-      "line_height": 12,
       "spans": [
         {
           "text": {
-            "translate": "guide.tacz_morelevel.items.subtitle"
+            "translate": "guide.tacz_morelevel.guns.voucher_items_title"
           },
           "bold": true,
           "color": "#49352A"
@@ -71,16 +71,48 @@
       ]
     },
     {
-      "type": "text",
+      "type": "button",
       "x": 266,
-      "y": 84,
+      "y": 82,
       "width": 170,
-      "height": 48,
-      "color": "#81694E",
-      "line_height": 12,
+      "height": 22,
       "text": {
-        "translate": "guide.tacz_morelevel.chapter.pending"
-      }
+        "translate": "guide.tacz_morelevel.guns.improved_gun_upgrade_voucher.title"
+      },
+      "target": "tacz_morelevel:items/improved_gun_upgrade_voucher"
+    },
+    {
+      "type": "button",
+      "x": 266,
+      "y": 118,
+      "width": 170,
+      "height": 22,
+      "text": {
+        "translate": "guide.tacz_morelevel.guns.refined_gun_upgrade_voucher.title"
+      },
+      "target": "tacz_morelevel:items/refined_gun_upgrade_voucher"
+    },
+    {
+      "type": "button",
+      "x": 266,
+      "y": 154,
+      "width": 170,
+      "height": 22,
+      "text": {
+        "translate": "guide.tacz_morelevel.guns.perfect_gun_upgrade_voucher.title"
+      },
+      "target": "tacz_morelevel:items/perfect_gun_upgrade_voucher"
+    },
+    {
+      "type": "button",
+      "x": 266,
+      "y": 190,
+      "width": 170,
+      "height": 22,
+      "text": {
+        "translate": "guide.tacz_morelevel.guns.excellent_gun_upgrade_voucher.title"
+      },
+      "target": "tacz_morelevel:items/excellent_gun_upgrade_voucher"
     }
   ]
 }

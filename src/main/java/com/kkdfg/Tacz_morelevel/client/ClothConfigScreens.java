@@ -15,7 +15,7 @@ import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 
 /**
  * Cloth Config 屏（对照官方：ConfigBuilder → Category → EntryBuilder → setSavingRunnable）。
- * 全局：血量 / 移速 / moveTo / strafe（NPC+Boss）、对玩家伤害与 1–8 档防弹参数。
+ * 全局：血量 / 移速 / moveTo / strafe（NPC+Boss）、对玩家伤害、玩家对四基类伤害与 1–8 档防弹参数。
  */
 public final class ClothConfigScreens {
     private ClothConfigScreens() {}
@@ -124,6 +124,10 @@ public final class ClothConfigScreens {
                         .setTooltip(Component.translatable("config.tacz_morelevel.tooltip.npc_outgoing_damage"))
                         .setSaveConsumer(damageScale::set)
                         .build());
+        addPlayerDamageScale(general, entries, "soldier", Config.playerDamageToSoldierScaleSpec());
+        addPlayerDamageScale(general, entries, "neutral", Config.playerDamageToNeutralNpcScaleSpec());
+        addPlayerDamageScale(general, entries, "slime", Config.playerDamageToSlimeScaleSpec());
+        addPlayerDamageScale(general, entries, "friend", Config.playerDamageToFriendScaleSpec());
 
         // 官方：条目 set 后 saving runnable 调 ForgeConfigSpec.save()
         builder.setSavingRunnable(
@@ -139,6 +143,23 @@ public final class ClothConfigScreens {
                 });
 
         return builder.build();
+    }
+
+    private static void addPlayerDamageScale(
+            ConfigCategory category,
+            ConfigEntryBuilder entries,
+            String kind,
+            ForgeConfigSpec.DoubleValue value) {
+        category.addEntry(
+                entries.startDoubleField(
+                                Component.translatable("config.tacz_morelevel.player_damage." + kind),
+                                value.get())
+                        .setDefaultValue(value.getDefault())
+                        .setMin(0.01D)
+                        .setMax(100.0D)
+                        .setTooltip(Component.translatable("config.tacz_morelevel.tooltip.player_damage." + kind))
+                        .setSaveConsumer(value::set)
+                        .build());
     }
 
     private static void addArmorTierValue(

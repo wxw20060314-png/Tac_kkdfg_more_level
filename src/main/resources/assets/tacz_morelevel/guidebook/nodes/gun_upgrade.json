@@ -14,13 +14,13 @@
       "x": 40,
       "y": 112,
       "width": 176,
-      "height": 20,
+      "height": 26,
+      "line_height": 11,
       "color": "#49352A",
-      "line_height": 12,
       "spans": [
         {
           "text": {
-            "translate": "guide.tacz_morelevel.gun_upgrade.title"
+            "translate": "guide.tacz_morelevel.guns.title"
           },
           "bold": true,
           "color": "#49352A"
@@ -30,13 +30,13 @@
     {
       "type": "text",
       "x": 40,
-      "y": 141,
+      "y": 145,
       "width": 176,
-      "height": 72,
+      "height": 90,
+      "line_height": 11,
       "color": "#49352A",
-      "line_height": 12,
       "text": {
-        "translate": "guide.tacz_morelevel.gun_upgrade.introduction"
+        "translate": "guide.tacz_morelevel.guns.intro"
       }
     },
     {
@@ -57,13 +57,13 @@
       "x": 266,
       "y": 36,
       "width": 170,
-      "height": 16,
+      "height": 22,
+      "line_height": 11,
       "color": "#49352A",
-      "line_height": 12,
       "spans": [
         {
           "text": {
-            "translate": "guide.tacz_morelevel.gun_upgrade.subtitle"
+            "translate": "guide.tacz_morelevel.guns.contents"
           },
           "bold": true,
           "color": "#49352A"
@@ -71,16 +71,37 @@
       ]
     },
     {
-      "type": "text",
+      "type": "button",
       "x": 266,
-      "y": 84,
+      "y": 82,
       "width": 170,
-      "height": 48,
-      "color": "#81694E",
-      "line_height": 12,
+      "height": 22,
       "text": {
-        "translate": "guide.tacz_morelevel.chapter.pending"
-      }
+        "translate": "guide.tacz_morelevel.guns.tiers"
+      },
+      "target": "tacz_morelevel:gun_upgrade/tiers"
+    },
+    {
+      "type": "button",
+      "x": 266,
+      "y": 142,
+      "width": 170,
+      "height": 22,
+      "text": {
+        "translate": "guide.tacz_morelevel.guns.legendary"
+      },
+      "target": "tacz_morelevel:gun_upgrade/legendary"
+    },
+    {
+      "type": "button",
+      "x": 266,
+      "y": 202,
+      "width": 170,
+      "height": 22,
+      "text": {
+        "translate": "guide.tacz_morelevel.high_guns.title"
+      },
+      "target": "tacz_morelevel:gun_upgrade/high_tier"
     }
   ]
 }

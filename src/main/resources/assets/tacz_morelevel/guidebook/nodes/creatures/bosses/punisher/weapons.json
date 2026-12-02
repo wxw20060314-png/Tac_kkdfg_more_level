@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "components": [
+    {
+      "type": "text",
+      "x": 40,
+      "y": 34,
+      "width": 176,
+      "height": 26,
+      "line_height": 11,
+      "color": "#49352A",
+      "text": {
+        "translate": "entity.tacz_morelevel.punisher"
+      }
+    },
+    {
+      "type": "text",
+      "x": 266,
+      "y": 34,
+      "width": 170,
+      "height": 20,
+      "line_height": 11,
+      "color": "#49352A",
+      "spans": [
+        {
+          "text": {
+            "translate": "guide.tacz_morelevel.creature_weapons.title"
+          },
+          "bold": true,
+          "color": "#49352A"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "x": 40,
+      "y": 70,
+      "width": 176,
+      "height": 26,
+      "line_height": 11,
+      "color": "#49352A",
+      "text": {
+        "translate": "guide.tacz_morelevel.guns.fn_evolys_legendary.title"
+      }
+    },
+    {
+      "type": "item",
+      "x": 80,
+      "y": 110,
+      "size": 96,
+      "item": {
+        "id": "tacz:modern_kinetic_gun",
+        "nbt": "{GunId:\"tacz:fn_evolys_legendary\"}"
+      }
+    },
+    {
+      "type": "text",
+      "x": 40,
+      "y": 218,
+      "width": 176,
+      "height": 26,
+      "line_height": 11,
+      "color": "#49352A",
+      "text": {
+        "translate": "guide.tacz_morelevel.creature_weapons.punisher.type.0"
+      }
+    },
+    {
+      "type": "text",
+      "x": 266,
+      "y": 70,
+      "width": 170,
+      "height": 150,
+      "line_height": 11,
+      "color": "#49352A",
+      "text": {
+        "translate": "guide.tacz_morelevel.creature_weapons.punisher.desc.0"
+      }
+    },
+    {
+      "type": "link",
+      "x": 266,
+      "y": 242,
+      "width": 170,
+      "height": 16,
+      "text": {
+        "translate": "guide.tacz_morelevel.creature_weapons.details"
+      },
+      "target": "tacz_morelevel:gun_upgrade/legendary/fn_evolys_legendary",
+      "color": "#6B4730",
+      "hover_color": "#B86125"
+    },
+    {
+      "type": "link",
+      "x": 65,
+      "y": 266,
+      "width": 150,
+      "height": 16,
+      "text": {
+        "translate": "guide.tacz_morelevel.creature_weapons.back"
+      },
+      "target": "tacz_morelevel:creatures/bosses/punisher",
+      "color": "#6B4730",
+      "hover_color": "#B86125"
+    },
+    {
+      "type": "link",
+      "x": 280,
+      "y": 266,
+      "width": 125,
+      "height": 16,
+      "text": {
+        "translate": "guide.tacz_morelevel.nav.home"
+      },
+      "target": "tacz_morelevel:root",
+      "color": "#6B4730",
+      "hover_color": "#B86125"
+    }
+  ]
+}
