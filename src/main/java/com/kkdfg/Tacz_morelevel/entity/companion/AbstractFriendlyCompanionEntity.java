@@ -1,5 +1,6 @@
 package com.kkdfg.Tacz_morelevel.entity.companion;
 
+import com.kkdfg.Tacz_morelevel.api.TaczPlayerLikeMob;
 import com.kkdfg.Tacz_morelevel.entity.companion.ai.CompanionCombatMainhandArrangeGoal;
 import com.kkdfg.Tacz_morelevel.entity.companion.ai.CompanionIdleMainhandArrangeGoal;
 import com.kkdfg.Tacz_morelevel.entity.companion.ai.CompanionSitWhenOrderedGoal;
@@ -15,6 +16,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -36,7 +38,8 @@ import net.minecraftforge.network.NetworkHooks;
 /**
  * ???? {@link AbstractFriendEntity} ?????????????????Shift ????
  */
-public abstract class AbstractFriendlyCompanionEntity extends AbstractFriendEntity implements MenuProvider {
+public abstract class AbstractFriendlyCompanionEntity extends AbstractFriendEntity
+        implements MenuProvider, TaczPlayerLikeMob {
 
     private static final EntityDataAccessor<Boolean> DATA_ORDERED_TO_SIT =
             SynchedEntityData.defineId(AbstractFriendlyCompanionEntity.class, EntityDataSerializers.BOOLEAN);
@@ -51,6 +54,10 @@ public abstract class AbstractFriendlyCompanionEntity extends AbstractFriendEnti
     protected AbstractFriendlyCompanionEntity(EntityType<? extends PathfinderMob> type, Level level) {
         super(type, level);
     }
+
+    /** 渲染贴图与普通 NPC 共用接口；具体护航转调各自皮肤。 */
+    @Override
+    public abstract ResourceLocation getSoldierSkinTextureLocation();
 
     @Override
     protected void defineSynchedData() {

@@ -3,6 +3,7 @@ package com.kkdfg.Tacz_morelevel.client;
 import com.kkdfg.Tacz_morelevel.Config;
 import com.kkdfg.Tacz_morelevel.config.ArmorConfig;
 import com.kkdfg.Tacz_morelevel.config.BossConfig;
+import com.kkdfg.Tacz_morelevel.config.ClientRenderConfig;
 import com.kkdfg.Tacz_morelevel.config.NpcConfig;
 import me.shedaniel.clothconfig2.api.ConfigBuilder;
 import me.shedaniel.clothconfig2.api.ConfigCategory;
@@ -111,6 +112,27 @@ public final class ClothConfigScreens {
                     armor, entries, level, "pen_reduction", ArmorConfig.totalPenReduction(level));
         }
 
+        ConfigCategory rendering =
+                builder.getOrCreateCategory(Component.translatable("config.tacz_morelevel.category.rendering"));
+        rendering.addEntry(
+                entries.startBooleanToggle(
+                                Component.translatable("config.tacz_morelevel.rendering.armor_distance_culling"),
+                                ClientRenderConfig.ARMOR_DISTANCE_CULLING_ENABLED.get())
+                        .setDefaultValue(ClientRenderConfig.ARMOR_DISTANCE_CULLING_ENABLED.getDefault())
+                        .setTooltip(Component.translatable("config.tacz_morelevel.tooltip.rendering.armor_distance_culling"))
+                        .setSaveConsumer(ClientRenderConfig.ARMOR_DISTANCE_CULLING_ENABLED::set)
+                        .build());
+        rendering.addEntry(
+                entries.startIntField(
+                                Component.translatable("config.tacz_morelevel.rendering.max_armor_render_distance"),
+                                ClientRenderConfig.MAX_ARMOR_RENDER_DISTANCE.get())
+                        .setDefaultValue(ClientRenderConfig.MAX_ARMOR_RENDER_DISTANCE.getDefault())
+                        .setMin(0)
+                        .setMax(256)
+                        .setTooltip(Component.translatable("config.tacz_morelevel.tooltip.rendering.max_armor_render_distance"))
+                        .setSaveConsumer(ClientRenderConfig.MAX_ARMOR_RENDER_DISTANCE::set)
+                        .build());
+
         ConfigCategory general =
                 builder.getOrCreateCategory(Component.translatable("config.tacz_morelevel.category.general"));
         ForgeConfigSpec.DoubleValue damageScale = Config.npcOutgoingDamageToPlayerScaleSpec();
@@ -135,10 +157,12 @@ public final class ClothConfigScreens {
                     NpcConfig.SPEC.save();
                     BossConfig.SPEC.save();
                     ArmorConfig.SPEC.save();
+                    ClientRenderConfig.SPEC.save();
                     Config.SPEC.save();
                     NpcConfig.applyLoadedValues();
                     BossConfig.applyLoadedValues();
                     ArmorConfig.applyLoadedValues();
+                    ClientRenderConfig.applyLoadedValues();
                     Config.applyLoadedValues();
                 });
 

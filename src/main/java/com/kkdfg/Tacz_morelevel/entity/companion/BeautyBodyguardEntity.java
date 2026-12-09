@@ -102,6 +102,11 @@ public final class BeautyBodyguardEntity extends AbstractFriendlyCompanionEntity
     }
 
     @Override
+    public ResourceLocation getSoldierSkinTextureLocation() {
+        return getBeautySkinTextureLocation();
+    }
+
+    @Override
     @Nullable
     public SpawnGroupData finalizeSpawn(
             ServerLevelAccessor level,

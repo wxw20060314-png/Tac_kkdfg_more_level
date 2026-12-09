@@ -121,6 +121,11 @@ public final class EliteBodyguardEntity extends AbstractFriendlyCompanionEntity 
     }
 
     @Override
+    public ResourceLocation getSoldierSkinTextureLocation() {
+        return getEliteSkinTextureLocation();
+    }
+
+    @Override
     @Nullable
     public SpawnGroupData finalizeSpawn(
             ServerLevelAccessor level,

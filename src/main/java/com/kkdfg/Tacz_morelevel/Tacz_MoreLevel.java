@@ -34,6 +34,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import com.kkdfg.Tacz_morelevel.config.ArmorConfig;
 import com.kkdfg.Tacz_morelevel.config.BossConfig;
+import com.kkdfg.Tacz_morelevel.config.ClientRenderConfig;
 import com.kkdfg.Tacz_morelevel.config.NpcConfig;
 import com.kkdfg.Tacz_morelevel.integration.superbwarfare.SuperbWarfareCompat;
 import net.minecraftforge.fml.config.ModConfig;
@@ -86,6 +87,7 @@ public class Tacz_MoreLevel
         context.registerConfig(ModConfig.Type.COMMON, NpcConfig.SPEC, "tacz_morelevel/npc.toml");
         context.registerConfig(ModConfig.Type.COMMON, BossConfig.SPEC, "tacz_morelevel/bosses.toml");
         context.registerConfig(ModConfig.Type.COMMON, ArmorConfig.SPEC, "tacz_morelevel/armor.toml");
+        context.registerConfig(ModConfig.Type.CLIENT, ClientRenderConfig.SPEC, "tacz_morelevel/client.toml");
 
         // Forge：模组构造里用注入的 context.registerExtensionPoint(ConfigScreenFactory)。
         // cloth_config 可选 + 专用服不加载客户端类 → Dist + isLoaded + 反射。

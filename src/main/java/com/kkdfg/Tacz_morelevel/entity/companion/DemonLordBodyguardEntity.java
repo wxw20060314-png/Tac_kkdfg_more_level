@@ -126,6 +126,11 @@ public final class DemonLordBodyguardEntity extends AbstractFriendlyCompanionEnt
     }
 
     @Override
+    public ResourceLocation getSoldierSkinTextureLocation() {
+        return getDemonLordSkinTextureLocation();
+    }
+
+    @Override
     @Nullable
     public SpawnGroupData finalizeSpawn(
             ServerLevelAccessor level,

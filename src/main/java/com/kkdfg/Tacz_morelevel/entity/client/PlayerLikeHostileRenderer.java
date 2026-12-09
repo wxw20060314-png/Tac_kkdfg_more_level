@@ -56,12 +56,26 @@ public class PlayerLikeHostileRenderer<T extends net.minecraft.world.entity.Mob 
      * @param slimArms {@code true} → Alex 细臂 + slim 盔甲层
      */
     public PlayerLikeHostileRenderer(EntityRendererProvider.Context context, boolean slimArms) {
-        super(
+        this(
                 context,
                 new PlayerLikeHostileModel<>(
                         context.bakeLayer(slimArms ? ModelLayers.PLAYER_SLIM : ModelLayers.PLAYER),
                         slimArms),
-                0.5F);
+                0.5F,
+                slimArms);
+    }
+
+    /**
+     * 子类传入自己的玩家模型。盔甲层与持枪层只在这里安装一次。
+     *
+     * @param slimArms {@code true} → Alex 细臂盔甲层
+     */
+    protected PlayerLikeHostileRenderer(
+            EntityRendererProvider.Context context,
+            PlayerLikeHostileModel<T> model,
+            float shadowRadius,
+            boolean slimArms) {
+        super(context, model, shadowRadius);
         List<RenderLayer<T, PlayerLikeHostileModel<T>>> layers =
                 Lists.newArrayList(this.layers);
         layers.removeIf(layer -> layer instanceof ItemInHandLayer);
@@ -211,7 +225,7 @@ public class PlayerLikeHostileRenderer<T extends net.minecraft.world.entity.Mob 
                         entity, this, partialTicks, poseStack, buffer, packedLight));
     }
 
-    private void setModelProperties(T entity) {
+    protected void setModelProperties(T entity) {
         PlayerLikeHostileModel model = this.getModel();
         model.applyPlayerSkinOverlayVisibility();
         if (!entity.isTaczCrawling()) {
@@ -231,7 +245,7 @@ public class PlayerLikeHostileRenderer<T extends net.minecraft.world.entity.Mob 
         }
     }
 
-    private static HumanoidModel.ArmPose getArmPose(LivingEntity entity, InteractionHand hand) {
+    protected HumanoidModel.ArmPose getArmPose(LivingEntity entity, InteractionHand hand) {
         ItemStack stack = entity.getItemInHand(hand);
         if (stack.isEmpty()) {
             return HumanoidModel.ArmPose.EMPTY;

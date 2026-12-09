@@ -41,7 +41,7 @@ public class PlayerLikeHostileModel<T extends net.minecraft.world.entity.Mob & T
             float netHeadYaw,
             float headPitch) {
         super.setupAnim(entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
-        if (entity.isTaczCrawling() && IGun.mainHandHoldGun(entity)) {
+        if (this.shouldApplyCrawlGunArms(entity)) {
             this.rightArm.xRot += (float) Math.toRadians(-35.0);
             this.rightArm.yRot += (float) Math.toRadians(25.0);
             this.rightArm.zRot += (float) Math.toRadians(-40.0);
@@ -53,6 +53,11 @@ public class PlayerLikeHostileModel<T extends net.minecraft.world.entity.Mob & T
         }
         // 紧贴 renderToBuffer 前恢复全套皮肤层（含手臂内层 + 衣袖外层，即手部 overlay）
         applyPlayerSkinOverlayVisibility();
+    }
+
+    /** 趴下且主手持枪时追加手臂俯仰。子类可关掉，避免和自己的手臂姿势叠两次。 */
+    protected boolean shouldApplyCrawlGunArms(T entity) {
+        return entity.isTaczCrawling() && IGun.mainHandHoldGun(entity);
     }
 
     /** 与 {@link net.minecraft.client.renderer.entity.player.PlayerRenderer#setModelProperties} 中外层开关一致；NPC 无皮肤层设置，全部显示。 */
