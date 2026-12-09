@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "snowy=false": {
+      "model": "tacz_morelevel:block/radiation_grass_block"
+    },
+    "snowy=true": {
+      "model": "tacz_morelevel:block/radiation_grass_block_snow"
+    }
+  }
+}

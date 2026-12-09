@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    {
+      "item": "tacz_morelevel:radiation_stone"
+    }
+  ],
+  "result": {
+    "item": "tacz_morelevel:radiation_stone_button"
+  }
+}

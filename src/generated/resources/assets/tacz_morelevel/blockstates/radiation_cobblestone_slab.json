@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "tacz_morelevel:block/radiation_cobblestone_slab"
+    },
+    "type=double": {
+      "model": "tacz_morelevel:block/radiation_cobblestone"
+    },
+    "type=top": {
+      "model": "tacz_morelevel:block/radiation_cobblestone_slab_top"
+    }
+  }
+}

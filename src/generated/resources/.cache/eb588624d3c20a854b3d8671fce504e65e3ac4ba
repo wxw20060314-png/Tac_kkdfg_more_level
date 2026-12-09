@@ -1,3 +1,25 @@
-// 1.20.1	2026-10-03T18:03:30.0198296	Tags for minecraft:item mod id tacz_morelevel
+// 1.20.1	2026-12-10T01:06:57.8961893	Tags for minecraft:item mod id tacz_morelevel
+c8d30a3922b891667005c5420a114c46bff8b855 data/minecraft/tags/items/buttons.json
+5fa3c3be228dfa7e0e72b4ea6d39ecc300bf0e2d data/minecraft/tags/items/dirt.json
+90c02b75dd48fdf5674fc91c085c4010e321f21e data/minecraft/tags/items/doors.json
+3144a29fc0f1c54d2a10c83ef45887aebb3f2759 data/minecraft/tags/items/fences.json
+e4b255b399082ee9259a83dcff04076c83fa65d4 data/minecraft/tags/items/leaves.json
+305807ff2bcfe89b260dd6813aba2502905e084f data/minecraft/tags/items/logs.json
+305807ff2bcfe89b260dd6813aba2502905e084f data/minecraft/tags/items/logs_that_burn.json
+0cd1d73f4a1b738980509de7f74d3e974166716b data/minecraft/tags/items/planks.json
+a36f525b5f6f1fa9c6fb61f2665848418f6d7946 data/minecraft/tags/items/sand.json
+d0396c45c32b9d3601e77255ed6d261e148aeb14 data/minecraft/tags/items/saplings.json
+36a01943ce810719eff8456c0bdbe78ca2920dd7 data/minecraft/tags/items/slabs.json
+4abc5adda46dbef8e1ce1d718889a5800667a079 data/minecraft/tags/items/stairs.json
+027599f6e4f4fe968fb620d54fae219c623026ce data/minecraft/tags/items/stone_buttons.json
+b017201dcfb9f596cc20c851f29e95d8257aebb8 data/minecraft/tags/items/trapdoors.json
 c45aeea0d69087a2a059b0c057a5e9a37de576aa data/minecraft/tags/items/trimmable_armor.json
+f5ffcfd9960be10dd82a0a4831cdc297698bc295 data/minecraft/tags/items/walls.json
+2aa533135a15a0f8828b2514d44f620e99024a98 data/minecraft/tags/items/wooden_buttons.json
+90c02b75dd48fdf5674fc91c085c4010e321f21e data/minecraft/tags/items/wooden_doors.json
+3144a29fc0f1c54d2a10c83ef45887aebb3f2759 data/minecraft/tags/items/wooden_fences.json
+1a43f84b147ac49a0fa6a30c0e16ffda8e96f1b1 data/minecraft/tags/items/wooden_pressure_plates.json
+623eb4a48aa2112a2fa929c4588f64cb14996463 data/minecraft/tags/items/wooden_slabs.json
+d3db0323f3b91ec151eb4d3f40b4f6500e254b6a data/minecraft/tags/items/wooden_stairs.json
+b017201dcfb9f596cc20c851f29e95d8257aebb8 data/minecraft/tags/items/wooden_trapdoors.json
 570e9686133470401ce792426bf0de366e2753e7 data/tacz_morelevel/tags/items/tacz_armor.json

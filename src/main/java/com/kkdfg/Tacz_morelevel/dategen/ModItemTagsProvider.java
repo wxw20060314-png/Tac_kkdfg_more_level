@@ -27,6 +27,32 @@ public class ModItemTagsProvider extends ItemTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
+        copy(net.minecraft.tags.BlockTags.LOGS, ItemTags.LOGS);
+        copy(net.minecraft.tags.BlockTags.LOGS_THAT_BURN, ItemTags.LOGS_THAT_BURN);
+        copy(net.minecraft.tags.BlockTags.PLANKS, ItemTags.PLANKS);
+        copy(net.minecraft.tags.BlockTags.WOODEN_SLABS, ItemTags.WOODEN_SLABS);
+        copy(net.minecraft.tags.BlockTags.WOODEN_STAIRS, ItemTags.WOODEN_STAIRS);
+        copy(net.minecraft.tags.BlockTags.FENCES, ItemTags.FENCES);
+        copy(net.minecraft.tags.BlockTags.WOODEN_FENCES, ItemTags.WOODEN_FENCES);
+        copy(net.minecraft.tags.BlockTags.WOODEN_BUTTONS, ItemTags.WOODEN_BUTTONS);
+        copy(net.minecraft.tags.BlockTags.WOODEN_PRESSURE_PLATES, ItemTags.WOODEN_PRESSURE_PLATES);
+        copy(net.minecraft.tags.BlockTags.DOORS, ItemTags.DOORS);
+        copy(net.minecraft.tags.BlockTags.WOODEN_DOORS, ItemTags.WOODEN_DOORS);
+        copy(net.minecraft.tags.BlockTags.TRAPDOORS, ItemTags.TRAPDOORS);
+        copy(net.minecraft.tags.BlockTags.WOODEN_TRAPDOORS, ItemTags.WOODEN_TRAPDOORS);
+        copy(net.minecraft.tags.BlockTags.LEAVES, ItemTags.LEAVES);
+        copy(net.minecraft.tags.BlockTags.SAPLINGS, ItemTags.SAPLINGS);
+        copy(net.minecraft.tags.BlockTags.SMALL_FLOWERS, ItemTags.SMALL_FLOWERS);
+        copy(net.minecraft.tags.BlockTags.DIRT, ItemTags.DIRT);
+
+
+        copy(net.minecraft.tags.BlockTags.SLABS, ItemTags.SLABS);
+        copy(net.minecraft.tags.BlockTags.STAIRS, ItemTags.STAIRS);
+        copy(net.minecraft.tags.BlockTags.WALLS, ItemTags.WALLS);
+        copy(net.minecraft.tags.BlockTags.BUTTONS, ItemTags.BUTTONS);
+        copy(net.minecraft.tags.BlockTags.STONE_BUTTONS, ItemTags.STONE_BUTTONS);
+        copy(net.minecraft.tags.BlockTags.SAND, ItemTags.SAND);
+
         tag(ModItemTags.TACZ_ARMOR)
                 .add(ModItems.FIRST_BULLETPROOF_BOOTS.get())
                 .add(ModItems.FIRST_BULLETPROOF_LEGGINGS.get())

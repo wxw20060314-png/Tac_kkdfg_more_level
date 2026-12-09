@@ -1,0 +1,17 @@
+{
+  "values": [
+    "tacz_morelevel:radiation_log",
+    "tacz_morelevel:radiation_wood",
+    "tacz_morelevel:radiation_stripped_log",
+    "tacz_morelevel:radiation_stripped_wood",
+    "tacz_morelevel:radiation_planks",
+    "tacz_morelevel:radiation_planks_slab",
+    "tacz_morelevel:radiation_planks_stairs",
+    "tacz_morelevel:radiation_fence",
+    "tacz_morelevel:radiation_fence_gate",
+    "tacz_morelevel:radiation_wood_button",
+    "tacz_morelevel:radiation_wood_pressure_plate",
+    "tacz_morelevel:radiation_door",
+    "tacz_morelevel:radiation_trapdoor"
+  ]
+}

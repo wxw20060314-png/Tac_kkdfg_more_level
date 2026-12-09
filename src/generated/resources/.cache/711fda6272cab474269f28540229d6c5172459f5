@@ -1,5 +1,35 @@
-// 1.20.1	2026-07-29T20:54:37.4945421	Tags for minecraft:block mod id tacz_morelevel
-43b480d105f17d80169f1c452f0e5ed10222d06e data/minecraft/tags/blocks/mineable/pickaxe.json
+// 1.20.1	2026-12-10T01:06:57.8961893	Tags for minecraft:block mod id tacz_morelevel
+c8d30a3922b891667005c5420a114c46bff8b855 data/minecraft/tags/blocks/buttons.json
+d3fc702f59e081db27c8f44002e80beba3997a35 data/minecraft/tags/blocks/dead_bush_may_place_on.json
+5fa3c3be228dfa7e0e72b4ea6d39ecc300bf0e2d data/minecraft/tags/blocks/dirt.json
+90c02b75dd48fdf5674fc91c085c4010e321f21e data/minecraft/tags/blocks/doors.json
+3144a29fc0f1c54d2a10c83ef45887aebb3f2759 data/minecraft/tags/blocks/fences.json
+b282cea3a2b1aeb259f8ebb1030e2f2dd13e221f data/minecraft/tags/blocks/fence_gates.json
+e4b255b399082ee9259a83dcff04076c83fa65d4 data/minecraft/tags/blocks/leaves.json
+305807ff2bcfe89b260dd6813aba2502905e084f data/minecraft/tags/blocks/logs.json
+305807ff2bcfe89b260dd6813aba2502905e084f data/minecraft/tags/blocks/logs_that_burn.json
+54142ccec9700450d5bf2e6a6fa5ac1e08853104 data/minecraft/tags/blocks/mineable/axe.json
+ddf3b84af148b2e9873dd83ae99ce2d1f66d784e data/minecraft/tags/blocks/mineable/pickaxe.json
+51a930991a020c7996dece00daf252caecefbb26 data/minecraft/tags/blocks/mineable/shovel.json
 f1006815b0d1c005eeb23773a7b67d2d629b9b5b data/minecraft/tags/blocks/needs_diamond_tool.json
 2b14c57ba7ac173865b38392b80ba885a5a50f28 data/minecraft/tags/blocks/needs_iron_tool.json
 2b9b6ff44c9d48c919cd240b52249832de47da98 data/minecraft/tags/blocks/needs_stone_tool.json
+0cd1d73f4a1b738980509de7f74d3e974166716b data/minecraft/tags/blocks/planks.json
+61fbddf3d8ee4cfa897c485481b1c992414011e8 data/minecraft/tags/blocks/pressure_plates.json
+c57aae6a89790fedd266675aa3ea83c5cc0f6cc3 data/minecraft/tags/blocks/replaceable.json
+c57aae6a89790fedd266675aa3ea83c5cc0f6cc3 data/minecraft/tags/blocks/replaceable_by_trees.json
+a36f525b5f6f1fa9c6fb61f2665848418f6d7946 data/minecraft/tags/blocks/sand.json
+d0396c45c32b9d3601e77255ed6d261e148aeb14 data/minecraft/tags/blocks/saplings.json
+36a01943ce810719eff8456c0bdbe78ca2920dd7 data/minecraft/tags/blocks/slabs.json
+4abc5adda46dbef8e1ce1d718889a5800667a079 data/minecraft/tags/blocks/stairs.json
+027599f6e4f4fe968fb620d54fae219c623026ce data/minecraft/tags/blocks/stone_buttons.json
+318e3e8c9119808bea563c822da2c6f5c9923b0a data/minecraft/tags/blocks/stone_pressure_plates.json
+b017201dcfb9f596cc20c851f29e95d8257aebb8 data/minecraft/tags/blocks/trapdoors.json
+f5ffcfd9960be10dd82a0a4831cdc297698bc295 data/minecraft/tags/blocks/walls.json
+2aa533135a15a0f8828b2514d44f620e99024a98 data/minecraft/tags/blocks/wooden_buttons.json
+90c02b75dd48fdf5674fc91c085c4010e321f21e data/minecraft/tags/blocks/wooden_doors.json
+3144a29fc0f1c54d2a10c83ef45887aebb3f2759 data/minecraft/tags/blocks/wooden_fences.json
+1a43f84b147ac49a0fa6a30c0e16ffda8e96f1b1 data/minecraft/tags/blocks/wooden_pressure_plates.json
+623eb4a48aa2112a2fa929c4588f64cb14996463 data/minecraft/tags/blocks/wooden_slabs.json
+d3db0323f3b91ec151eb4d3f40b4f6500e254b6a data/minecraft/tags/blocks/wooden_stairs.json
+b017201dcfb9f596cc20c851f29e95d8257aebb8 data/minecraft/tags/blocks/wooden_trapdoors.json

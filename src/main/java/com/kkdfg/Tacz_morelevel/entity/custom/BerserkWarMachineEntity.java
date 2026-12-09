@@ -485,7 +485,7 @@ public final class BerserkWarMachineEntity extends AbstractDualGunSoldierEntity 
 
     @Override
     public void tick() {
-        System.out.println(this.getTarget());
+        // System.out.println(this.getTarget());
         if (!this.level().isClientSide()) {
             this.tickWarMachineGunSight();
         }

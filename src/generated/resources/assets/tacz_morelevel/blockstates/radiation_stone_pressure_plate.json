@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "tacz_morelevel:block/radiation_stone_pressure_plate"
+    },
+    "powered=true": {
+      "model": "tacz_morelevel:block/radiation_stone_pressure_plate_down"
+    }
+  }
+}

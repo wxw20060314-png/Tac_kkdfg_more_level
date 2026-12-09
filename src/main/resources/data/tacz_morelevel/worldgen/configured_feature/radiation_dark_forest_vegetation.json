@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:random_selector",
+  "config": {
+    "features": [
+      {
+        "chance": 0.15,
+        "feature": "tacz_morelevel:radiation_giant_tree_checked"
+      },
+      {
+        "chance": 0.05,
+        "feature": "tacz_morelevel:radiation_giant_dead_tree_checked"
+      }
+    ],
+    "default": "tacz_morelevel:radiation_tree_checked"
+  }
+}

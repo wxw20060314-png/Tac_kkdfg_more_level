@@ -1,0 +1,53 @@
+{
+  "temperature": 0.8,
+  "downfall": 0.4,
+  "has_precipitation": true,
+  "effects": {
+    "sky_color": 7242856,
+    "fog_color": 7242856,
+    "water_color": 0,
+    "water_fog_color": 263172,
+    "grass_color": 7242856,
+    "foliage_color": 7242856
+  },
+  "spawners": {
+    "monster": [],
+    "creature": [],
+    "ambient": [],
+    "axolotls": [],
+    "underground_water_creature": [],
+    "water_creature": [],
+    "water_ambient": [],
+    "misc": []
+  },
+  "spawn_costs": {},
+  "carvers": {
+    "air": [
+      "minecraft:cave",
+      "minecraft:cave_extra_underground",
+      "minecraft:canyon"
+    ],
+    "liquid": []
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "tacz_morelevel:radiation_tree",
+      "tacz_morelevel:radiation_dead_tree",
+      "tacz_morelevel:radiation_grass_patch",
+      "tacz_morelevel:radiation_tall_grass_patch",
+      "tacz_morelevel:radiation_dead_grass_patch",
+      "tacz_morelevel:radiation_datura_patch",
+      "tacz_morelevel:radiation_spider_lily_patch"
+    ],
+    []
+  ]
+}

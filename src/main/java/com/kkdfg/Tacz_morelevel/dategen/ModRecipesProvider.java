@@ -4,6 +4,7 @@ import java.util.function.Consumer;
 
 import com.kkdfg.Tacz_morelevel.Tacz_MoreLevel;
 import com.kkdfg.Tacz_morelevel.item.ModItems;
+import com.kkdfg.Tacz_morelevel.block.ModBlocks;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.FinishedRecipe;
 import net.minecraft.data.recipes.RecipeCategory;
@@ -26,6 +27,8 @@ public class ModRecipesProvider extends RecipeProvider implements IConditionBuil
 
     @Override
     protected void buildRecipes(Consumer<FinishedRecipe> writer) {
+        radiationBuildingRecipes(writer);
+        radiationWoodRecipes(writer);
         ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.OBSIDIAN_SWORD.get())
                 .pattern("#")
                 .pattern("#")
@@ -912,5 +915,107 @@ public class ModRecipesProvider extends RecipeProvider implements IConditionBuil
 
     private static ResourceLocation rl(String path) {
         return ResourceLocation.fromNamespaceAndPath(Tacz_MoreLevel.MOD_ID, path);
+    }
+
+    /** 辐射石材使用原版合成数量、切石与烧炼流程。 */
+    private void radiationBuildingRecipes(Consumer<FinishedRecipe> writer) {
+        slabBuilder(RecipeCategory.BUILDING_BLOCKS, ModBlocks.RADIATION_STONE_SLAB.get(), Ingredient.of(ModBlocks.RADIATION_STONE.get())).unlockedBy(getHasName(ModBlocks.RADIATION_STONE.get()), has(ModBlocks.RADIATION_STONE.get())).save(writer);
+        radiationStonecutting(writer, RecipeCategory.BUILDING_BLOCKS, ModBlocks.RADIATION_STONE_SLAB.get(), ModBlocks.RADIATION_STONE.get(), 2);
+        stairBuilder(ModBlocks.RADIATION_STONE_STAIRS.get(), Ingredient.of(ModBlocks.RADIATION_STONE.get())).unlockedBy(getHasName(ModBlocks.RADIATION_STONE.get()), has(ModBlocks.RADIATION_STONE.get())).save(writer);
+        radiationStonecutting(writer, RecipeCategory.BUILDING_BLOCKS, ModBlocks.RADIATION_STONE_STAIRS.get(), ModBlocks.RADIATION_STONE.get(), 1);
+        slabBuilder(RecipeCategory.BUILDING_BLOCKS, ModBlocks.RADIATION_COBBLESTONE_SLAB.get(), Ingredient.of(ModBlocks.RADIATION_COBBLESTONE.get())).unlockedBy(getHasName(ModBlocks.RADIATION_COBBLESTONE.get()), has(ModBlocks.RADIATION_COBBLESTONE.get())).save(writer);
+        radiationStonecutting(writer, RecipeCategory.BUILDING_BLOCKS, ModBlocks.RADIATION_COBBLESTONE_SLAB.get(), ModBlocks.RADIATION_COBBLESTONE.get(), 2);
+        stairBuilder(ModBlocks.RADIATION_COBBLESTONE_STAIRS.get(), Ingredient.of(ModBlocks.RADIATION_COBBLESTONE.get())).unlockedBy(getHasName(ModBlocks.RADIATION_COBBLESTONE.get()), has(ModBlocks.RADIATION_COBBLESTONE.get())).save(writer);
+        radiationStonecutting(writer, RecipeCategory.BUILDING_BLOCKS, ModBlocks.RADIATION_COBBLESTONE_STAIRS.get(), ModBlocks.RADIATION_COBBLESTONE.get(), 1);
+        wallBuilder(RecipeCategory.DECORATIONS, ModBlocks.RADIATION_COBBLESTONE_WALL.get(), Ingredient.of(ModBlocks.RADIATION_COBBLESTONE.get())).unlockedBy(getHasName(ModBlocks.RADIATION_COBBLESTONE.get()), has(ModBlocks.RADIATION_COBBLESTONE.get())).save(writer);
+        radiationStonecutting(writer, RecipeCategory.BUILDING_BLOCKS, ModBlocks.RADIATION_COBBLESTONE_WALL.get(), ModBlocks.RADIATION_COBBLESTONE.get(), 1);
+        slabBuilder(RecipeCategory.BUILDING_BLOCKS, ModBlocks.RADIATION_STONE_BRICK_SLAB.get(), Ingredient.of(ModBlocks.RADIATION_STONE_BRICKS.get())).unlockedBy(getHasName(ModBlocks.RADIATION_STONE_BRICKS.get()), has(ModBlocks.RADIATION_STONE_BRICKS.get())).save(writer);
+        radiationStonecutting(writer, RecipeCategory.BUILDING_BLOCKS, ModBlocks.RADIATION_STONE_BRICK_SLAB.get(), ModBlocks.RADIATION_STONE_BRICKS.get(), 2);
+        stairBuilder(ModBlocks.RADIATION_STONE_BRICK_STAIRS.get(), Ingredient.of(ModBlocks.RADIATION_STONE_BRICKS.get())).unlockedBy(getHasName(ModBlocks.RADIATION_STONE_BRICKS.get()), has(ModBlocks.RADIATION_STONE_BRICKS.get())).save(writer);
+        radiationStonecutting(writer, RecipeCategory.BUILDING_BLOCKS, ModBlocks.RADIATION_STONE_BRICK_STAIRS.get(), ModBlocks.RADIATION_STONE_BRICKS.get(), 1);
+        wallBuilder(RecipeCategory.DECORATIONS, ModBlocks.RADIATION_STONE_BRICK_WALL.get(), Ingredient.of(ModBlocks.RADIATION_STONE_BRICKS.get())).unlockedBy(getHasName(ModBlocks.RADIATION_STONE_BRICKS.get()), has(ModBlocks.RADIATION_STONE_BRICKS.get())).save(writer);
+        radiationStonecutting(writer, RecipeCategory.BUILDING_BLOCKS, ModBlocks.RADIATION_STONE_BRICK_WALL.get(), ModBlocks.RADIATION_STONE_BRICKS.get(), 1);
+        var stone = ModBlocks.RADIATION_STONE.get();
+        var cobble = ModBlocks.RADIATION_COBBLESTONE.get();
+        var smooth = ModBlocks.RADIATION_SMOOTH_STONE.get();
+        var bricks = ModBlocks.RADIATION_STONE_BRICKS.get();
+        var brickSlab = ModBlocks.RADIATION_STONE_BRICK_SLAB.get();
+        var chiseled = ModBlocks.RADIATION_CHISELED_STONE_BRICKS.get();
+        slabBuilder(RecipeCategory.BUILDING_BLOCKS, ModBlocks.RADIATION_SMOOTH_STONE_SLAB.get(), Ingredient.of(smooth))
+                .unlockedBy(getHasName(smooth), has(smooth)).save(writer);
+        radiationStonecutting(writer, RecipeCategory.BUILDING_BLOCKS, ModBlocks.RADIATION_SMOOTH_STONE_SLAB.get(), smooth, 2);
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, bricks, 4).pattern("##").pattern("##")
+                .define('#', stone).unlockedBy(getHasName(stone), has(stone)).save(writer);
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, chiseled).pattern("#").pattern("#")
+                .define('#', brickSlab).unlockedBy(getHasName(brickSlab), has(brickSlab)).save(writer);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.REDSTONE, ModBlocks.RADIATION_STONE_BUTTON.get())
+                .requires(stone).unlockedBy(getHasName(stone), has(stone)).save(writer);
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModBlocks.RADIATION_STONE_PRESSURE_PLATE.get())
+                .pattern("##").define('#', stone).unlockedBy(getHasName(stone), has(stone)).save(writer);
+        radiationStonecutting(writer, RecipeCategory.BUILDING_BLOCKS, bricks, stone, 1);
+        radiationStonecutting(writer, RecipeCategory.BUILDING_BLOCKS, chiseled, stone, 1);
+        radiationStonecutting(writer, RecipeCategory.BUILDING_BLOCKS, chiseled, bricks, 1);
+        radiationStonecutting(writer, RecipeCategory.BUILDING_BLOCKS, ModBlocks.RADIATION_STONE_BRICK_SLAB.get(), stone, 2);
+        radiationStonecutting(writer, RecipeCategory.BUILDING_BLOCKS, ModBlocks.RADIATION_STONE_BRICK_STAIRS.get(), stone, 1);
+        radiationStonecutting(writer, RecipeCategory.BUILDING_BLOCKS, ModBlocks.RADIATION_STONE_BRICK_WALL.get(), stone, 1);
+        radiationSmelting(writer, java.util.List.of(cobble), RecipeCategory.BUILDING_BLOCKS, stone, 0.1F, 200, "radiation_stone");
+        radiationSmelting(writer, java.util.List.of(stone), RecipeCategory.BUILDING_BLOCKS, smooth, 0.1F, 200, "radiation_smooth_stone");
+        radiationSmelting(writer, java.util.List.of(bricks), RecipeCategory.BUILDING_BLOCKS,
+                ModBlocks.RADIATION_CRACKED_STONE_BRICKS.get(), 0.1F, 200, "radiation_cracked_stone_bricks");
+        radiationSmelting(writer, java.util.List.of(ModBlocks.RADIATION_SAND.get()), RecipeCategory.BUILDING_BLOCKS,
+                Items.GLASS, 0.1F, 200, "glass");
+    }
+
+    // 便捷原版配方方法默认使用 minecraft 命名空间，这里显式指定模组 ID。
+    private void radiationStonecutting(Consumer<FinishedRecipe> writer, RecipeCategory category,
+            net.minecraft.world.level.ItemLike result, net.minecraft.world.level.ItemLike material, int count) {
+        net.minecraft.data.recipes.SingleItemRecipeBuilder.stonecutting(Ingredient.of(material), category, result, count)
+                .unlockedBy(getHasName(material), has(material))
+                .save(writer, ResourceLocation.fromNamespaceAndPath(Tacz_MoreLevel.MOD_ID,
+                        getItemName(result) + "_from_" + getItemName(material) + "_stonecutting"));
+    }
+
+    private void radiationSmelting(Consumer<FinishedRecipe> writer, java.util.List<net.minecraft.world.level.ItemLike> materials,
+            RecipeCategory category, net.minecraft.world.level.ItemLike result, float experience, int time, String group) {
+        for (var material : materials) {
+            net.minecraft.data.recipes.SimpleCookingRecipeBuilder.smelting(Ingredient.of(material), category, result, experience, time)
+                    .group(group).unlockedBy(getHasName(material), has(material))
+                    .save(writer, ResourceLocation.fromNamespaceAndPath(Tacz_MoreLevel.MOD_ID,
+                            getItemName(result) + "_from_smelting_" + getItemName(material)));
+        }
+    }
+
+    private void radiationWoodRecipes(Consumer<FinishedRecipe> writer) {
+        var plank = ModBlocks.RADIATION_PLANKS.get();
+        var log = ModBlocks.RADIATION_LOG.get();
+        slabBuilder(RecipeCategory.BUILDING_BLOCKS, ModBlocks.RADIATION_PLANKS_SLAB.get(), Ingredient.of(plank)).unlockedBy(getHasName(plank), has(plank)).save(writer);
+        stairBuilder(ModBlocks.RADIATION_PLANKS_STAIRS.get(), Ingredient.of(plank)).unlockedBy(getHasName(plank), has(plank)).save(writer);
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModBlocks.RADIATION_FENCE.get(), 3).pattern("P#P").pattern("P#P").define('P', plank).define('#', Items.STICK)
+                .unlockedBy(getHasName(plank), has(plank)).save(writer);
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModBlocks.RADIATION_FENCE_GATE.get(), 1).pattern("#P#").pattern("#P#").define('P', plank).define('#', Items.STICK)
+                .unlockedBy(getHasName(plank), has(plank)).save(writer);
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModBlocks.RADIATION_DOOR.get(), 3).pattern("PP").pattern("PP").pattern("PP").define('P', plank)
+                .unlockedBy(getHasName(plank), has(plank)).save(writer);
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModBlocks.RADIATION_TRAPDOOR.get(), 2).pattern("PPP").pattern("PPP").define('P', plank)
+                .unlockedBy(getHasName(plank), has(plank)).save(writer);
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModBlocks.RADIATION_WOOD_PRESSURE_PLATE.get(), 1).pattern("PP").define('P', plank)
+                .unlockedBy(getHasName(plank), has(plank)).save(writer);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.REDSTONE, ModBlocks.RADIATION_WOOD_BUTTON.get())
+                .requires(plank).unlockedBy(getHasName(plank), has(plank)).save(writer);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, plank, 4).requires(ModBlocks.RADIATION_LOG.get())
+                .unlockedBy(getHasName(ModBlocks.RADIATION_LOG.get()), has(ModBlocks.RADIATION_LOG.get())).save(writer, ResourceLocation.fromNamespaceAndPath(Tacz_MoreLevel.MOD_ID, "radiation_planks_from_log"));
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, plank, 4).requires(ModBlocks.RADIATION_WOOD.get())
+                .unlockedBy(getHasName(ModBlocks.RADIATION_WOOD.get()), has(ModBlocks.RADIATION_WOOD.get())).save(writer, ResourceLocation.fromNamespaceAndPath(Tacz_MoreLevel.MOD_ID, "radiation_planks_from_wood"));
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, plank, 4).requires(ModBlocks.RADIATION_STRIPPED_LOG.get())
+                .unlockedBy(getHasName(ModBlocks.RADIATION_STRIPPED_LOG.get()), has(ModBlocks.RADIATION_STRIPPED_LOG.get())).save(writer, ResourceLocation.fromNamespaceAndPath(Tacz_MoreLevel.MOD_ID, "radiation_planks_from_stripped_log"));
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, plank, 4).requires(ModBlocks.RADIATION_STRIPPED_WOOD.get())
+                .unlockedBy(getHasName(ModBlocks.RADIATION_STRIPPED_WOOD.get()), has(ModBlocks.RADIATION_STRIPPED_WOOD.get())).save(writer, ResourceLocation.fromNamespaceAndPath(Tacz_MoreLevel.MOD_ID, "radiation_planks_from_stripped_wood"));
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.RADIATION_WOOD.get(), 3)
+                .pattern("##").pattern("##").define('#', ModBlocks.RADIATION_LOG.get()).unlockedBy(getHasName(ModBlocks.RADIATION_LOG.get()), has(ModBlocks.RADIATION_LOG.get())).save(writer);
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.RADIATION_STRIPPED_WOOD.get(), 3)
+                .pattern("##").pattern("##").define('#', ModBlocks.RADIATION_STRIPPED_LOG.get()).unlockedBy(getHasName(ModBlocks.RADIATION_STRIPPED_LOG.get()), has(ModBlocks.RADIATION_STRIPPED_LOG.get())).save(writer);
+        net.minecraft.data.recipes.SimpleCookingRecipeBuilder.smelting(Ingredient.of(log), RecipeCategory.MISC,
+                Items.CHARCOAL, 0.15F, 200).unlockedBy(getHasName(log), has(log))
+                .save(writer, ResourceLocation.fromNamespaceAndPath(Tacz_MoreLevel.MOD_ID, "charcoal_from_radiation_log"));
     }
 }

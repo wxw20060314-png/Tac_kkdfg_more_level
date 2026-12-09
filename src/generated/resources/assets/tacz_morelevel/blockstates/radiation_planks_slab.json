@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "tacz_morelevel:block/radiation_planks_slab"
+    },
+    "type=double": {
+      "model": "tacz_morelevel:block/radiation_planks"
+    },
+    "type=top": {
+      "model": "tacz_morelevel:block/radiation_planks_slab_top"
+    }
+  }
+}

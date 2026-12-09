@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "textures": {
+    "bottom": "tacz_morelevel:block/radiation_cobblestone",
+    "side": "tacz_morelevel:block/radiation_cobblestone",
+    "top": "tacz_morelevel:block/radiation_cobblestone"
+  }
+}

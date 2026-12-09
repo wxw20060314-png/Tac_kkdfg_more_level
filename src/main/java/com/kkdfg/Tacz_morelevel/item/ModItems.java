@@ -306,6 +306,25 @@ public final class ModItems {
                     "black_market_contact",
                     () -> new BlackMarketContactBlockItem(new Item.Properties()));
 
+    /** 每个辐射方块使用普通 BlockItem，注册名与方块一致。 */
+    public static final java.util.List<RegistryObject<Item>> RADIATION_BLOCK_ITEMS =
+            ModBlocks.RADIATION_BLOCKS.stream()
+                    .map(block -> ITEMS.<Item>register(block.getId().getPath(),
+                            () -> new BlockItem(block.get(), new Item.Properties())))
+                    .toList();
+
+    public static final java.util.List<RegistryObject<Item>> RADIATION_WOOD_ITEMS =
+            ModBlocks.RADIATION_WOOD_BLOCKS.stream()
+                    .map(block -> ITEMS.<Item>register(block.getId().getPath(),
+                            () -> new BlockItem(block.get(), new Item.Properties())))
+                    .toList();
+
+    public static final java.util.List<RegistryObject<Item>> RADIATION_PLANT_ITEMS =
+            ModBlocks.RADIATION_PLANT_BLOCKS.stream()
+                    .map(block -> ITEMS.<Item>register(block.getId().getPath(),
+                            () -> new BlockItem(block.get(), new Item.Properties())))
+                    .toList();
+
     public static final RegistryObject<Item> LIMITED_SPAWNER =
             ITEMS.register(
                     "limited_spawner",

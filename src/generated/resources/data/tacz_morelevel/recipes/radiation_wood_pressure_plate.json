@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "P": {
+      "item": "tacz_morelevel:radiation_planks"
+    }
+  },
+  "pattern": [
+    "PP"
+  ],
+  "result": {
+    "item": "tacz_morelevel:radiation_wood_pressure_plate"
+  },
+  "show_notification": true
+}

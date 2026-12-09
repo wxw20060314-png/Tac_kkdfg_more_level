@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "tacz_morelevel:block/radiation_stripped_log",
+    "side": "tacz_morelevel:block/radiation_stripped_log"
+  }
+}

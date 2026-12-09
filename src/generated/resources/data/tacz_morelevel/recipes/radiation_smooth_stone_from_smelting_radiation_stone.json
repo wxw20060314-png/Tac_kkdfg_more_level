@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smelting",
+  "category": "blocks",
+  "cookingtime": 200,
+  "experience": 0.1,
+  "group": "radiation_smooth_stone",
+  "ingredient": {
+    "item": "tacz_morelevel:radiation_stone"
+  },
+  "result": "tacz_morelevel:radiation_smooth_stone"
+}

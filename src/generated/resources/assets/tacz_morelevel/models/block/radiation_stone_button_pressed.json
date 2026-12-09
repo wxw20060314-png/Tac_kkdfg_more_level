@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/button_pressed",
+  "textures": {
+    "texture": "tacz_morelevel:block/radiation_stone"
+  }
+}

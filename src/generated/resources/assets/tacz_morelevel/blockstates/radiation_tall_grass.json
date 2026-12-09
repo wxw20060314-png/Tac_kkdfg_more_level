@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=lower": {
+      "model": "tacz_morelevel:block/radiation_tall_grass_bottom"
+    },
+    "half=upper": {
+      "model": "tacz_morelevel:block/radiation_tall_grass_top"
+    }
+  }
+}

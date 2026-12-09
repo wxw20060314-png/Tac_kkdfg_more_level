@@ -155,6 +155,19 @@ public final class ModCreativeModeTabs {
 //                    .withTabsBefore(MAIN_TAB.getKey())
 //                    .build());
 
+    /** 建材独立分类，按基础石材、衍生物、地表材料排列。 */
+    public static final RegistryObject<CreativeModeTab> BLOCK_TAB =
+            CREATIVE_MODE_TABS.register("blocks", () -> CreativeModeTab.builder()
+                    .title(Component.translatable("itemGroup.tacz_morelevel.blocks"))
+                    .icon(() -> new ItemStack(ModItems.RADIATION_BLOCK_ITEMS.get(0).get()))
+                    .displayItems((parameters, output) -> {
+                        ModItems.RADIATION_BLOCK_ITEMS.forEach(item -> output.accept(item.get()));
+                        ModItems.RADIATION_WOOD_ITEMS.forEach(item -> output.accept(item.get()));
+                        ModItems.RADIATION_PLANT_ITEMS.forEach(item -> output.accept(item.get()));
+                    })
+                    .withTabsBefore(MAIN_TAB.getKey())
+                    .build());
+
     public static void register(IEventBus modEventBus) {
         CREATIVE_MODE_TABS.register(modEventBus);
     }

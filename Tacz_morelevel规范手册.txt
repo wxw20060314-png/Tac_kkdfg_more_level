@@ -160,3 +160,60 @@ Tacz_morelevel 规范手册
 - AbstractPlayerLikeSoldierEntity、AbstractNeutralGunNpcEntity、AbstractSlimeExperimentEntity。
 - AbstractSoldierArrangeFriendEntity。
 
+
+十二、辐射之地基础建材与贴图（2026-12-09）
+--------------------------------
+- 第一批 20 个方块：石头 5、圆石 4、平滑石 2、石砖 4、裂纹/雕纹石砖 2、泥土/沙/砂砾 3。
+- 统一 radiation_ 前缀，普通方块与原版 SlabBlock/StairBlock/WallBlock/ButtonBlock/PressurePlateBlock/SandBlock/GravelBlock；物品使用 BlockItem。
+- 新创造栏显示名 TaczMoreLevel Block。模型、配方、掉落、标签由现有 dategen Provider 生成。
+- 贴图为 16×16 不透明 PNG，无发光；灰黑/暗灰绿石材、绿黑泥土、较亮灰绿沙、黑灰砂砾。
+- 风格公式：原材质块面/颗粒结构 + 统一低饱和灰绿偏色 + 少量暗黄绿污染斑。以石头/圆石母版为色板，人工材质延续同一明暗范围。
+- 台阶、楼梯、墙、按钮、压力板复用母材贴图；平滑石台阶侧面与雕纹石砖上下/侧面单独贴图。
+- 原版参数复制不复制掉落/标签/锄铲转换。当前泥土作为自然地表，不自动转耕地/土径；后续农业另行实现。
+- 本批不改变生成地形、流体或接触辐射逻辑。
+
+十三、辐射木与双树形（2026-12-10）
+--------------------------------
+- 15 种辐射木方块加入原建材创造栏，使用 RADIATION_WOOD_BLOCKS 独立清单接入既有数据生成器。
+- 树形与自然生成均为 worldgen JSON；radiation_tree 有叶，radiation_dead_tree 用 random_spread_foliage_placer 且 leaf_placement_attempts=0，不放置树叶。
+- 树苗通过 RadiationTreeGrower 只关联正常树的 configured_feature；枯树没有树苗。
+- radiation_plains 的第 9（从 0 开始）植被阶段挂两种 placed_feature，仅在辐射泥土上尝试生成；树根仍使用辐射泥土。
+- 原木/木去皮保留 axis；木按钮30 tick且可被箭触发，木压力板感应所有实体。火焰传播概率按原版原木、木板、树叶分组覆写。
+- 木材贴图16×16，灰黑树皮与灰绿木板同色系；门窗、活板门、树叶、树苗使用真实透明像素与 cutout 模型。
+
+十四、辐射草丛（2026-12-10）
+--------------------------------
+- 新增 radiation_grass（矮草）、radiation_tall_grass（两格高草）、radiation_dead_grass（枯草），进入原建材创造栏。
+- 矮草与枯草各一张16×16 cutout贴图；高草上下两张连续贴图。固定灰绿色，不再叠加群系颜色。
+- 原版掉落生成方法分别为 createGrassDrops、createDoublePlantWithSeedDrops；枯草剪刀掉自身，否则0至2根木棍。不走建筑方块的dropSelf。
+- RadiationGrassBlock 只把骨粉升级目标改为辐射高草，保留上方空间判断。
+- 三套 random_patch configured_feature/placed_feature JSON 接入 radiation_plains 植被阶段，在树木之后生成。活草限辐射泥土，枯草允许辐射泥土与辐射沙；水中不放置。
+- 两格高草使用原版 DoublePlantBlock，自动处理上下半和支撑移除；三种草按原版草丛概率燃烧。
+
+十五、辐射泥土骨粉生草（2026-12-10）
+--------------------------------
+- radiation_dirt 的ID、材质、掉落、标签不变，行为类替换为 RadiationDirtBlock implements BonemealableBlock。
+- 上方为空时接受骨粉，先放一簇辐射矮草，再按原版128次随机游走向相连辐射泥土扩散；只放入可存活的空气位置，不覆盖植物/建筑/水，也不放到沙、石头或普通泥土上。
+- 仅服务端 performBonemeal 修改世界；不手动消耗物品或重复发送粒子，交由 BoneMealItem 原版流程处理。上方阻挡时返回无效且不消耗骨粉。
+- 空泥土不会自己长草；生草不等于传播草方块，也不新增耕地/土径转换。已有矮草的骨粉升级仍交给 RadiationGrassBlock。
+
+十六、巨型辐射树与独立树苗（2026-12-10）
+--------------------------------
+- 两套 configured_feature：radiation_giant_tree（活树）、radiation_giant_dead_tree（枯木）；使用原版 mega_jungle_trunk_placer，2×2粗树干及侧枝。
+- 树干高度参数26+随机0..8+随机0..6，范围26..40；树冠可能略高。minimum_size 不允许截短，空间不足就不长。
+- 巨型枯木仍使用零放叶次数；复用现有辐射原木、树叶，不新增材料方块。
+- radiation_giant_sapling 为独立单棵树苗，先复用普通辐射树苗贴图。只关联巨型活树，生成前检查以树苗为西北角的2×2泥土/耕地支撑。
+- 巨型树苗接入现有木材清单，自动生成物品、创造栏、模型、掉落、树苗标签和语言。先从创造栏获得。
+- 按当前要求不添加 placed_feature，不修改群系 features；自然生成位置和频率后续处理。
+
+
+十七、辐射草方块（2026-12-10）
+--------------------------------
+- 新增 radiation_grass_block，行为类 RadiationGrassSoilBlock extends GrassBlock；原 RadiationGrassBlock 仍表示草丛。
+- 沿用原版随机刻、雪层、光照和水判断；只向辐射泥土蔓延，遮挡/满水退化回辐射泥土，不转换普通泥土。
+- 上方为空时接受骨粉；保证生成辐射矮草，并按128次随机游走向相连辐射草方块生草，已有矮草按原版概率长成辐射高草，不生成原版花草。
+- 辐射泥土原有骨粉生草保留，扩散路径可以经过相连的辐射草方块。物品消耗及粒子仍交给原版骨粉流程。
+- 纳入 RADIATION_BLOCKS，因此自动注册 BlockItem 和创造栏；泥土与铲子标签、精准采集自身/普通采集辐射泥土的掉落由既有数据生成器处理。
+- 贴图固定低饱和绿黑色，不叠加群系染色；16×16顶面、侧面、雪覆盖侧面，底面复用辐射泥土。模型包含 snowy 两种状态。
+- 泥土标签使草丛和树苗可以存活在新地表上。按本次要求不修改任何 worldgen JSON、群系、地形或自然生成过滤条件；草方块目前从创造栏获得。
+- 不新增耕地/土径转换；后续农业另行实现。

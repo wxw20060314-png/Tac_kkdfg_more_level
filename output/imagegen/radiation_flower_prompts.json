@@ -1,0 +1,16 @@
+{
+  "tool": "built-in image_gen",
+  "reference": "Minecraft one-block flower concept preview",
+  "transparent_background": true,
+  "final_directory": "src/main/resources/assets/tacz_morelevel/textures/block",
+  "source_images": {
+    "radiation_ghost_pipe": "exec-7c37e2c5-9abc-4338-bedb-1e6f81ae99a3.png",
+    "radiation_datura": "exec-26ad022d-67cd-4f32-90f6-ecfcb59f5dc4.png",
+    "radiation_spider_lily": "exec-f27cd16b-b43d-404c-b62e-8bbfbecb0acd.png"
+  },
+  "postprocessing": "Center-sampled nearest-neighbor to 16x16; alpha threshold 128 for binary cutout transparency. Original generated images retained.",
+  "spider_lily_correction": {
+    "correction_prompt": "Edit this single Minecraft red spider lily sprite to fix its disconnected/broken stem. Keep the upper dark-red radial spider-lily flower and its curled red stamens, keep the front-facing flat 16x16 logical pixel-art style, keep a completely transparent background. Replace the broken dark stem with ONE CONTINUOUS SOLID OPAQUE medium-light muted gray-green stalk (#738466), 2 logical pixels wide, centered at columns 7 and 8 of a 16x16 grid, connected directly to the center of the red flower head at row 7 and extending WITHOUT ANY GAPS to the base at row 15. Make the stem visibly lighter than before so background removal never removes any part of it. Stem interior MUST have alpha 255, only the empty surrounding area has alpha 0. Flower top occupies upper 9 pixel rows and stalk occupies lower 9 rows with overlap, with no ground, roots, pot, block, labels, background shadows, glow, or extra leaves. Render enlarged nearest-neighbor: every logical pixel is a hard square, no antialiasing, no shaded thickness or voxel cubes. Produce only one standalone transparent texture sprite.",
+    "source_image": "exec-a5a8c590-4f00-4643-ab91-123b21731745.png"
+  }
+}

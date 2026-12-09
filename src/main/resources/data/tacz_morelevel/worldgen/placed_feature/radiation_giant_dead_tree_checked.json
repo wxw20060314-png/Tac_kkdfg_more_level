@@ -1,0 +1,16 @@
+{
+  "feature": "tacz_morelevel:radiation_giant_dead_tree",
+  "placement": [
+    {
+      "type": "minecraft:block_predicate_filter",
+      "predicate": {
+        "type": "minecraft:matching_blocks",
+        "offset": [0, -1, 0],
+        "blocks": [
+          "tacz_morelevel:radiation_dirt",
+          "tacz_morelevel:radiation_grass_block"
+        ]
+      }
+    }
+  ]
+}

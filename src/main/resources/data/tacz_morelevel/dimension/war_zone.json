@@ -1,0 +1,48 @@
+{
+  "type": "tacz_morelevel:war_zone",
+  "generator": {
+    "type": "minecraft:noise",
+    "settings": "tacz_morelevel:war_zone",
+    "biome_source": {
+      "type": "minecraft:multi_noise",
+      "biomes": [
+        {
+          "biome": "tacz_morelevel:radiation_plains",
+          "parameters": {
+            "temperature": [-1.0, 1.0],
+            "humidity": [-1.0, -0.15],
+            "continentalness": [-1.0, 1.0],
+            "erosion": [-1.0, 1.0],
+            "weirdness": [-1.0, 1.0],
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "tacz_morelevel:radiation_dark_forest",
+          "parameters": {
+            "temperature": [-1.0, 1.0],
+            "humidity": [-0.15, 0.45],
+            "continentalness": [-1.0, 1.0],
+            "erosion": [-1.0, 1.0],
+            "weirdness": [-1.0, 1.0],
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        },
+        {
+          "biome": "tacz_morelevel:radiation_dead_forest",
+          "parameters": {
+            "temperature": [-1.0, 1.0],
+            "humidity": [0.45, 1.0],
+            "continentalness": [-1.0, 1.0],
+            "erosion": [-1.0, 1.0],
+            "weirdness": [-1.0, 1.0],
+            "depth": 0.0,
+            "offset": 0.0
+          }
+        }
+      ]
+    }
+  }
+}

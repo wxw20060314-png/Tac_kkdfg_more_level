@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "tacz_morelevel:block/radiation_planks",
+    "side": "tacz_morelevel:block/radiation_planks",
+    "top": "tacz_morelevel:block/radiation_planks"
+  }
+}

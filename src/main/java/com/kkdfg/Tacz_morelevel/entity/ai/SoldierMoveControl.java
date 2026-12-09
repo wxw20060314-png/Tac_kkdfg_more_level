@@ -91,7 +91,7 @@ public final class SoldierMoveControl extends MoveControl {
             if (!this.isWalkable(f7, f8)) {
                 this.strafeForwards = 1.0F;
                 this.strafeRight = 0.0F;
-                System.out.println(23);
+                // System.out.println(23);
             }
 
             this.mob.setSpeed(f1);

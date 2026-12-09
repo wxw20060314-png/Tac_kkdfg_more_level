@@ -8,7 +8,27 @@ import com.kkdfg.Tacz_morelevel.block.custom.MolotovFireBlock;
 import com.kkdfg.Tacz_morelevel.block.custom.BlackMarketContactBlock;
 import com.kkdfg.Tacz_morelevel.block.custom.PluginWorkbenchBlock;
 import com.kkdfg.Tacz_morelevel.block.custom.SignalSummoningBlock;
+import net.minecraft.world.level.block.RotatedPillarBlock;
+import net.minecraft.world.level.block.FenceBlock;
+import net.minecraft.world.level.block.FenceGateBlock;
+import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.world.level.block.TrapDoorBlock;
+import net.minecraft.world.level.block.LeavesBlock;
+import net.minecraft.world.level.block.SaplingBlock;
+import net.minecraft.world.level.block.state.properties.WoodType;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.WallBlock;
+import net.minecraft.world.level.block.ButtonBlock;
+import net.minecraft.world.level.block.PressurePlateBlock;
+import net.minecraft.world.level.block.SandBlock;
+import net.minecraft.world.level.block.GravelBlock;
+import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -96,6 +116,290 @@ public final class ModBlocks {
                                             .sound(SoundType.METAL)
                                             .strength(500.0F, 10.0F)
                                             .requiresCorrectToolForDrops()));
+
+    // 辐射之地基础建材：沿用原版行为类和对应参数，不添加接触伤害。
+    public static final RegistryObject<Block> RADIATION_STONE =
+            BLOCKS.register("radiation_stone", () -> new Block(BlockBehaviour.Properties.copy(Blocks.STONE)));
+
+    public static final RegistryObject<Block> RADIATION_STONE_SLAB =
+            BLOCKS.register("radiation_stone_slab", () -> new SlabBlock(BlockBehaviour.Properties.copy(Blocks.STONE_SLAB)));
+
+    public static final RegistryObject<Block> RADIATION_STONE_STAIRS =
+            BLOCKS.register("radiation_stone_stairs", () -> new StairBlock(() -> RADIATION_STONE.get().defaultBlockState(), BlockBehaviour.Properties.copy(Blocks.STONE_STAIRS)));
+
+    public static final RegistryObject<Block> RADIATION_STONE_BUTTON =
+            BLOCKS.register("radiation_stone_button", () -> new ButtonBlock(BlockBehaviour.Properties.copy(Blocks.STONE_BUTTON), BlockSetType.STONE, 20, false));
+
+    public static final RegistryObject<Block> RADIATION_STONE_PRESSURE_PLATE =
+            BLOCKS.register("radiation_stone_pressure_plate", () -> new PressurePlateBlock(PressurePlateBlock.Sensitivity.MOBS, BlockBehaviour.Properties.copy(Blocks.STONE_PRESSURE_PLATE), BlockSetType.STONE));
+
+    public static final RegistryObject<Block> RADIATION_COBBLESTONE =
+            BLOCKS.register("radiation_cobblestone", () -> new Block(BlockBehaviour.Properties.copy(Blocks.COBBLESTONE)));
+
+    public static final RegistryObject<Block> RADIATION_COBBLESTONE_SLAB =
+            BLOCKS.register("radiation_cobblestone_slab", () -> new SlabBlock(BlockBehaviour.Properties.copy(Blocks.COBBLESTONE_SLAB)));
+
+    public static final RegistryObject<Block> RADIATION_COBBLESTONE_STAIRS =
+            BLOCKS.register("radiation_cobblestone_stairs", () -> new StairBlock(() -> RADIATION_COBBLESTONE.get().defaultBlockState(), BlockBehaviour.Properties.copy(Blocks.COBBLESTONE_STAIRS)));
+
+    public static final RegistryObject<Block> RADIATION_COBBLESTONE_WALL =
+            BLOCKS.register("radiation_cobblestone_wall", () -> new WallBlock(BlockBehaviour.Properties.copy(Blocks.COBBLESTONE_WALL)));
+
+    public static final RegistryObject<Block> RADIATION_SMOOTH_STONE =
+            BLOCKS.register("radiation_smooth_stone", () -> new Block(BlockBehaviour.Properties.copy(Blocks.SMOOTH_STONE)));
+
+    public static final RegistryObject<Block> RADIATION_SMOOTH_STONE_SLAB =
+            BLOCKS.register("radiation_smooth_stone_slab", () -> new SlabBlock(BlockBehaviour.Properties.copy(Blocks.SMOOTH_STONE_SLAB)));
+
+    public static final RegistryObject<Block> RADIATION_STONE_BRICKS =
+            BLOCKS.register("radiation_stone_bricks", () -> new Block(BlockBehaviour.Properties.copy(Blocks.STONE_BRICKS)));
+
+    public static final RegistryObject<Block> RADIATION_STONE_BRICK_SLAB =
+            BLOCKS.register("radiation_stone_brick_slab", () -> new SlabBlock(BlockBehaviour.Properties.copy(Blocks.STONE_BRICK_SLAB)));
+
+    public static final RegistryObject<Block> RADIATION_STONE_BRICK_STAIRS =
+            BLOCKS.register("radiation_stone_brick_stairs", () -> new StairBlock(() -> RADIATION_STONE_BRICKS.get().defaultBlockState(), BlockBehaviour.Properties.copy(Blocks.STONE_BRICK_STAIRS)));
+
+    public static final RegistryObject<Block> RADIATION_STONE_BRICK_WALL =
+            BLOCKS.register("radiation_stone_brick_wall", () -> new WallBlock(BlockBehaviour.Properties.copy(Blocks.STONE_BRICK_WALL)));
+
+    public static final RegistryObject<Block> RADIATION_CRACKED_STONE_BRICKS =
+            BLOCKS.register("radiation_cracked_stone_bricks", () -> new Block(BlockBehaviour.Properties.copy(Blocks.CRACKED_STONE_BRICKS)));
+
+    public static final RegistryObject<Block> RADIATION_CHISELED_STONE_BRICKS =
+            BLOCKS.register("radiation_chiseled_stone_bricks", () -> new Block(BlockBehaviour.Properties.copy(Blocks.CHISELED_STONE_BRICKS)));
+
+    public static final RegistryObject<Block> RADIATION_DIRT =
+            BLOCKS.register("radiation_dirt", () -> new com.kkdfg.Tacz_morelevel.block.custom.RadiationDirtBlock(BlockBehaviour.Properties.copy(Blocks.DIRT)));
+
+    /** 地表草方块；随机刻传播与退化均限定为辐射泥土。 */
+    public static final RegistryObject<Block> RADIATION_GRASS_BLOCK =
+            BLOCKS.register("radiation_grass_block", () -> new com.kkdfg.Tacz_morelevel.block.custom.RadiationGrassSoilBlock(
+                    BlockBehaviour.Properties.copy(Blocks.GRASS_BLOCK)));
+
+    public static final RegistryObject<Block> RADIATION_SAND =
+            BLOCKS.register("radiation_sand", () -> new SandBlock(0x70745B, BlockBehaviour.Properties.copy(Blocks.SAND)));
+
+    public static final RegistryObject<Block> RADIATION_GRAVEL =
+            BLOCKS.register("radiation_gravel", () -> new GravelBlock(BlockBehaviour.Properties.copy(Blocks.GRAVEL)));
+
+    /** 顺序即方块创造栏的展示顺序；不包含已有功能方块。 */
+    public static final java.util.List<RegistryObject<Block>> RADIATION_BLOCKS = java.util.List.of(
+            RADIATION_STONE,
+            RADIATION_STONE_SLAB,
+            RADIATION_STONE_STAIRS,
+            RADIATION_STONE_BUTTON,
+            RADIATION_STONE_PRESSURE_PLATE,
+            RADIATION_COBBLESTONE,
+            RADIATION_COBBLESTONE_SLAB,
+            RADIATION_COBBLESTONE_STAIRS,
+            RADIATION_COBBLESTONE_WALL,
+            RADIATION_SMOOTH_STONE,
+            RADIATION_SMOOTH_STONE_SLAB,
+            RADIATION_STONE_BRICKS,
+            RADIATION_STONE_BRICK_SLAB,
+            RADIATION_STONE_BRICK_STAIRS,
+            RADIATION_STONE_BRICK_WALL,
+            RADIATION_CRACKED_STONE_BRICKS,
+            RADIATION_CHISELED_STONE_BRICKS,
+            RADIATION_DIRT,
+            RADIATION_GRASS_BLOCK,
+            RADIATION_SAND,
+            RADIATION_GRAVEL);
+
+    // 辐射木：原版形状、开关及生长行为；复制参数不会复制 FireBlock 的燃烧表。
+    public static final RegistryObject<Block> RADIATION_LOG =
+            BLOCKS.register("radiation_log", () -> new RotatedPillarBlock(BlockBehaviour.Properties.copy(Blocks.OAK_LOG)) {
+                @Override
+                public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction face) {
+                    return 5;
+                }
+                @Override
+                public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction face) {
+                    return 5;
+                }
+            });
+
+    public static final RegistryObject<Block> RADIATION_WOOD =
+            BLOCKS.register("radiation_wood", () -> new RotatedPillarBlock(BlockBehaviour.Properties.copy(Blocks.OAK_WOOD)) {
+                @Override
+                public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction face) {
+                    return 5;
+                }
+                @Override
+                public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction face) {
+                    return 5;
+                }
+            });
+
+    public static final RegistryObject<Block> RADIATION_STRIPPED_LOG =
+            BLOCKS.register("radiation_stripped_log", () -> new RotatedPillarBlock(BlockBehaviour.Properties.copy(Blocks.STRIPPED_OAK_LOG)) {
+                @Override
+                public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction face) {
+                    return 5;
+                }
+                @Override
+                public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction face) {
+                    return 5;
+                }
+            });
+
+    public static final RegistryObject<Block> RADIATION_STRIPPED_WOOD =
+            BLOCKS.register("radiation_stripped_wood", () -> new RotatedPillarBlock(BlockBehaviour.Properties.copy(Blocks.STRIPPED_OAK_WOOD)) {
+                @Override
+                public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction face) {
+                    return 5;
+                }
+                @Override
+                public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction face) {
+                    return 5;
+                }
+            });
+
+    public static final RegistryObject<Block> RADIATION_PLANKS =
+            BLOCKS.register("radiation_planks", () -> new Block(BlockBehaviour.Properties.copy(Blocks.OAK_PLANKS)) {
+                @Override
+                public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction face) {
+                    return 20;
+                }
+                @Override
+                public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction face) {
+                    return 5;
+                }
+            });
+
+    public static final RegistryObject<Block> RADIATION_PLANKS_SLAB =
+            BLOCKS.register("radiation_planks_slab", () -> new SlabBlock(BlockBehaviour.Properties.copy(Blocks.OAK_SLAB)) {
+                @Override
+                public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction face) {
+                    return 20;
+                }
+                @Override
+                public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction face) {
+                    return 5;
+                }
+            });
+
+    public static final RegistryObject<Block> RADIATION_PLANKS_STAIRS =
+            BLOCKS.register("radiation_planks_stairs", () -> new StairBlock(() -> RADIATION_PLANKS.get().defaultBlockState(), BlockBehaviour.Properties.copy(Blocks.OAK_STAIRS)) {
+                @Override
+                public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction face) {
+                    return 20;
+                }
+                @Override
+                public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction face) {
+                    return 5;
+                }
+            });
+
+    public static final RegistryObject<Block> RADIATION_FENCE =
+            BLOCKS.register("radiation_fence", () -> new FenceBlock(BlockBehaviour.Properties.copy(Blocks.OAK_FENCE)) {
+                @Override
+                public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction face) {
+                    return 20;
+                }
+                @Override
+                public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction face) {
+                    return 5;
+                }
+            });
+
+    public static final RegistryObject<Block> RADIATION_FENCE_GATE =
+            BLOCKS.register("radiation_fence_gate", () -> new FenceGateBlock(BlockBehaviour.Properties.copy(Blocks.OAK_FENCE_GATE), WoodType.OAK) {
+                @Override
+                public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction face) {
+                    return 20;
+                }
+                @Override
+                public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction face) {
+                    return 5;
+                }
+            });
+
+    public static final RegistryObject<Block> RADIATION_WOOD_BUTTON =
+            BLOCKS.register("radiation_wood_button", () -> new ButtonBlock(BlockBehaviour.Properties.copy(Blocks.OAK_BUTTON), BlockSetType.OAK, 30, true));
+
+    public static final RegistryObject<Block> RADIATION_WOOD_PRESSURE_PLATE =
+            BLOCKS.register("radiation_wood_pressure_plate", () -> new PressurePlateBlock(PressurePlateBlock.Sensitivity.EVERYTHING, BlockBehaviour.Properties.copy(Blocks.OAK_PRESSURE_PLATE), BlockSetType.OAK));
+
+    public static final RegistryObject<Block> RADIATION_DOOR =
+            BLOCKS.register("radiation_door", () -> new DoorBlock(BlockBehaviour.Properties.copy(Blocks.OAK_DOOR), BlockSetType.OAK));
+
+    public static final RegistryObject<Block> RADIATION_TRAPDOOR =
+            BLOCKS.register("radiation_trapdoor", () -> new TrapDoorBlock(BlockBehaviour.Properties.copy(Blocks.OAK_TRAPDOOR), BlockSetType.OAK));
+
+    public static final RegistryObject<Block> RADIATION_LEAVES =
+            BLOCKS.register("radiation_leaves", () -> new LeavesBlock(BlockBehaviour.Properties.copy(Blocks.OAK_LEAVES)) {
+                @Override
+                public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction face) {
+                    return 60;
+                }
+                @Override
+                public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction face) {
+                    return 30;
+                }
+            });
+
+    public static final RegistryObject<Block> RADIATION_SAPLING =
+            BLOCKS.register("radiation_sapling", () -> new SaplingBlock(new com.kkdfg.Tacz_morelevel.worldgen.RadiationTreeGrower(), BlockBehaviour.Properties.copy(Blocks.OAK_SAPLING)));
+
+    /** 巨型树苗先复用普通树苗材质，生长目标单独关联巨型活树JSON。 */
+    public static final RegistryObject<Block> RADIATION_GIANT_SAPLING =
+            BLOCKS.register("radiation_giant_sapling", () -> new SaplingBlock(
+                    new com.kkdfg.Tacz_morelevel.worldgen.RadiationGiantTreeGrower(),
+                    BlockBehaviour.Properties.copy(Blocks.OAK_SAPLING)));
+
+    public static final java.util.List<RegistryObject<Block>> RADIATION_WOOD_BLOCKS = java.util.List.of(
+            RADIATION_LOG,
+            RADIATION_WOOD,
+            RADIATION_STRIPPED_LOG,
+            RADIATION_STRIPPED_WOOD,
+            RADIATION_PLANKS,
+            RADIATION_PLANKS_SLAB,
+            RADIATION_PLANKS_STAIRS,
+            RADIATION_FENCE,
+            RADIATION_FENCE_GATE,
+            RADIATION_WOOD_BUTTON,
+            RADIATION_WOOD_PRESSURE_PLATE,
+            RADIATION_DOOR,
+            RADIATION_TRAPDOOR,
+            RADIATION_LEAVES,
+            RADIATION_SAPLING,
+            RADIATION_GIANT_SAPLING);
+
+    // 辐射草丛独立清单，避免套用建筑方块的自掉落和立方体模型规则。
+    public static final RegistryObject<Block> RADIATION_GRASS = BLOCKS.register("radiation_grass",
+            () -> new com.kkdfg.Tacz_morelevel.block.custom.RadiationGrassBlock(BlockBehaviour.Properties.copy(Blocks.GRASS)));
+    public static final RegistryObject<Block> RADIATION_TALL_GRASS = BLOCKS.register("radiation_tall_grass",
+            () -> new net.minecraft.world.level.block.DoublePlantBlock(BlockBehaviour.Properties.copy(Blocks.TALL_GRASS)) {
+                @Override public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction face) { return 100; }
+                @Override public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction face) { return 60; }
+            });
+    public static final RegistryObject<Block> RADIATION_DEAD_GRASS = BLOCKS.register("radiation_dead_grass",
+            () -> new net.minecraft.world.level.block.DeadBushBlock(BlockBehaviour.Properties.copy(Blocks.DEAD_BUSH)) {
+                @Override public int getFlammability(BlockState state, BlockGetter level, BlockPos pos, Direction face) { return 100; }
+                @Override public int getFireSpreadSpeed(BlockState state, BlockGetter level, BlockPos pos, Direction face) { return 60; }
+            });
+    // 三种一格高观赏花复用原版 FlowerBlock；炖菜参数先与虞美人一致，不附加接触伤害。
+    public static final RegistryObject<Block> RADIATION_GHOST_PIPE = BLOCKS.register("radiation_ghost_pipe",
+            () -> new net.minecraft.world.level.block.FlowerBlock(
+                    () -> net.minecraft.world.effect.MobEffects.NIGHT_VISION, 5,
+                    BlockBehaviour.Properties.copy(Blocks.POPPY)
+                            .lightLevel(state -> 4)));
+    public static final RegistryObject<Block> RADIATION_DATURA = BLOCKS.register("radiation_datura",
+            () -> new net.minecraft.world.level.block.FlowerBlock(
+                    () -> net.minecraft.world.effect.MobEffects.NIGHT_VISION, 5,
+                    BlockBehaviour.Properties.copy(Blocks.POPPY)));
+    public static final RegistryObject<Block> RADIATION_SPIDER_LILY = BLOCKS.register("radiation_spider_lily",
+            () -> new net.minecraft.world.level.block.FlowerBlock(
+                    () -> net.minecraft.world.effect.MobEffects.NIGHT_VISION, 5,
+                    BlockBehaviour.Properties.copy(Blocks.POPPY)
+                            .lightLevel(state -> 3)));
+
+    // 同一清单供物品、创造栏、模型生成器使用，不再单独写花卉管理类。
+    public static final java.util.List<RegistryObject<Block>> RADIATION_PLANT_BLOCKS = java.util.List.of(
+            RADIATION_GRASS, RADIATION_TALL_GRASS, RADIATION_DEAD_GRASS,
+            RADIATION_GHOST_PIPE, RADIATION_DATURA, RADIATION_SPIDER_LILY);
 
     public static void register(IEventBus modEventBus) {
         BLOCKS.register(modEventBus);

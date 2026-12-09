@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "tacz_morelevel:block/radiation_chiseled_stone_bricks_top",
+    "side": "tacz_morelevel:block/radiation_chiseled_stone_bricks_side"
+  }
+}
