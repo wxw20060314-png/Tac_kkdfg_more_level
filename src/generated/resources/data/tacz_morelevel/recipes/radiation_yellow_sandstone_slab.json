@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "#": [
+      {
+        "item": "tacz_morelevel:radiation_yellow_sandstone"
+      },
+      {
+        "item": "tacz_morelevel:radiation_yellow_chiseled_sandstone"
+      }
+    ]
+  },
+  "pattern": [
+    "###"
+  ],
+  "result": {
+    "count": 6,
+    "item": "tacz_morelevel:radiation_yellow_sandstone_slab"
+  },
+  "show_notification": true
+}

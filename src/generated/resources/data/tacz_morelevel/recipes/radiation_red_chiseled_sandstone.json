@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "#": {
+      "item": "tacz_morelevel:radiation_red_sandstone_slab"
+    }
+  },
+  "pattern": [
+    "#",
+    "#"
+  ],
+  "result": {
+    "item": "tacz_morelevel:radiation_red_chiseled_sandstone"
+  },
+  "show_notification": true
+}

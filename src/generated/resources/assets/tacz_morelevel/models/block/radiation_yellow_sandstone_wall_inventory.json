@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/wall_inventory",
+  "textures": {
+    "wall": "tacz_morelevel:block/radiation_yellow_sandstone"
+  }
+}

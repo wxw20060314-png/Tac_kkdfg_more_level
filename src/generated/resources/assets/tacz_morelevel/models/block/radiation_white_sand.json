@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "tacz_morelevel:block/radiation_white_sand"
+  }
+}

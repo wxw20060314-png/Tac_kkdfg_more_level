@@ -5,6 +5,21 @@
     "tacz_morelevel:radiation_cobblestone_slab",
     "tacz_morelevel:radiation_smooth_stone_slab",
     "tacz_morelevel:radiation_stone_brick_slab",
-    "tacz_morelevel:radiation_brick_slab"
+    "tacz_morelevel:radiation_brick_slab",
+    "tacz_morelevel:radiation_sandstone_slab",
+    "tacz_morelevel:radiation_cut_sandstone_slab",
+    "tacz_morelevel:radiation_smooth_sandstone_slab",
+    "tacz_morelevel:radiation_yellow_sandstone_slab",
+    "tacz_morelevel:radiation_yellow_cut_sandstone_slab",
+    "tacz_morelevel:radiation_yellow_smooth_sandstone_slab",
+    "tacz_morelevel:radiation_red_sandstone_slab",
+    "tacz_morelevel:radiation_red_cut_sandstone_slab",
+    "tacz_morelevel:radiation_red_smooth_sandstone_slab",
+    "tacz_morelevel:radiation_white_sandstone_slab",
+    "tacz_morelevel:radiation_white_cut_sandstone_slab",
+    "tacz_morelevel:radiation_white_smooth_sandstone_slab",
+    "tacz_morelevel:radiation_black_sandstone_slab",
+    "tacz_morelevel:radiation_black_cut_sandstone_slab",
+    "tacz_morelevel:radiation_black_smooth_sandstone_slab"
   ]
 }

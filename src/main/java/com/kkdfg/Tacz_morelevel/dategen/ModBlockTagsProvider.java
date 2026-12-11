@@ -26,7 +26,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.BEACON_BASE_BLOCKS).add(ModBlocks.RADIATION_IRON_BLOCK.get());
         tag(net.minecraftforge.common.Tags.Blocks.STORAGE_BLOCKS_IRON).add(ModBlocks.RADIATION_IRON_BLOCK.get());
         tag(net.minecraftforge.common.Tags.Blocks.ORES_IRON).add(ModBlocks.RADIATION_IRON_ORE.get());
-        tag(BlockTags.DEAD_BUSH_MAY_PLACE_ON).add(ModBlocks.RADIATION_DIRT.get(), ModBlocks.RADIATION_SAND.get());
+        tag(BlockTags.DEAD_BUSH_MAY_PLACE_ON).add(ModBlocks.RADIATION_DIRT.get());
         tag(BlockTags.REPLACEABLE).add(ModBlocks.RADIATION_GRASS.get(), ModBlocks.RADIATION_TALL_GRASS.get(), ModBlocks.RADIATION_DEAD_GRASS.get());
         tag(BlockTags.REPLACEABLE_BY_TREES).add(ModBlocks.RADIATION_GRASS.get(), ModBlocks.RADIATION_TALL_GRASS.get(), ModBlocks.RADIATION_DEAD_GRASS.get());
         // 原版小花标签接入蜜蜂与花类配方；这里登记标签，不挂接群系生成。
@@ -74,7 +74,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         for (var entry : ModBlocks.RADIATION_BLOCKS) {
             var block = entry.get();
             boolean soil = block == ModBlocks.RADIATION_DIRT.get() || block == ModBlocks.RADIATION_GRASS_BLOCK.get()
-                    || block == ModBlocks.RADIATION_SAND.get()
+                    || ModBlocks.RADIATION_SANDS.stream().anyMatch(sand -> sand.get() == block)
                     || block == ModBlocks.RADIATION_GRAVEL.get();
             tag(soil ? BlockTags.MINEABLE_WITH_SHOVEL : BlockTags.MINEABLE_WITH_PICKAXE).add(block);
             if (block instanceof net.minecraft.world.level.block.SlabBlock) tag(BlockTags.SLABS).add(block);
@@ -85,7 +85,11 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.STONE_BUTTONS).add(ModBlocks.RADIATION_STONE_BUTTON.get());
         tag(BlockTags.PRESSURE_PLATES).add(ModBlocks.RADIATION_STONE_PRESSURE_PLATE.get());
         tag(BlockTags.STONE_PRESSURE_PLATES).add(ModBlocks.RADIATION_STONE_PRESSURE_PLATE.get());
-        tag(BlockTags.SAND).add(ModBlocks.RADIATION_SAND.get());
+        // 沙子、枯灌木支撑与原版 #sand 配方共用同一组沙方块。
+        ModBlocks.RADIATION_SANDS.forEach(sand -> {
+            tag(BlockTags.SAND).add(sand.get());
+            tag(BlockTags.DEAD_BUSH_MAY_PLACE_ON).add(sand.get());
+        });
 
         this.tag(BlockTags.MINEABLE_WITH_PICKAXE)
                 .add(

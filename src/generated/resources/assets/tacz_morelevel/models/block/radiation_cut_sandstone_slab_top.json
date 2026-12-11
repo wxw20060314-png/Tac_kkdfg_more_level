@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "tacz_morelevel:block/radiation_sandstone_top",
+    "side": "tacz_morelevel:block/radiation_cut_sandstone",
+    "top": "tacz_morelevel:block/radiation_sandstone_top"
+  }
+}

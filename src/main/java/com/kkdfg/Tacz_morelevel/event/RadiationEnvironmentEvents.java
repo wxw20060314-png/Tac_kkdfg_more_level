@@ -17,6 +17,7 @@ import net.minecraftforge.fml.common.Mod;
 /**
  * 仅战争之地：每 20 tick 按维度、群系、是否在水中、高度四项相加，给出 100 tick 的辐射。
  * 实际等级 x = a0 + a1 + a2 + a3，效果 amplifier 为 x - 1。
+ * 群系：枯树林 1，辐射沙地 2，其余 0。
  * {@link RadiationImmune#ignoresRadiation()} 为 true 时每 tick 清掉辐射，不再挂上。
  */
 @Mod.EventBusSubscriber(modid = Tacz_MoreLevel.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
@@ -31,6 +32,9 @@ public final class RadiationEnvironmentEvents {
     private static final ResourceKey<Biome> DEAD_FOREST = ResourceKey.create(
             Registries.BIOME,
             ResourceLocation.fromNamespaceAndPath(Tacz_MoreLevel.MOD_ID, "radiation_dead_forest"));
+    private static final ResourceKey<Biome> BADLANDS = ResourceKey.create(
+            Registries.BIOME,
+            ResourceLocation.fromNamespaceAndPath(Tacz_MoreLevel.MOD_ID, "radiation_badlands"));
 
     private RadiationEnvironmentEvents() {}
 
@@ -59,9 +63,13 @@ public final class RadiationEnvironmentEvents {
         return entity.level().dimension().equals(WAR_ZONE) ? 1 : 0;
     }
 
-    /** 枯树林 1，其余群系 0。 */
+    /** 枯树林 1，辐射沙地 2，其余群系 0。 */
     private static int biomeLevel(LivingEntity entity) {
-        return entity.level().getBiome(entity.blockPosition()).is(DEAD_FOREST) ? 1 : 0;
+        var biome = entity.level().getBiome(entity.blockPosition());
+        if (biome.is(BADLANDS)) {
+            return 2;
+        }
+        return biome.is(DEAD_FOREST) ? 1 : 0;
     }
 
     /** 在水中加 2。 */

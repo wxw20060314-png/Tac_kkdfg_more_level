@@ -7,6 +7,10 @@
     "tacz_morelevel:radiation_sand",
     "tacz_morelevel:radiation_gravel",
     "tacz_morelevel:radiation_cobblestone",
-    "tacz_morelevel:radiation_iron_ore"
+    "tacz_morelevel:radiation_iron_ore",
+    "tacz_morelevel:radiation_yellow_sand",
+    "tacz_morelevel:radiation_red_sand",
+    "tacz_morelevel:radiation_white_sand",
+    "tacz_morelevel:radiation_black_sand"
   ]
 }

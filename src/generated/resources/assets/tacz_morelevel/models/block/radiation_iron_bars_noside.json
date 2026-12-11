@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/template_glass_pane_noside",
+  "textures": {
+    "pane": "tacz_morelevel:block/radiation_iron_bars"
+  },
+  "render_type": "minecraft:cutout"
+}

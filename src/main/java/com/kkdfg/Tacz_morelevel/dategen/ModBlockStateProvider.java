@@ -16,6 +16,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
 
     @Override
     protected void registerStatesAndModels() {
+        radiationIronBuildingModels();
+        radiationSandstoneModels();
         radiationWoodModels();
         radiationPlantModels();
         simpleBlockWithItem(
@@ -25,6 +27,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         // 完整方块先生成，双台阶和物品模型随后引用。
         for (var entry : ModBlocks.RADIATION_BLOCKS) {
             Block block = entry.get();
+            if (ModBlocks.RADIATION_SANDSTONE_BLOCKS.contains(entry)) continue;
             if (block instanceof SlabBlock || block instanceof StairBlock || block instanceof WallBlock
                     || block instanceof ButtonBlock || block instanceof PressurePlateBlock) continue;
             if (block == ModBlocks.RADIATION_GRASS_BLOCK.get()) {
@@ -49,6 +52,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         }
         for (var entry : ModBlocks.RADIATION_BLOCKS) {
             Block block = entry.get();
+            if (ModBlocks.RADIATION_SANDSTONE_BLOCKS.contains(entry)) continue;
             String name = entry.getId().getPath();
             String base = name.replaceFirst("_(slab|stairs|wall|button|pressure_plate)$", "");
             if (base.equals("radiation_stone_brick")) base = "radiation_stone_bricks";
@@ -142,4 +146,74 @@ public class ModBlockStateProvider extends BlockStateProvider {
             }
         }
     }
+    /** 砂岩按原版分别使用顶、底、侧贴图，派生形状沿用相同材质。 */
+    private void radiationSandstoneModels() {
+        for (var entry : ModBlocks.RADIATION_SANDSTONE_BLOCKS) {
+            Block block = entry.get();
+            String name = entry.getId().getPath();
+            String base = name.replaceFirst("_(slab|stairs|wall)$", "");
+            String regular = base.replace("_cut_sandstone", "_sandstone")
+                    .replace("_chiseled_sandstone", "_sandstone")
+                    .replace("_smooth_sandstone", "_sandstone");
+            var top = modLoc("block/" + regular + "_top");
+            var bottom = modLoc("block/" + regular + "_bottom");
+            var side = modLoc("block/" + base);
+            boolean smooth = base.contains("_smooth_sandstone");
+            boolean cutOrChiseled = base.contains("_cut_sandstone") || base.contains("_chiseled_sandstone");
+            if (smooth) {
+                side = top;
+                bottom = top;
+            } else if (cutOrChiseled) {
+                bottom = top;
+            }
+            if (block instanceof SlabBlock slab) {
+                slabBlock(slab, modLoc("block/" + base), side, bottom, top);
+                simpleBlockItem(block, models().getExistingFile(modLoc("block/" + name)));
+            } else if (block instanceof StairBlock stairs) {
+                stairsBlock(stairs, side, bottom, top);
+                simpleBlockItem(block, models().getExistingFile(modLoc("block/" + name)));
+            } else if (block instanceof WallBlock wall) {
+                wallBlock(wall, side);
+                simpleBlockItem(block, models().wallInventory(name + "_inventory", side));
+            } else if (smooth) {
+                simpleBlockWithItem(block, models().cubeAll(name, top));
+            } else if (cutOrChiseled) {
+                simpleBlockWithItem(block, models().cubeColumn(name, side, top));
+            } else {
+                simpleBlockWithItem(block, models().cubeBottomTop(name, side, bottom, top));
+            }
+        }
+    }
+
+    /** 辐射铁件按其真实形状生成模型；门、栏杆、格栅使用透明裁切。 */
+    private void radiationIronBuildingModels() {
+        var iron = modLoc("block/radiation_iron_block");
+        for (var entry : ModBlocks.RADIATION_IRON_BUILDING_BLOCKS) {
+            Block block = entry.get();
+            String name = entry.getId().getPath();
+            var texture = modLoc("block/" + name);
+            if (block instanceof SlabBlock slab) {
+                slabBlock(slab, modLoc("block/radiation_iron_block"), iron);
+                simpleBlockItem(block, models().getExistingFile(modLoc("block/" + name)));
+            } else if (block instanceof StairBlock stairs) {
+                stairsBlock(stairs, iron);
+                simpleBlockItem(block, models().getExistingFile(modLoc("block/" + name)));
+            } else if (block instanceof DoorBlock door) {
+                doorBlockWithRenderType(door, modLoc("block/" + name + "_bottom"),
+                        modLoc("block/" + name + "_top"), "cutout");
+                itemModels().basicItem(block.asItem());
+            } else if (block instanceof TrapDoorBlock trapdoor) {
+                trapdoorBlockWithRenderType(trapdoor, texture, false, "cutout");
+                simpleBlockItem(block, models().getExistingFile(modLoc("block/" + name + "_bottom")));
+            } else if (block instanceof IronBarsBlock bars) {
+                paneBlockWithRenderType(bars, texture, iron, "cutout");
+                itemModels().withExistingParent(name, mcLoc("item/generated")).texture("layer0", texture);
+            } else {
+                var model = models().cubeAll(name, texture);
+                if (block == ModBlocks.RADIATION_IRON_GRATE.get()) model.renderType("cutout");
+                simpleBlockWithItem(block, model);
+            }
+        }
+    }
+
 }

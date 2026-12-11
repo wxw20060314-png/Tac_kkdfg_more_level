@@ -28,6 +28,7 @@ public class ModRecipesProvider extends RecipeProvider implements IConditionBuil
     @Override
     protected void buildRecipes(Consumer<FinishedRecipe> writer) {
         radiationBuildingRecipes(writer);
+        radiationSandstoneRecipes(writer);
         radiationWoodRecipes(writer);
         ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.OBSIDIAN_SWORD.get())
                 .pattern("#")
@@ -1021,7 +1022,7 @@ public class ModRecipesProvider extends RecipeProvider implements IConditionBuil
         radiationSmelting(writer, java.util.List.of(stone), RecipeCategory.BUILDING_BLOCKS, smooth, 0.1F, 200, "radiation_smooth_stone");
         radiationSmelting(writer, java.util.List.of(bricks), RecipeCategory.BUILDING_BLOCKS,
                 ModBlocks.RADIATION_CRACKED_STONE_BRICKS.get(), 0.1F, 200, "radiation_cracked_stone_bricks");
-        radiationSmelting(writer, java.util.List.of(ModBlocks.RADIATION_SAND.get()), RecipeCategory.BUILDING_BLOCKS,
+        radiationSmelting(writer, ModBlocks.RADIATION_SANDS.stream().<net.minecraft.world.level.ItemLike>map(sand -> sand.get()).toList(), RecipeCategory.BUILDING_BLOCKS,
                 Items.GLASS, 0.1F, 200, "glass");
     }
 
@@ -1077,4 +1078,53 @@ public class ModRecipesProvider extends RecipeProvider implements IConditionBuil
                 Items.CHARCOAL, 0.15F, 200).unlockedBy(getHasName(log), has(log))
                 .save(writer, ResourceLocation.fromNamespaceAndPath(Tacz_MoreLevel.MOD_ID, "charcoal_from_radiation_log"));
     }
+    /** 原版砂岩加工链：同色沙合成、切制、錾制、平滑烧制和对应切石机配方。 */
+    private void radiationSandstoneRecipes(Consumer<FinishedRecipe> writer) {
+        net.minecraft.world.level.block.Block[][] families = {
+                { ModBlocks.RADIATION_SAND.get(), ModBlocks.RADIATION_SANDSTONE.get(), ModBlocks.RADIATION_CUT_SANDSTONE.get(), ModBlocks.RADIATION_CHISELED_SANDSTONE.get(), ModBlocks.RADIATION_SMOOTH_SANDSTONE.get(), ModBlocks.RADIATION_SANDSTONE_SLAB.get(), ModBlocks.RADIATION_SANDSTONE_STAIRS.get(), ModBlocks.RADIATION_SANDSTONE_WALL.get(), ModBlocks.RADIATION_CUT_SANDSTONE_SLAB.get(), ModBlocks.RADIATION_SMOOTH_SANDSTONE_SLAB.get(), ModBlocks.RADIATION_SMOOTH_SANDSTONE_STAIRS.get() },
+                { ModBlocks.RADIATION_YELLOW_SAND.get(), ModBlocks.RADIATION_YELLOW_SANDSTONE.get(), ModBlocks.RADIATION_YELLOW_CUT_SANDSTONE.get(), ModBlocks.RADIATION_YELLOW_CHISELED_SANDSTONE.get(), ModBlocks.RADIATION_YELLOW_SMOOTH_SANDSTONE.get(), ModBlocks.RADIATION_YELLOW_SANDSTONE_SLAB.get(), ModBlocks.RADIATION_YELLOW_SANDSTONE_STAIRS.get(), ModBlocks.RADIATION_YELLOW_SANDSTONE_WALL.get(), ModBlocks.RADIATION_YELLOW_CUT_SANDSTONE_SLAB.get(), ModBlocks.RADIATION_YELLOW_SMOOTH_SANDSTONE_SLAB.get(), ModBlocks.RADIATION_YELLOW_SMOOTH_SANDSTONE_STAIRS.get() },
+                { ModBlocks.RADIATION_RED_SAND.get(), ModBlocks.RADIATION_RED_SANDSTONE.get(), ModBlocks.RADIATION_RED_CUT_SANDSTONE.get(), ModBlocks.RADIATION_RED_CHISELED_SANDSTONE.get(), ModBlocks.RADIATION_RED_SMOOTH_SANDSTONE.get(), ModBlocks.RADIATION_RED_SANDSTONE_SLAB.get(), ModBlocks.RADIATION_RED_SANDSTONE_STAIRS.get(), ModBlocks.RADIATION_RED_SANDSTONE_WALL.get(), ModBlocks.RADIATION_RED_CUT_SANDSTONE_SLAB.get(), ModBlocks.RADIATION_RED_SMOOTH_SANDSTONE_SLAB.get(), ModBlocks.RADIATION_RED_SMOOTH_SANDSTONE_STAIRS.get() },
+                { ModBlocks.RADIATION_WHITE_SAND.get(), ModBlocks.RADIATION_WHITE_SANDSTONE.get(), ModBlocks.RADIATION_WHITE_CUT_SANDSTONE.get(), ModBlocks.RADIATION_WHITE_CHISELED_SANDSTONE.get(), ModBlocks.RADIATION_WHITE_SMOOTH_SANDSTONE.get(), ModBlocks.RADIATION_WHITE_SANDSTONE_SLAB.get(), ModBlocks.RADIATION_WHITE_SANDSTONE_STAIRS.get(), ModBlocks.RADIATION_WHITE_SANDSTONE_WALL.get(), ModBlocks.RADIATION_WHITE_CUT_SANDSTONE_SLAB.get(), ModBlocks.RADIATION_WHITE_SMOOTH_SANDSTONE_SLAB.get(), ModBlocks.RADIATION_WHITE_SMOOTH_SANDSTONE_STAIRS.get() },
+                { ModBlocks.RADIATION_BLACK_SAND.get(), ModBlocks.RADIATION_BLACK_SANDSTONE.get(), ModBlocks.RADIATION_BLACK_CUT_SANDSTONE.get(), ModBlocks.RADIATION_BLACK_CHISELED_SANDSTONE.get(), ModBlocks.RADIATION_BLACK_SMOOTH_SANDSTONE.get(), ModBlocks.RADIATION_BLACK_SANDSTONE_SLAB.get(), ModBlocks.RADIATION_BLACK_SANDSTONE_STAIRS.get(), ModBlocks.RADIATION_BLACK_SANDSTONE_WALL.get(), ModBlocks.RADIATION_BLACK_CUT_SANDSTONE_SLAB.get(), ModBlocks.RADIATION_BLACK_SMOOTH_SANDSTONE_SLAB.get(), ModBlocks.RADIATION_BLACK_SMOOTH_SANDSTONE_STAIRS.get() }
+        };
+        for (var f : families) {
+            var sand = f[0]; var plain = f[1]; var cut = f[2]; var chiseled = f[3]; var smooth = f[4];
+            var slab = f[5]; var stairs = f[6]; var wall = f[7];
+            var cutSlab = f[8]; var smoothSlab = f[9]; var smoothStairs = f[10];
+            ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, plain)
+                    .pattern("##").pattern("##").define('#', sand)
+                    .unlockedBy(getHasName(sand), has(sand)).save(writer);
+            ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, cut, 4)
+                    .pattern("##").pattern("##").define('#', plain)
+                    .unlockedBy(getHasName(plain), has(plain)).save(writer);
+            ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, chiseled)
+                    .pattern("#").pattern("#").define('#', slab)
+                    .unlockedBy(getHasName(slab), has(slab)).save(writer);
+            slabBuilder(RecipeCategory.BUILDING_BLOCKS, slab, Ingredient.of(plain, chiseled))
+                    .unlockedBy(getHasName(plain), has(plain)).save(writer);
+            stairBuilder(stairs, Ingredient.of(plain, chiseled, cut))
+                    .unlockedBy(getHasName(plain), has(plain)).save(writer);
+            slabBuilder(RecipeCategory.BUILDING_BLOCKS, cutSlab, Ingredient.of(cut))
+                    .unlockedBy(getHasName(cut), has(cut)).save(writer);
+            slabBuilder(RecipeCategory.BUILDING_BLOCKS, smoothSlab, Ingredient.of(smooth))
+                    .unlockedBy(getHasName(smooth), has(smooth)).save(writer);
+            stairBuilder(smoothStairs, Ingredient.of(smooth))
+                    .unlockedBy(getHasName(smooth), has(smooth)).save(writer);
+            ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, wall, 6)
+                    .pattern("###").pattern("###").define('#', plain)
+                    .unlockedBy(getHasName(plain), has(plain)).save(writer);
+            radiationSmelting(writer, java.util.List.of(plain), RecipeCategory.BUILDING_BLOCKS,
+                    smooth, 0.1F, 200, getItemName(smooth));
+            radiationStonecutting(writer, RecipeCategory.BUILDING_BLOCKS, chiseled, plain, 1);
+            radiationStonecutting(writer, RecipeCategory.BUILDING_BLOCKS, cut, plain, 1);
+            radiationStonecutting(writer, RecipeCategory.BUILDING_BLOCKS, cutSlab, cut, 2);
+            radiationStonecutting(writer, RecipeCategory.BUILDING_BLOCKS, cutSlab, plain, 2);
+            radiationStonecutting(writer, RecipeCategory.BUILDING_BLOCKS, slab, plain, 2);
+            radiationStonecutting(writer, RecipeCategory.BUILDING_BLOCKS, stairs, plain, 1);
+            radiationStonecutting(writer, RecipeCategory.BUILDING_BLOCKS, wall, plain, 1);
+            radiationStonecutting(writer, RecipeCategory.BUILDING_BLOCKS, smoothSlab, smooth, 2);
+            radiationStonecutting(writer, RecipeCategory.BUILDING_BLOCKS, smoothStairs, smooth, 1);
+        }
+    }
+
 }

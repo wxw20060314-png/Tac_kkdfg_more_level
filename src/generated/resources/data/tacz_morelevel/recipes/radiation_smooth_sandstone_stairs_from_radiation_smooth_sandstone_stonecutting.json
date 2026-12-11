@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "count": 1,
+  "ingredient": {
+    "item": "tacz_morelevel:radiation_smooth_sandstone"
+  },
+  "result": "tacz_morelevel:radiation_smooth_sandstone_stairs"
+}

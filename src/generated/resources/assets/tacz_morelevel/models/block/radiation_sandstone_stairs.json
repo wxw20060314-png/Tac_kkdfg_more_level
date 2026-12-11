@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/stairs",
+  "textures": {
+    "bottom": "tacz_morelevel:block/radiation_sandstone_bottom",
+    "side": "tacz_morelevel:block/radiation_sandstone",
+    "top": "tacz_morelevel:block/radiation_sandstone_top"
+  }
+}

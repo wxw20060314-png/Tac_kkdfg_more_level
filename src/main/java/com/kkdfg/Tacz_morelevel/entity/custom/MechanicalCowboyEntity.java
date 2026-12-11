@@ -65,6 +65,11 @@ import net.minecraft.world.level.Level;
  */
 public final class MechanicalCowboyEntity extends AbstractHolsterGunSoldierEntity {
 
+    @Override
+    public boolean ignoresRadiation() {
+        return true;
+    }
+
     public static final ResourceLocation HOLSTER_GUN =
             ResourceLocation.fromNamespaceAndPath("tacz", "m1014_dragonbreath");
 

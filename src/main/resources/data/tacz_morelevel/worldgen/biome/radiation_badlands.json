@@ -1,0 +1,51 @@
+{
+  "temperature": 2.0,
+  "downfall": 0.0,
+  "has_precipitation": false,
+  "effects": {
+    "sky_color": 7242856,
+    "fog_color": 7242856,
+    "water_color": 0,
+    "water_fog_color": 263172,
+    "grass_color": 7242856,
+    "foliage_color": 7242856
+  },
+  "spawners": {
+    "monster": [],
+    "creature": [],
+    "ambient": [],
+    "axolotls": [],
+    "underground_water_creature": [],
+    "water_creature": [],
+    "water_ambient": [],
+    "misc": []
+  },
+  "spawn_costs": {},
+  "carvers": {
+    "air": [
+      "minecraft:cave",
+      "minecraft:cave_extra_underground",
+      "minecraft:canyon"
+    ],
+    "liquid": []
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "tacz_morelevel:radiation_iron_ore_upper",
+      "tacz_morelevel:radiation_iron_ore_middle",
+      "tacz_morelevel:radiation_iron_ore_small"
+    ],
+    [],
+    [],
+    [
+      "tacz_morelevel:radiation_badlands_dead_grass"
+    ],
+    []
+  ]
+}

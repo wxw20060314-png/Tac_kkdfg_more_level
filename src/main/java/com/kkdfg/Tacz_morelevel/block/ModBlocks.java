@@ -203,6 +203,51 @@ public final class ModBlocks {
     public static final RegistryObject<Block> RADIATION_IRON_BLOCK =
             BLOCKS.register("radiation_iron_block", () -> new Block(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)));
 
+    // 辐射铁建筑衍生物：原版形状与专用模型；掉落与配方后续补齐。
+    /** 铁台阶与楼梯沿用辐射铁块的硬度和工具要求。 */
+    public static final RegistryObject<Block> RADIATION_IRON_SLAB =
+            BLOCKS.register("radiation_iron_slab", () -> new SlabBlock(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)));
+
+    public static final RegistryObject<Block> RADIATION_IRON_STAIRS =
+            BLOCKS.register("radiation_iron_stairs", () -> new StairBlock(() -> RADIATION_IRON_BLOCK.get().defaultBlockState(), BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)));
+
+    /** 铁板、铆钉与锈蚀变体先注册普通完整方块，外观后续通过模型和贴图区分。 */
+    public static final RegistryObject<Block> RADIATION_IRON_PLATE =
+            BLOCKS.register("radiation_iron_plate", () -> new Block(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)));
+
+    public static final RegistryObject<Block> RADIATION_RIVETED_IRON_BLOCK =
+            BLOCKS.register("radiation_riveted_iron_block", () -> new Block(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)));
+
+    public static final RegistryObject<Block> RADIATION_RUSTED_IRON_BLOCK =
+            BLOCKS.register("radiation_rusted_iron_block", () -> new Block(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)));
+
+    /** 格栅保留完整支撑和碰撞面，关闭遮挡以供后续镂空贴图使用。 */
+    public static final RegistryObject<Block> RADIATION_IRON_GRATE =
+            BLOCKS.register("radiation_iron_grate", () -> new Block(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK).noOcclusion()));
+
+    /** 栏杆沿用原版连接逻辑。 */
+    public static final RegistryObject<Block> RADIATION_IRON_BARS =
+            BLOCKS.register("radiation_iron_bars", () -> new net.minecraft.world.level.block.IronBarsBlock(BlockBehaviour.Properties.copy(Blocks.IRON_BARS)));
+
+    /** 铁门和铁活板门采用原版铁质规则，由红石控制开关。 */
+    public static final RegistryObject<Block> RADIATION_IRON_DOOR =
+            BLOCKS.register("radiation_iron_door", () -> new DoorBlock(BlockBehaviour.Properties.copy(Blocks.IRON_DOOR), BlockSetType.IRON));
+
+    public static final RegistryObject<Block> RADIATION_IRON_TRAPDOOR =
+            BLOCKS.register("radiation_iron_trapdoor", () -> new TrapDoorBlock(BlockBehaviour.Properties.copy(Blocks.IRON_TRAPDOOR), BlockSetType.IRON));
+
+    /** 单独收集建筑铁件，供物品注册及后续专门的数据生成逻辑使用。 */
+    public static final java.util.List<RegistryObject<Block>> RADIATION_IRON_BUILDING_BLOCKS = java.util.List.of(
+            RADIATION_IRON_SLAB,
+            RADIATION_IRON_STAIRS,
+            RADIATION_IRON_PLATE,
+            RADIATION_RIVETED_IRON_BLOCK,
+            RADIATION_RUSTED_IRON_BLOCK,
+            RADIATION_IRON_GRATE,
+            RADIATION_IRON_BARS,
+            RADIATION_IRON_DOOR,
+            RADIATION_IRON_TRAPDOOR);
+
     public static final RegistryObject<Block> RADIATION_DIRT =
             BLOCKS.register("radiation_dirt", () -> new com.kkdfg.Tacz_morelevel.block.custom.RadiationDirtBlock(BlockBehaviour.Properties.copy(Blocks.DIRT)));
 
@@ -214,11 +259,192 @@ public final class ModBlocks {
     public static final RegistryObject<Block> RADIATION_SAND =
             BLOCKS.register("radiation_sand", () -> new SandBlock(0x70745B, BlockBehaviour.Properties.copy(Blocks.SAND)));
 
+    // 辐射沙颜色变种：原版下落行为；颜色参数仅用于下落粒子。
+    public static final RegistryObject<Block> RADIATION_YELLOW_SAND =
+            BLOCKS.register("radiation_yellow_sand", () -> new SandBlock(0x635239, BlockBehaviour.Properties.copy(Blocks.SAND)));
+
+    public static final RegistryObject<Block> RADIATION_RED_SAND =
+            BLOCKS.register("radiation_red_sand", () -> new SandBlock(0x70433C, BlockBehaviour.Properties.copy(Blocks.RED_SAND)));
+
+    public static final RegistryObject<Block> RADIATION_WHITE_SAND =
+            BLOCKS.register("radiation_white_sand", () -> new SandBlock(0x737B69, BlockBehaviour.Properties.copy(Blocks.SAND)));
+
+    public static final RegistryObject<Block> RADIATION_BLACK_SAND =
+            BLOCKS.register("radiation_black_sand", () -> new SandBlock(0x151D11, BlockBehaviour.Properties.copy(Blocks.SAND)));
+
+    // 每个颜色均包含原版的四种砂岩本体及六种建筑变体。
+    public static final RegistryObject<Block> RADIATION_SANDSTONE =
+            BLOCKS.register("radiation_sandstone", () -> new Block(BlockBehaviour.Properties.copy(Blocks.SANDSTONE)));
+
+    public static final RegistryObject<Block> RADIATION_CUT_SANDSTONE =
+            BLOCKS.register("radiation_cut_sandstone", () -> new Block(BlockBehaviour.Properties.copy(Blocks.CUT_SANDSTONE)));
+
+    public static final RegistryObject<Block> RADIATION_CHISELED_SANDSTONE =
+            BLOCKS.register("radiation_chiseled_sandstone", () -> new Block(BlockBehaviour.Properties.copy(Blocks.CHISELED_SANDSTONE)));
+
+    public static final RegistryObject<Block> RADIATION_SMOOTH_SANDSTONE =
+            BLOCKS.register("radiation_smooth_sandstone", () -> new Block(BlockBehaviour.Properties.copy(Blocks.SMOOTH_SANDSTONE)));
+
+    public static final RegistryObject<Block> RADIATION_SANDSTONE_SLAB =
+            BLOCKS.register("radiation_sandstone_slab", () -> new SlabBlock(BlockBehaviour.Properties.copy(Blocks.SANDSTONE_SLAB)));
+
+    public static final RegistryObject<Block> RADIATION_SANDSTONE_STAIRS =
+            BLOCKS.register("radiation_sandstone_stairs", () -> new StairBlock(() -> RADIATION_SANDSTONE.get().defaultBlockState(), BlockBehaviour.Properties.copy(Blocks.SANDSTONE_STAIRS)));
+
+    public static final RegistryObject<Block> RADIATION_SANDSTONE_WALL =
+            BLOCKS.register("radiation_sandstone_wall", () -> new WallBlock(BlockBehaviour.Properties.copy(Blocks.SANDSTONE_WALL)));
+
+    public static final RegistryObject<Block> RADIATION_CUT_SANDSTONE_SLAB =
+            BLOCKS.register("radiation_cut_sandstone_slab", () -> new SlabBlock(BlockBehaviour.Properties.copy(Blocks.CUT_SANDSTONE_SLAB)));
+
+    public static final RegistryObject<Block> RADIATION_SMOOTH_SANDSTONE_SLAB =
+            BLOCKS.register("radiation_smooth_sandstone_slab", () -> new SlabBlock(BlockBehaviour.Properties.copy(Blocks.SMOOTH_SANDSTONE_SLAB)));
+
+    public static final RegistryObject<Block> RADIATION_SMOOTH_SANDSTONE_STAIRS =
+            BLOCKS.register("radiation_smooth_sandstone_stairs", () -> new StairBlock(() -> RADIATION_SMOOTH_SANDSTONE.get().defaultBlockState(), BlockBehaviour.Properties.copy(Blocks.SMOOTH_SANDSTONE_STAIRS)));
+
+    public static final RegistryObject<Block> RADIATION_YELLOW_SANDSTONE =
+            BLOCKS.register("radiation_yellow_sandstone", () -> new Block(BlockBehaviour.Properties.copy(Blocks.SANDSTONE)));
+
+    public static final RegistryObject<Block> RADIATION_YELLOW_CUT_SANDSTONE =
+            BLOCKS.register("radiation_yellow_cut_sandstone", () -> new Block(BlockBehaviour.Properties.copy(Blocks.CUT_SANDSTONE)));
+
+    public static final RegistryObject<Block> RADIATION_YELLOW_CHISELED_SANDSTONE =
+            BLOCKS.register("radiation_yellow_chiseled_sandstone", () -> new Block(BlockBehaviour.Properties.copy(Blocks.CHISELED_SANDSTONE)));
+
+    public static final RegistryObject<Block> RADIATION_YELLOW_SMOOTH_SANDSTONE =
+            BLOCKS.register("radiation_yellow_smooth_sandstone", () -> new Block(BlockBehaviour.Properties.copy(Blocks.SMOOTH_SANDSTONE)));
+
+    public static final RegistryObject<Block> RADIATION_YELLOW_SANDSTONE_SLAB =
+            BLOCKS.register("radiation_yellow_sandstone_slab", () -> new SlabBlock(BlockBehaviour.Properties.copy(Blocks.SANDSTONE_SLAB)));
+
+    public static final RegistryObject<Block> RADIATION_YELLOW_SANDSTONE_STAIRS =
+            BLOCKS.register("radiation_yellow_sandstone_stairs", () -> new StairBlock(() -> RADIATION_YELLOW_SANDSTONE.get().defaultBlockState(), BlockBehaviour.Properties.copy(Blocks.SANDSTONE_STAIRS)));
+
+    public static final RegistryObject<Block> RADIATION_YELLOW_SANDSTONE_WALL =
+            BLOCKS.register("radiation_yellow_sandstone_wall", () -> new WallBlock(BlockBehaviour.Properties.copy(Blocks.SANDSTONE_WALL)));
+
+    public static final RegistryObject<Block> RADIATION_YELLOW_CUT_SANDSTONE_SLAB =
+            BLOCKS.register("radiation_yellow_cut_sandstone_slab", () -> new SlabBlock(BlockBehaviour.Properties.copy(Blocks.CUT_SANDSTONE_SLAB)));
+
+    public static final RegistryObject<Block> RADIATION_YELLOW_SMOOTH_SANDSTONE_SLAB =
+            BLOCKS.register("radiation_yellow_smooth_sandstone_slab", () -> new SlabBlock(BlockBehaviour.Properties.copy(Blocks.SMOOTH_SANDSTONE_SLAB)));
+
+    public static final RegistryObject<Block> RADIATION_YELLOW_SMOOTH_SANDSTONE_STAIRS =
+            BLOCKS.register("radiation_yellow_smooth_sandstone_stairs", () -> new StairBlock(() -> RADIATION_YELLOW_SMOOTH_SANDSTONE.get().defaultBlockState(), BlockBehaviour.Properties.copy(Blocks.SMOOTH_SANDSTONE_STAIRS)));
+
+    public static final RegistryObject<Block> RADIATION_RED_SANDSTONE =
+            BLOCKS.register("radiation_red_sandstone", () -> new Block(BlockBehaviour.Properties.copy(Blocks.SANDSTONE)));
+
+    public static final RegistryObject<Block> RADIATION_RED_CUT_SANDSTONE =
+            BLOCKS.register("radiation_red_cut_sandstone", () -> new Block(BlockBehaviour.Properties.copy(Blocks.CUT_SANDSTONE)));
+
+    public static final RegistryObject<Block> RADIATION_RED_CHISELED_SANDSTONE =
+            BLOCKS.register("radiation_red_chiseled_sandstone", () -> new Block(BlockBehaviour.Properties.copy(Blocks.CHISELED_SANDSTONE)));
+
+    public static final RegistryObject<Block> RADIATION_RED_SMOOTH_SANDSTONE =
+            BLOCKS.register("radiation_red_smooth_sandstone", () -> new Block(BlockBehaviour.Properties.copy(Blocks.SMOOTH_SANDSTONE)));
+
+    public static final RegistryObject<Block> RADIATION_RED_SANDSTONE_SLAB =
+            BLOCKS.register("radiation_red_sandstone_slab", () -> new SlabBlock(BlockBehaviour.Properties.copy(Blocks.SANDSTONE_SLAB)));
+
+    public static final RegistryObject<Block> RADIATION_RED_SANDSTONE_STAIRS =
+            BLOCKS.register("radiation_red_sandstone_stairs", () -> new StairBlock(() -> RADIATION_RED_SANDSTONE.get().defaultBlockState(), BlockBehaviour.Properties.copy(Blocks.SANDSTONE_STAIRS)));
+
+    public static final RegistryObject<Block> RADIATION_RED_SANDSTONE_WALL =
+            BLOCKS.register("radiation_red_sandstone_wall", () -> new WallBlock(BlockBehaviour.Properties.copy(Blocks.SANDSTONE_WALL)));
+
+    public static final RegistryObject<Block> RADIATION_RED_CUT_SANDSTONE_SLAB =
+            BLOCKS.register("radiation_red_cut_sandstone_slab", () -> new SlabBlock(BlockBehaviour.Properties.copy(Blocks.CUT_SANDSTONE_SLAB)));
+
+    public static final RegistryObject<Block> RADIATION_RED_SMOOTH_SANDSTONE_SLAB =
+            BLOCKS.register("radiation_red_smooth_sandstone_slab", () -> new SlabBlock(BlockBehaviour.Properties.copy(Blocks.SMOOTH_SANDSTONE_SLAB)));
+
+    public static final RegistryObject<Block> RADIATION_RED_SMOOTH_SANDSTONE_STAIRS =
+            BLOCKS.register("radiation_red_smooth_sandstone_stairs", () -> new StairBlock(() -> RADIATION_RED_SMOOTH_SANDSTONE.get().defaultBlockState(), BlockBehaviour.Properties.copy(Blocks.SMOOTH_SANDSTONE_STAIRS)));
+
+    public static final RegistryObject<Block> RADIATION_WHITE_SANDSTONE =
+            BLOCKS.register("radiation_white_sandstone", () -> new Block(BlockBehaviour.Properties.copy(Blocks.SANDSTONE)));
+
+    public static final RegistryObject<Block> RADIATION_WHITE_CUT_SANDSTONE =
+            BLOCKS.register("radiation_white_cut_sandstone", () -> new Block(BlockBehaviour.Properties.copy(Blocks.CUT_SANDSTONE)));
+
+    public static final RegistryObject<Block> RADIATION_WHITE_CHISELED_SANDSTONE =
+            BLOCKS.register("radiation_white_chiseled_sandstone", () -> new Block(BlockBehaviour.Properties.copy(Blocks.CHISELED_SANDSTONE)));
+
+    public static final RegistryObject<Block> RADIATION_WHITE_SMOOTH_SANDSTONE =
+            BLOCKS.register("radiation_white_smooth_sandstone", () -> new Block(BlockBehaviour.Properties.copy(Blocks.SMOOTH_SANDSTONE)));
+
+    public static final RegistryObject<Block> RADIATION_WHITE_SANDSTONE_SLAB =
+            BLOCKS.register("radiation_white_sandstone_slab", () -> new SlabBlock(BlockBehaviour.Properties.copy(Blocks.SANDSTONE_SLAB)));
+
+    public static final RegistryObject<Block> RADIATION_WHITE_SANDSTONE_STAIRS =
+            BLOCKS.register("radiation_white_sandstone_stairs", () -> new StairBlock(() -> RADIATION_WHITE_SANDSTONE.get().defaultBlockState(), BlockBehaviour.Properties.copy(Blocks.SANDSTONE_STAIRS)));
+
+    public static final RegistryObject<Block> RADIATION_WHITE_SANDSTONE_WALL =
+            BLOCKS.register("radiation_white_sandstone_wall", () -> new WallBlock(BlockBehaviour.Properties.copy(Blocks.SANDSTONE_WALL)));
+
+    public static final RegistryObject<Block> RADIATION_WHITE_CUT_SANDSTONE_SLAB =
+            BLOCKS.register("radiation_white_cut_sandstone_slab", () -> new SlabBlock(BlockBehaviour.Properties.copy(Blocks.CUT_SANDSTONE_SLAB)));
+
+    public static final RegistryObject<Block> RADIATION_WHITE_SMOOTH_SANDSTONE_SLAB =
+            BLOCKS.register("radiation_white_smooth_sandstone_slab", () -> new SlabBlock(BlockBehaviour.Properties.copy(Blocks.SMOOTH_SANDSTONE_SLAB)));
+
+    public static final RegistryObject<Block> RADIATION_WHITE_SMOOTH_SANDSTONE_STAIRS =
+            BLOCKS.register("radiation_white_smooth_sandstone_stairs", () -> new StairBlock(() -> RADIATION_WHITE_SMOOTH_SANDSTONE.get().defaultBlockState(), BlockBehaviour.Properties.copy(Blocks.SMOOTH_SANDSTONE_STAIRS)));
+
+    public static final RegistryObject<Block> RADIATION_BLACK_SANDSTONE =
+            BLOCKS.register("radiation_black_sandstone", () -> new Block(BlockBehaviour.Properties.copy(Blocks.SANDSTONE)));
+
+    public static final RegistryObject<Block> RADIATION_BLACK_CUT_SANDSTONE =
+            BLOCKS.register("radiation_black_cut_sandstone", () -> new Block(BlockBehaviour.Properties.copy(Blocks.CUT_SANDSTONE)));
+
+    public static final RegistryObject<Block> RADIATION_BLACK_CHISELED_SANDSTONE =
+            BLOCKS.register("radiation_black_chiseled_sandstone", () -> new Block(BlockBehaviour.Properties.copy(Blocks.CHISELED_SANDSTONE)));
+
+    public static final RegistryObject<Block> RADIATION_BLACK_SMOOTH_SANDSTONE =
+            BLOCKS.register("radiation_black_smooth_sandstone", () -> new Block(BlockBehaviour.Properties.copy(Blocks.SMOOTH_SANDSTONE)));
+
+    public static final RegistryObject<Block> RADIATION_BLACK_SANDSTONE_SLAB =
+            BLOCKS.register("radiation_black_sandstone_slab", () -> new SlabBlock(BlockBehaviour.Properties.copy(Blocks.SANDSTONE_SLAB)));
+
+    public static final RegistryObject<Block> RADIATION_BLACK_SANDSTONE_STAIRS =
+            BLOCKS.register("radiation_black_sandstone_stairs", () -> new StairBlock(() -> RADIATION_BLACK_SANDSTONE.get().defaultBlockState(), BlockBehaviour.Properties.copy(Blocks.SANDSTONE_STAIRS)));
+
+    public static final RegistryObject<Block> RADIATION_BLACK_SANDSTONE_WALL =
+            BLOCKS.register("radiation_black_sandstone_wall", () -> new WallBlock(BlockBehaviour.Properties.copy(Blocks.SANDSTONE_WALL)));
+
+    public static final RegistryObject<Block> RADIATION_BLACK_CUT_SANDSTONE_SLAB =
+            BLOCKS.register("radiation_black_cut_sandstone_slab", () -> new SlabBlock(BlockBehaviour.Properties.copy(Blocks.CUT_SANDSTONE_SLAB)));
+
+    public static final RegistryObject<Block> RADIATION_BLACK_SMOOTH_SANDSTONE_SLAB =
+            BLOCKS.register("radiation_black_smooth_sandstone_slab", () -> new SlabBlock(BlockBehaviour.Properties.copy(Blocks.SMOOTH_SANDSTONE_SLAB)));
+
+    public static final RegistryObject<Block> RADIATION_BLACK_SMOOTH_SANDSTONE_STAIRS =
+            BLOCKS.register("radiation_black_smooth_sandstone_stairs", () -> new StairBlock(() -> RADIATION_BLACK_SMOOTH_SANDSTONE.get().defaultBlockState(), BlockBehaviour.Properties.copy(Blocks.SMOOTH_SANDSTONE_STAIRS)));
+
+    /** 沙类统一用于沙子标签及铲子挖掘分类。 */
+    public static final java.util.List<RegistryObject<Block>> RADIATION_SANDS = java.util.List.of(
+            RADIATION_SAND, RADIATION_YELLOW_SAND, RADIATION_RED_SAND, RADIATION_WHITE_SAND, RADIATION_BLACK_SAND);
+
+    /** 砂岩采用专门的多面材质生成逻辑，物品和掉落沿用统一注册列表。 */
+    public static final java.util.List<RegistryObject<Block>> RADIATION_SANDSTONE_BLOCKS = java.util.List.of(
+            RADIATION_SANDSTONE, RADIATION_CUT_SANDSTONE, RADIATION_CHISELED_SANDSTONE, RADIATION_SMOOTH_SANDSTONE, RADIATION_SANDSTONE_SLAB,
+            RADIATION_SANDSTONE_STAIRS, RADIATION_SANDSTONE_WALL, RADIATION_CUT_SANDSTONE_SLAB, RADIATION_SMOOTH_SANDSTONE_SLAB, RADIATION_SMOOTH_SANDSTONE_STAIRS,
+            RADIATION_YELLOW_SANDSTONE, RADIATION_YELLOW_CUT_SANDSTONE, RADIATION_YELLOW_CHISELED_SANDSTONE, RADIATION_YELLOW_SMOOTH_SANDSTONE, RADIATION_YELLOW_SANDSTONE_SLAB,
+            RADIATION_YELLOW_SANDSTONE_STAIRS, RADIATION_YELLOW_SANDSTONE_WALL, RADIATION_YELLOW_CUT_SANDSTONE_SLAB, RADIATION_YELLOW_SMOOTH_SANDSTONE_SLAB, RADIATION_YELLOW_SMOOTH_SANDSTONE_STAIRS,
+            RADIATION_RED_SANDSTONE, RADIATION_RED_CUT_SANDSTONE, RADIATION_RED_CHISELED_SANDSTONE, RADIATION_RED_SMOOTH_SANDSTONE, RADIATION_RED_SANDSTONE_SLAB,
+            RADIATION_RED_SANDSTONE_STAIRS, RADIATION_RED_SANDSTONE_WALL, RADIATION_RED_CUT_SANDSTONE_SLAB, RADIATION_RED_SMOOTH_SANDSTONE_SLAB, RADIATION_RED_SMOOTH_SANDSTONE_STAIRS,
+            RADIATION_WHITE_SANDSTONE, RADIATION_WHITE_CUT_SANDSTONE, RADIATION_WHITE_CHISELED_SANDSTONE, RADIATION_WHITE_SMOOTH_SANDSTONE, RADIATION_WHITE_SANDSTONE_SLAB,
+            RADIATION_WHITE_SANDSTONE_STAIRS, RADIATION_WHITE_SANDSTONE_WALL, RADIATION_WHITE_CUT_SANDSTONE_SLAB, RADIATION_WHITE_SMOOTH_SANDSTONE_SLAB, RADIATION_WHITE_SMOOTH_SANDSTONE_STAIRS,
+            RADIATION_BLACK_SANDSTONE, RADIATION_BLACK_CUT_SANDSTONE, RADIATION_BLACK_CHISELED_SANDSTONE, RADIATION_BLACK_SMOOTH_SANDSTONE, RADIATION_BLACK_SANDSTONE_SLAB,
+            RADIATION_BLACK_SANDSTONE_STAIRS, RADIATION_BLACK_SANDSTONE_WALL, RADIATION_BLACK_CUT_SANDSTONE_SLAB, RADIATION_BLACK_SMOOTH_SANDSTONE_SLAB, RADIATION_BLACK_SMOOTH_SANDSTONE_STAIRS);
+
     public static final RegistryObject<Block> RADIATION_GRAVEL =
             BLOCKS.register("radiation_gravel", () -> new GravelBlock(BlockBehaviour.Properties.copy(Blocks.GRAVEL)));
 
     /** 顺序即方块创造栏的展示顺序；不包含已有功能方块。 */
-    public static final java.util.List<RegistryObject<Block>> RADIATION_BLOCKS = java.util.List.of(
+    public static final java.util.List<RegistryObject<Block>> RADIATION_BLOCKS = java.util.stream.Stream.concat(java.util.List.of(
             RADIATION_STONE,
             RADIATION_IRON_ORE,
             RADIATION_IRON_BLOCK,
@@ -247,7 +473,11 @@ public final class ModBlocks {
             RADIATION_DIRT,
             RADIATION_GRASS_BLOCK,
             RADIATION_SAND,
-            RADIATION_GRAVEL);
+            RADIATION_YELLOW_SAND,
+            RADIATION_RED_SAND,
+            RADIATION_WHITE_SAND,
+            RADIATION_BLACK_SAND,
+            RADIATION_GRAVEL).stream(), RADIATION_SANDSTONE_BLOCKS.stream()).toList();
 
     // 辐射木：原版形状、开关及生长行为；复制参数不会复制 FireBlock 的燃烧表。
     public static final RegistryObject<Block> RADIATION_LOG =

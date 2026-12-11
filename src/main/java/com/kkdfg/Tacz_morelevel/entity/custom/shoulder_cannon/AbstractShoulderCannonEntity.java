@@ -1,5 +1,6 @@
 package com.kkdfg.Tacz_morelevel.entity.custom.shoulder_cannon;
 
+import com.kkdfg.Tacz_morelevel.api.RadiationImmune;
 import com.kkdfg.Tacz_morelevel.armor.plugin.shoulder_cannon.AbstractShoulderCannonPluginItem;
 import com.kkdfg.Tacz_morelevel.entity.ai.ShoulderCannonLookControl;
 import com.kkdfg.Tacz_morelevel.event.ShoulderCannonKilledEvent;
@@ -43,7 +44,12 @@ import net.minecraftforge.common.MinecraftForge;
 /**
  * 肩炮实体抽象：Mob 但不开寻路。移动只跟宿主；无目标时随机转头。
  */
-public abstract class AbstractShoulderCannonEntity extends Mob {
+public abstract class AbstractShoulderCannonEntity extends Mob implements RadiationImmune {
+
+    @Override
+    public boolean ignoresRadiation() {
+        return true;
+    }
 
     public static final float DEFAULT_MAX_HEALTH = 100.0F;
     public static final int REGEN_INTERVAL_TICKS = 20;

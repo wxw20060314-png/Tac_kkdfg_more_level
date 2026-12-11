@@ -1,5 +1,6 @@
 package com.kkdfg.Tacz_morelevel.entity.custom;
 
+import com.kkdfg.Tacz_morelevel.api.RadiationImmune;
 import com.kkdfg.Tacz_morelevel.effect.ModMobEffects;
 import com.kkdfg.Tacz_morelevel.entity.ai.MechanicalHorseShareOwnerTargetGoal;
 import com.kkdfg.Tacz_morelevel.sound.ModSounds;
@@ -49,7 +50,12 @@ import software.bernie.geckolib.util.GeckoLibUtil;
  * 主人默认空，用原版 Owner。背上有活着的骑者就换成这个骑者。查不到或死亡满 5 秒清空。
  * 仇恨目标不能是主人。
  */
-public class MechanicalHorseEntity extends AbstractHorse implements GeoEntity {
+public class MechanicalHorseEntity extends AbstractHorse implements GeoEntity, RadiationImmune {
+
+    @Override
+    public boolean ignoresRadiation() {
+        return true;
+    }
 
     private static final double MAX_HEALTH = 300.0D;
     private static final double ARMOR = 30.0D;

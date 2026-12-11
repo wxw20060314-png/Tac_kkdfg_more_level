@@ -1,5 +1,9 @@
 {
   "values": [
-    "tacz_morelevel:radiation_sand"
+    "tacz_morelevel:radiation_sand",
+    "tacz_morelevel:radiation_yellow_sand",
+    "tacz_morelevel:radiation_red_sand",
+    "tacz_morelevel:radiation_white_sand",
+    "tacz_morelevel:radiation_black_sand"
   ]
 }

@@ -332,11 +332,15 @@ public final class ModItems {
     public static final List<RegistryObject<Item>> RADIATION_IRON_ARMOR_ITEMS = List.of(
             RADIATION_IRON_HELMET, RADIATION_IRON_CHESTPLATE, RADIATION_IRON_LEGGINGS, RADIATION_IRON_BOOTS);
 
-    /** 每个辐射方块使用普通 BlockItem，注册名与方块一致。 */
+    /** 辐射方块物品与方块同名；双格铁门使用原版 DoubleHighBlockItem 放置。 */
     public static final java.util.List<RegistryObject<Item>> RADIATION_BLOCK_ITEMS =
-            ModBlocks.RADIATION_BLOCKS.stream()
+            java.util.stream.Stream.concat(
+                            ModBlocks.RADIATION_BLOCKS.stream(),
+                            ModBlocks.RADIATION_IRON_BUILDING_BLOCKS.stream())
                     .map(block -> ITEMS.<Item>register(block.getId().getPath(),
-                            () -> new BlockItem(block.get(), new Item.Properties())))
+                            () -> block.get() instanceof net.minecraft.world.level.block.DoorBlock
+                                    ? new net.minecraft.world.item.DoubleHighBlockItem(block.get(), new Item.Properties())
+                                    : new BlockItem(block.get(), new Item.Properties())))
                     .toList();
 
     public static final java.util.List<RegistryObject<Item>> RADIATION_WOOD_ITEMS =

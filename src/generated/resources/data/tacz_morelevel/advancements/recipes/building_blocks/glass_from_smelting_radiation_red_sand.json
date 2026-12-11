@@ -1,0 +1,35 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_radiation_red_sand": {
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz_morelevel:radiation_red_sand"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "tacz_morelevel:glass_from_smelting_radiation_red_sand"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_radiation_red_sand",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "tacz_morelevel:glass_from_smelting_radiation_red_sand"
+    ]
+  },
+  "sends_telemetry_event": false
+}

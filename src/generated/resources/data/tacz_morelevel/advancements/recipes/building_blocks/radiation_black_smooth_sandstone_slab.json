@@ -1,0 +1,34 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_radiation_black_smooth_sandstone": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz_morelevel:radiation_black_smooth_sandstone"
+            ]
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "tacz_morelevel:radiation_black_smooth_sandstone_slab"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_radiation_black_smooth_sandstone",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "tacz_morelevel:radiation_black_smooth_sandstone_slab"
+    ]
+  }
+}
