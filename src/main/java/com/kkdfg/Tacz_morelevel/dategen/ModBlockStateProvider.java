@@ -52,6 +52,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
             String name = entry.getId().getPath();
             String base = name.replaceFirst("_(slab|stairs|wall|button|pressure_plate)$", "");
             if (base.equals("radiation_stone_brick")) base = "radiation_stone_bricks";
+            if (base.equals("radiation_brick")) base = "radiation_bricks";
             var texture = modLoc("block/" + base);
             if (block instanceof SlabBlock slab) {
                 if (block == ModBlocks.RADIATION_SMOOTH_STONE_SLAB.get()) {

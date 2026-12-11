@@ -95,6 +95,14 @@ public enum ModArmorMaterials implements StringRepresentable, ArmorMaterial {
     }), 10, SoundEvents.ARMOR_EQUIP_IRON, 15.0F, 0.2F, () -> {
         return Ingredient.of(ModItems.SEVENTH_STEEL_INGOT.get());
     }),
+    // 只区分贴图资源名；防御、附魔、音效、韧性、击退抗性和修理材料全部取原版铁材质。
+    RADIATION_IRON("radiation_iron", 15, Util.make(new EnumMap<>(ArmorItem.Type.class), map -> {
+        for (ArmorItem.Type type : ArmorItem.Type.values()) {
+            map.put(type, ArmorMaterials.IRON.getDefenseForType(type));
+        }
+    }), ArmorMaterials.IRON.getEnchantmentValue(), ArmorMaterials.IRON.getEquipSound(),
+            ArmorMaterials.IRON.getToughness(), ArmorMaterials.IRON.getKnockbackResistance(),
+            ArmorMaterials.IRON::getRepairIngredient),
    ;
 
     /** 序列化/命令等场景用；须指向本枚举而非原版 {@link ArmorMaterials} */

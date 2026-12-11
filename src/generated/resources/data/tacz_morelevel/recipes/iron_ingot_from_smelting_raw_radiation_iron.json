@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 0.7,
+  "group": "radiation_iron_ingot",
+  "ingredient": {
+    "item": "tacz_morelevel:raw_radiation_iron"
+  },
+  "result": "tacz_morelevel:radiation_iron_ingot"
+}

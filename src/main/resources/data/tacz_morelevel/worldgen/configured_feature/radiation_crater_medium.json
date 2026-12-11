@@ -1,0 +1,50 @@
+{
+  "type": "tacz_morelevel:crater",
+  "config": {
+    "min_radius": 8,
+    "max_radius": 12,
+    "min_depth": 3,
+    "max_depth": 5,
+    "fire_chance": 0.035,
+    "floor_provider": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "tacz_morelevel:radiation_stone"
+          },
+          "weight": 8
+        },
+        {
+          "data": {
+            "Name": "tacz_morelevel:radiation_dirt"
+          },
+          "weight": 2
+        }
+      ]
+    },
+    "rim_provider": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "tacz_morelevel:radiation_cobblestone"
+          },
+          "weight": 4
+        },
+        {
+          "data": {
+            "Name": "tacz_morelevel:radiation_gravel"
+          },
+          "weight": 4
+        },
+        {
+          "data": {
+            "Name": "tacz_morelevel:radiation_dirt"
+          },
+          "weight": 2
+        }
+      ]
+    }
+  }
+}

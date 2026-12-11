@@ -935,6 +935,65 @@ public class ModRecipesProvider extends RecipeProvider implements IConditionBuil
         radiationStonecutting(writer, RecipeCategory.BUILDING_BLOCKS, ModBlocks.RADIATION_STONE_BRICK_STAIRS.get(), ModBlocks.RADIATION_STONE_BRICKS.get(), 1);
         wallBuilder(RecipeCategory.DECORATIONS, ModBlocks.RADIATION_STONE_BRICK_WALL.get(), Ingredient.of(ModBlocks.RADIATION_STONE_BRICKS.get())).unlockedBy(getHasName(ModBlocks.RADIATION_STONE_BRICKS.get()), has(ModBlocks.RADIATION_STONE_BRICKS.get())).save(writer);
         radiationStonecutting(writer, RecipeCategory.BUILDING_BLOCKS, ModBlocks.RADIATION_STONE_BRICK_WALL.get(), ModBlocks.RADIATION_STONE_BRICKS.get(), 1);
+        // 8个原版砖块围住辐射泥土，批量转换成8个辐射砖块。
+        var ceramicBricks = ModBlocks.RADIATION_BRICKS.get();
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ceramicBricks, 8)
+                .pattern("###").pattern("#D#").pattern("###")
+                .define('#', net.minecraft.world.level.block.Blocks.BRICKS)
+                .define('D', ModBlocks.RADIATION_DIRT.get())
+                .unlockedBy(getHasName(ModBlocks.RADIATION_DIRT.get()), has(ModBlocks.RADIATION_DIRT.get())).save(writer);
+        slabBuilder(RecipeCategory.BUILDING_BLOCKS, ModBlocks.RADIATION_BRICK_SLAB.get(), Ingredient.of(ceramicBricks))
+                .unlockedBy(getHasName(ceramicBricks), has(ceramicBricks)).save(writer);
+        stairBuilder(ModBlocks.RADIATION_BRICK_STAIRS.get(), Ingredient.of(ceramicBricks))
+                .unlockedBy(getHasName(ceramicBricks), has(ceramicBricks)).save(writer);
+        wallBuilder(RecipeCategory.DECORATIONS, ModBlocks.RADIATION_BRICK_WALL.get(), Ingredient.of(ceramicBricks))
+                .unlockedBy(getHasName(ceramicBricks), has(ceramicBricks)).save(writer);
+        radiationStonecutting(writer, RecipeCategory.BUILDING_BLOCKS, ModBlocks.RADIATION_BRICK_SLAB.get(), ceramicBricks, 2);
+        radiationStonecutting(writer, RecipeCategory.BUILDING_BLOCKS, ModBlocks.RADIATION_BRICK_STAIRS.get(), ceramicBricks, 1);
+        radiationStonecutting(writer, RecipeCategory.BUILDING_BLOCKS, ModBlocks.RADIATION_BRICK_WALL.get(), ceramicBricks, 1);
+        radiationSmelting(writer, java.util.List.of(ceramicBricks), RecipeCategory.BUILDING_BLOCKS,
+                ModBlocks.RADIATION_CRACKED_BRICKS.get(), 0.1F, 200, "radiation_cracked_bricks");
+        // 藤蔓、苔藓块为二选一，不需要同时消耗两种材料。
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, ModBlocks.RADIATION_MOSSY_BRICKS.get())
+                .requires(ceramicBricks).requires(Ingredient.of(Items.VINE, Items.MOSS_BLOCK))
+                .unlockedBy(getHasName(ceramicBricks), has(ceramicBricks)).save(writer);
+
+        // 矿石和粗铁均可冶炼：熔炉200 tick，高炉100 tick，经验沿用铁的0.7。
+        for (var material : java.util.List.<net.minecraft.world.level.ItemLike>of(
+                ModBlocks.RADIATION_IRON_ORE.get(), ModItems.RAW_RADIATION_IRON.get())) {
+            var ingredient = Ingredient.of(material);
+            net.minecraft.data.recipes.SimpleCookingRecipeBuilder.smelting(
+                    ingredient, RecipeCategory.MISC, ModItems.RADIATION_IRON_INGOT.get(), 0.7F, 200)
+                    .group("radiation_iron_ingot").unlockedBy(getHasName(material), has(material))
+                    .save(writer, rl("iron_ingot_from_smelting_" + getItemName(material)));
+            net.minecraft.data.recipes.SimpleCookingRecipeBuilder.blasting(
+                    ingredient, RecipeCategory.MISC, ModItems.RADIATION_IRON_INGOT.get(), 0.7F, 100)
+                    .group("radiation_iron_ingot").unlockedBy(getHasName(material), has(material))
+                    .save(writer, rl("iron_ingot_from_blasting_" + getItemName(material)));
+        }
+
+        // 压缩与拆解互逆，护甲配方的材料只使用辐射铁锭。
+        var radiationIron = ModItems.RADIATION_IRON_INGOT.get();
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.RADIATION_IRON_BLOCK.get())
+                .pattern("###").pattern("###").pattern("###").define('#', radiationIron)
+                .unlockedBy(getHasName(radiationIron), has(radiationIron)).save(writer);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, radiationIron, 9)
+                .requires(ModBlocks.RADIATION_IRON_BLOCK.get())
+                .unlockedBy(getHasName(ModBlocks.RADIATION_IRON_BLOCK.get()), has(ModBlocks.RADIATION_IRON_BLOCK.get()))
+                .save(writer, rl("radiation_iron_ingot_from_block"));
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.RADIATION_IRON_HELMET.get())
+                .pattern("###").pattern("# #").define('#', radiationIron)
+                .unlockedBy(getHasName(radiationIron), has(radiationIron)).save(writer);
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.RADIATION_IRON_CHESTPLATE.get())
+                .pattern("# #").pattern("###").pattern("###").define('#', radiationIron)
+                .unlockedBy(getHasName(radiationIron), has(radiationIron)).save(writer);
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.RADIATION_IRON_LEGGINGS.get())
+                .pattern("###").pattern("# #").pattern("# #").define('#', radiationIron)
+                .unlockedBy(getHasName(radiationIron), has(radiationIron)).save(writer);
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, ModItems.RADIATION_IRON_BOOTS.get())
+                .pattern("# #").pattern("# #").define('#', radiationIron)
+                .unlockedBy(getHasName(radiationIron), has(radiationIron)).save(writer);
+
         var stone = ModBlocks.RADIATION_STONE.get();
         var cobble = ModBlocks.RADIATION_COBBLESTONE.get();
         var smooth = ModBlocks.RADIATION_SMOOTH_STONE.get();

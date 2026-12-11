@@ -1,0 +1,28 @@
+{
+  "tool": "built-in image_gen",
+  "final_directory": "src/main/resources/assets/tacz_morelevel/textures/block",
+  "prompts": [
+    {
+      "id": "radiation_bricks",
+      "prompt": "Create ONE seamless square Minecraft 16x16 logical-pixel texture tile for irradiated CLAY BRICKS. Supporting image is palette reference only, not an edit target: match its gloomy desaturated gray olive atmosphere, but make the new bricks noticeably more YELLOW-GREEN and distinguish small manufactured clay bricks from large stone bricks. Use exactly FOUR horizontal rows of bricks, each row 4 logical pixels high including a 1-pixel dark mortar line; brick length 8 logical pixels, vertically staggered by 4 pixels on alternating rows. Flat rough matte brick faces in muted mustard olive / yellow-gray green, small subdued ochre grain highlights, charcoal dark-green mortar joints. Crisp square pixels enlarged nearest neighbor to output, no gradients, no antialiasing. Tile fills entire image and repeats seamlessly on all four sides. No red/orange clay, no neon, no glow, no moss, no cracks, no perspective, no 3D block render, no labels, no border. Opaque albedo texture only. Make brick faces readable at actual 16x16 resolution."
+    },
+    {
+      "id": "radiation_cracked_bricks",
+      "prompt": "Edit this Minecraft yellow-olive brick tile into its CRACKED variant. Preserve the exact four-row staggered brick layout, brick size, dark mortar alignment, overall brightness, yellow-green gray-olive palette and seamless tile borders of the input. Add several dark charcoal pixel fractures inside selected brick faces, including one branching crack crossing two adjoining bricks. About 15 to 20 percent of the face should show cracking; most brick shapes remain readable. No moss, no holes through the background, no red/orange, no bright neon or glow, no 3D render, no labels. Strict 16x16 logical-pixel game texture enlarged nearest-neighbor, crisp square pixels, opaque, flat matte albedo. Output only the full-bleed square tile."
+    },
+    {
+      "id": "radiation_mossy_bricks",
+      "prompt": "Edit this Minecraft yellow-olive brick tile into its MOSSY variant. Preserve the exact four-row staggered brick layout, brick size, dark mortar alignment, overall brightness, original yellow-green gray-olive palette and seamless tile borders. Add irregular patches of darker muted gray-green moss creeping along the mortar and across portions of brick faces, concentrated on the lower half with small scattered upper patches. Moss covers about 25 to 30 percent, with subtly lighter sage pixels in its center. Keep most brick faces readable. No cracks, no vines sticking outside, no red/orange, no neon or glow, no 3D render, no labels. Strict 16x16 logical-pixel game texture enlarged nearest-neighbor, opaque, flat matte albedo. Output only the full-bleed square tile."
+    }
+  ],
+  "source_images": {
+    "radiation_bricks": "exec-d4c13423-5e24-4e5e-a0e7-c1428cb636a4.png",
+    "radiation_cracked_bricks": "exec-a5cb107e-10e9-4dc0-9004-d07dcd168427.png",
+    "radiation_mossy_bricks": "exec-a58ef5bd-d64e-47bf-bbb1-47d7165d3e71.png"
+  },
+  "postprocessing": "Nearest-neighbor logical-grid sampling to 16x16 opaque PNG, sample phase 0.8 to retain four mortar rows; originals retained.",
+  "cracked_variant_correction": {
+    "prompt": "Edit this 16x16 Minecraft irradiated yellow-olive brick tile to make its CRACKED variant unambiguously visible at 16x16 pixels. Preserve the existing FOUR staggered brick rows, dark mortar, yellow-olive brick colors, and square full-bleed seamless tile. Add THREE LARGE CHARCOAL-BLACK stepped fractures through brick faces, EACH fracture must be at least ONE FULL LOGICAL PIXEL wide everywhere and locally TWO logical pixels wide. Use dark color #242b1b. One crack descends diagonally across upper-left brick faces into the middle; one forks across the middle-right brick; one descends into lower-left brick. These should visibly break the brick faces into chunks at 16px, not just look like speckles. Broad cracks occupy about 15 percent of tile. No moss, no new colors, no transparency, no holes to background. Every logical pixel is a uniform solid square; draw on a strict 16x16 logical grid enlarged nearest-neighbor. No fine detail smaller than one logical pixel, no gradients, no antialiasing, no 3D render, no captions.",
+    "source": "exec-4c0dfc37-3073-49fe-b635-ab0850135caa.png"
+  }
+}

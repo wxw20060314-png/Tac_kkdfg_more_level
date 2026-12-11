@@ -29,6 +29,8 @@ public final class ModCreativeModeTabs {
                                     .displayItems(
                                             (params, output) -> {
                                                 output.accept(ModItems.GUIDE_BOOK.get());
+                                                output.accept(ModItems.WAR_PORTAL_FRAME.get());
+                                                output.accept(ModItems.WAR_DIMENSION_TELEPORT_VOUCHER.get());
                                                 output.accept(ModItems.GRENADE.get());
                                                 output.accept(ModItems.FLASHBANG.get());
                                                 output.accept(ModItems.MOLOTOV.get());
@@ -162,6 +164,9 @@ public final class ModCreativeModeTabs {
                     .icon(() -> new ItemStack(ModItems.RADIATION_BLOCK_ITEMS.get(0).get()))
                     .displayItems((parameters, output) -> {
                         ModItems.RADIATION_BLOCK_ITEMS.forEach(item -> output.accept(item.get()));
+                        output.accept(ModItems.RAW_RADIATION_IRON.get());
+                        output.accept(ModItems.RADIATION_IRON_INGOT.get());
+                        ModItems.RADIATION_IRON_ARMOR_ITEMS.forEach(item -> output.accept(item.get()));
                         ModItems.RADIATION_WOOD_ITEMS.forEach(item -> output.accept(item.get()));
                         ModItems.RADIATION_PLANT_ITEMS.forEach(item -> output.accept(item.get()));
                     })

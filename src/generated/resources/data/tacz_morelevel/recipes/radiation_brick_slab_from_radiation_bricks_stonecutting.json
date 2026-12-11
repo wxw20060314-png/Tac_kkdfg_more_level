@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "count": 2,
+  "ingredient": {
+    "item": "tacz_morelevel:radiation_bricks"
+  },
+  "result": "tacz_morelevel:radiation_brick_slab"
+}

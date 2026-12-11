@@ -1,0 +1,22 @@
+{
+  "tool": "built-in image_gen",
+  "final_paths": [
+    "src/main/resources/assets/tacz_morelevel/textures/block/radiation_iron_ore.png",
+    "src/main/resources/assets/tacz_morelevel/textures/item/raw_radiation_iron.png"
+  ],
+  "prompts": [
+    {
+      "id": "radiation_iron_ore",
+      "prompt": "Create ONE seamless opaque Minecraft 16x16 logical-pixel block texture for irradiated IRON ORE. The supporting image is the existing radiation stone, used as the stone background palette/texture reference. Retain a dark gray desaturated olive stone host, overlay recognizable irregular vanilla-style brown/tan iron ore flecks arranged in 5 to 7 small clusters. Iron flecks remain clearly brown, beige and gray, with small dark emerald/olive-green contamination streaks and patches on SOME ore flecks, covering at most a quarter of the ore material. Keep host stone covering about 65 percent of tile. Clearly looks like iron ore with green speckles, not emerald ore, copper ore or a luminous green mineral. Strict 16x16 logical pixel grid enlarged nearest-neighbor: full square chunky pixels and no detail thinner than one logical pixel. Flat diffuse albedo only, matte surface, no glow, no neon, no gradients, no antialiasing, no perspective, no block render, no labels, no borders. Image is exactly one full-bleed tile, seamless on all four edges."
+    },
+    {
+      "id": "raw_radiation_iron",
+      "prompt": "Create ONE standalone 2D Minecraft raw IRON item sprite with REAL TRANSPARENT alpha background, for a mod named raw irradiated iron. Preserve a recognizable compact irregular rough-iron nugget silhouette: a lumpy craggy ore chunk, broad beige/brown and cool gray facets like vanilla raw iron, with a few dark muted GREEN speckles/streaks on its facets. Iron brown/beige/gray remains about 80 percent; green contamination about 20 percent. Not an ingot, not a green gemstone, not a cube or ore block, no leaves, no neon or glow. Strict 16x16 logical square pixel grid enlarged nearest-neighbor, chunky hard pixel silhouette, clear facet blocks at one-pixel minimum, one logical pixel transparent margin, no smooth gradients or antialiasing, no drop shadow, no scenery, no text or border. Single raw-material inventory icon centered on transparent background. Supporting image is palette reference for the dim olive-gray environment only, not an edit target."
+    }
+  ],
+  "source_images": [
+    "exec-7f1b1d43-1a62-45a5-bbcd-4cffbc111f6e.png",
+    "exec-d2daecac-3ff1-471c-91cd-2246828168bd.png"
+  ],
+  "postprocessing": "16x16 nearest-neighbor center sampling; raw item uses binary cutout alpha, ore fully opaque."
+}

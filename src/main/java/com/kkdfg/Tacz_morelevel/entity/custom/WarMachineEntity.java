@@ -81,6 +81,11 @@ public final class WarMachineEntity extends AbstractDualGunSoldierEntity impleme
         return false;
     }
 
+    @Override
+    public boolean ignoresRadiation() {
+        return true;
+    }
+
 
     private static final EntityDataAccessor<Boolean> DATA_POWER_MECH_FLYING =
             SynchedEntityData.defineId(WarMachineEntity.class, EntityDataSerializers.BOOLEAN);

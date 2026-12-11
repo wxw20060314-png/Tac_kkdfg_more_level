@@ -18,6 +18,7 @@ import com.kkdfg.Tacz_morelevel.network.ModNetwork;
 import com.kkdfg.Tacz_morelevel.client.particle.DianbaoParticle;
 import com.kkdfg.Tacz_morelevel.particle.ModParticles;
 import com.kkdfg.Tacz_morelevel.sound.ModSounds;
+import com.kkdfg.Tacz_morelevel.worldgen.ModFeatures;
 import com.kkdfg.Tacz_morelevel.worldgen.ModStructureTypes;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.resources.ResourceLocation;
@@ -65,6 +66,7 @@ public class Tacz_MoreLevel
 
         ModEntities.register(modEventBus);
         ModBlocks.register(modEventBus);
+        com.kkdfg.Tacz_morelevel.worldgen.ModPoiTypes.register(modEventBus);
         ModBlockEntities.register(modEventBus);
         ModItems.register(modEventBus);
         ModMenus.register(modEventBus);
@@ -72,6 +74,7 @@ public class Tacz_MoreLevel
         ModMobEffects.register(modEventBus);
         ModParticles.register(modEventBus);
         ModStructureTypes.register(modEventBus);
+        ModFeatures.register(modEventBus);
 
         modEventBus.addListener(this::commonSetup);
 

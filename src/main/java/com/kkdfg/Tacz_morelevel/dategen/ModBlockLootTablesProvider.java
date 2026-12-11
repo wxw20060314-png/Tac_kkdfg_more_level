@@ -57,7 +57,10 @@ public class ModBlockLootTablesProvider extends BlockLootSubProvider {
         // 原版语义：精准采集保留石头；双台阶掉两个；砂砾受时运影响掉燧石。
         for (var entry : ModBlocks.RADIATION_BLOCKS) {
             Block block = entry.get();
-            if (block == ModBlocks.RADIATION_STONE.get()) {
+            if (block == ModBlocks.RADIATION_IRON_ORE.get()) {
+                // 原版矿石掉落方法同时处理精准采集、时运和爆炸衰减。
+                add(block, createOreDrop(block, com.kkdfg.Tacz_morelevel.item.ModItems.RAW_RADIATION_IRON.get()));
+            } else if (block == ModBlocks.RADIATION_STONE.get()) {
                 add(block, createSingleItemTableWithSilkTouch(block, ModBlocks.RADIATION_COBBLESTONE.get()));
             } else if (block == ModBlocks.RADIATION_GRASS_BLOCK.get()) {
                 // 地表遵循草方块掉落：精准采集自身，否则掉辐射泥土。

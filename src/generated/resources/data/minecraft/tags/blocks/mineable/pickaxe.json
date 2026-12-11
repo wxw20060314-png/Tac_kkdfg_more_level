@@ -21,6 +21,14 @@
     "tacz_morelevel:frozen_landmine",
     "tacz_morelevel:signal_summoning_block",
     "tacz_morelevel:black_market_contact",
-    "tacz_morelevel:explosion_proof_steel_block"
+    "tacz_morelevel:explosion_proof_steel_block",
+    "tacz_morelevel:radiation_bricks",
+    "tacz_morelevel:radiation_brick_slab",
+    "tacz_morelevel:radiation_brick_stairs",
+    "tacz_morelevel:radiation_brick_wall",
+    "tacz_morelevel:radiation_cracked_bricks",
+    "tacz_morelevel:radiation_mossy_bricks",
+    "tacz_morelevel:radiation_iron_ore",
+    "tacz_morelevel:radiation_iron_block"
   ]
 }

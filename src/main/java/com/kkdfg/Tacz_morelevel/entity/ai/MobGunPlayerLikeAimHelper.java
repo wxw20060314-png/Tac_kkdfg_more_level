@@ -1,14 +1,16 @@
 package com.kkdfg.Tacz_morelevel.entity.ai;
 
+import com.kkdfg.Tacz_morelevel.Config;
 import com.kkdfg.Tacz_morelevel.api.TaczCrawlCapableMob;
 import java.util.Optional;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
 /**
  * 持枪战斗时的视角与 {@link net.minecraft.world.entity.player.Player} 对齐：
- * 头/手 instant 跟目标；有位移时躯干朝移动方向缓跟（受 {@link #MAX_HEAD_BODY_YAW_DEG}° 限制）。
+ * 提供即时瞄准和带自身移动补偿的步进瞄准；躯干随移动方向缓跟（受 {@link #MAX_HEAD_BODY_YAW_DEG}° 限制）。
  * 非交火时由实现 {@link com.kkdfg.Tacz_morelevel.api.PlayerLikeHeadBodyYawMob} 的实体每 tick 调用
  * {@link #tickHeadTurnBodyFollow} 保持同一限制。
  *
@@ -25,6 +27,28 @@ public final class MobGunPlayerLikeAimHelper {
     private static final float BODY_CATCHUP_DEG_PER_TICK = 50.0F;
     private static final double MIN_MOVE_DELTA_SQ = 0.0025000002D;
     private static final double FOOT_AIM_Y_OFFSET = 0.1D;
+    /** 在 yaw 步进后检查；保留独立判断，方便后续调整执行顺序。 */
+    private static final float PITCH_UNLOCK_YAW_DEG = 61.0F;
+
+    /** 每个射击 Goal 持有自己的实例，不与肩炮、投掷或其他实体共享历史。 */
+    public static final class SteppedAimState {
+        private LivingEntity lastTarget;
+        private Level lastLevel;
+        private Vec3 lastAimPoint;
+        private int lastTick = Integer.MIN_VALUE;
+        private float yawError;
+        private float pitchError;
+
+        public void reset() {
+            lastTarget = null;
+            lastLevel = null;
+            lastAimPoint = null;
+            lastTick = Integer.MIN_VALUE;
+            yawError = 0.0F;
+            pitchError = 0.0F;
+        }
+    }
+
 
     private MobGunPlayerLikeAimHelper() {}
 
@@ -77,6 +101,71 @@ public final class MobGunPlayerLikeAimHelper {
         if (shooter instanceof TaczCrawlCapableMob crawl && crawl.isTaczCrawling()) {
             shooter.yBodyRot = aimYaw;
         }
+    }
+
+    /**
+     * 只供接入步进模式的射击 Goal 调用；原来的两参数即时瞄准入口保持不变。
+     * 先用上一瞄点重算参考角，再减去上次剩余误差以补偿自身位移；
+     * 随后 yaw 剩余误差缩至 1/3，剩余 yaw 差在 61 度内才补偿并推进 pitch。
+     */
+    public static void applySteppedPlayerLikeView(
+            LivingEntity shooter, LivingEntity target, SteppedAimState state) {
+        if (shooter == null || target == null || !target.isAlive() || shooter.level() != target.level()) {
+            state.reset();
+            return;
+        }
+        int tick = shooter.tickCount;
+        Level level = shooter.level();
+        if (state.lastLevel == level && state.lastTick == tick) {
+            return; // 同一 Goal 同 tick 被重复调用时，不重复逼近。
+        }
+        boolean hasHistory = state.lastAimPoint != null && state.lastTarget == target
+                && state.lastLevel == level && state.lastTick == tick - 1;
+        // 保留现有选点与遮挡回退规则；此次不改视线和开火策略，包括 RPG 的特殊规则。
+        Vec3 aim = findAimPoint(shooter, target).orElseGet(() -> target.getEyePosition(1.0F));
+        float targetYaw = computeYawToward(shooter, aim);
+        float targetPitch = computePitchToward(shooter, aim);
+        float yaw = shooter.getYRot();
+        float pitch = shooter.getXRot();
+        if (hasHistory) {
+            Vec3 eye = shooter.getEyePosition(1.0F);
+            double oldDx = state.lastAimPoint.x - eye.x;
+            double oldDz = state.lastAimPoint.z - eye.z;
+            double newDx = aim.x - eye.x;
+            double newDz = aim.z - eye.z;
+            // 正上/正下方的水平角无定义，不使用这一轴的历史补偿。
+            if (oldDx * oldDx + oldDz * oldDz >= 1.0E-8D
+                    && newDx * newDx + newDz * newDz >= 1.0E-8D) {
+                float referenceYaw = computeYawToward(shooter, state.lastAimPoint);
+                float compensatedYaw = referenceYaw - state.yawError;
+                // 选择离当前角度最近的等价表示，避免 +180/-180 处出现视觉绕圈。
+                yaw += Mth.wrapDegrees(compensatedYaw - yaw);
+            }
+        }
+        float aimStep = 1.0F - Config.aimRemainingFraction;
+        yaw += Mth.wrapDegrees(targetYaw - yaw) * aimStep;
+        float remainingYaw = Mth.wrapDegrees(targetYaw - yaw);
+        if (Math.abs(remainingYaw) <= PITCH_UNLOCK_YAW_DEG) {
+            if (hasHistory) {
+                pitch = Mth.clamp(computePitchToward(shooter, state.lastAimPoint)
+                        - state.pitchError, -90.0F, 90.0F);
+            }
+            pitch += (targetPitch - pitch) * aimStep;
+        }
+        pitch = Mth.clamp(pitch, -90.0F, 90.0F);
+        shooter.setYRot(yaw);
+        shooter.setYHeadRot(yaw);
+        shooter.setXRot(pitch);
+        if (shooter instanceof TaczCrawlCapableMob crawl && crawl.isTaczCrawling()) {
+            shooter.yBodyRot = yaw;
+        }
+        // 必须保存本次步进后的误差和本次瞄点，下一 tick 才能保持同一补偿基准。
+        state.yawError = remainingYaw;
+        state.pitchError = targetPitch - pitch;
+        state.lastAimPoint = aim;
+        state.lastTarget = target;
+        state.lastLevel = level;
+        state.lastTick = tick;
     }
 
     /**

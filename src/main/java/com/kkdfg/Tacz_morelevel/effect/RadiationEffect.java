@@ -1,6 +1,7 @@
 package com.kkdfg.Tacz_morelevel.effect;
 
 import com.kkdfg.Tacz_morelevel.Tacz_MoreLevel;
+import com.kkdfg.Tacz_morelevel.api.RadiationImmune;
 import com.kkdfg.Tacz_morelevel.armor.plugin.RadiationResistArmorPlateItem;
 import java.util.function.Consumer;
 import net.minecraft.client.gui.Gui;
@@ -16,6 +17,7 @@ import net.minecraftforge.client.extensions.common.IClientMobEffectExtensions;
 /**
  * 辐射：每 {@link #TICK_INTERVAL} tick 按有效等级 {@code k} 扣当前生命 {@code k/20}；
  * {@code a = amplifier + 1}，{@code k = a - 盔甲/免疫抗性}，{@code k ≤ 0} 不扣。
+ * {@link RadiationImmune#ignoresRadiation()} 为 true 时不扣。
  */
 public final class RadiationEffect extends MobEffect {
 
@@ -36,6 +38,9 @@ public final class RadiationEffect extends MobEffect {
     @Override
     public void applyEffectTick(LivingEntity entity, int amplifier) {
         if (entity.level().isClientSide()) {
+            return;
+        }
+        if (entity instanceof RadiationImmune immune && immune.ignoresRadiation()) {
             return;
         }
         float a = Math.max(1, amplifier + 1);

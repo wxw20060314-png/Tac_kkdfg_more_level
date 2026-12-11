@@ -113,7 +113,14 @@ public abstract class AbstractSlimeExperimentEntity extends Monster
                 SoldierWeaponArrangeHost,
                 MobCreativeAmmoBoxHolder,
                 com.kkdfg.Tacz_morelevel.api.GunStrafeSpeedMob,
+                com.kkdfg.Tacz_morelevel.api.RadiationPlateLevelMob,
+                com.kkdfg.Tacz_morelevel.api.RadiationImmune,
                 com.kkdfg.Tacz_morelevel.entity.ai.riding.HorseRidingNpc {
+
+    @Override
+    public boolean ignoresRadiation() {
+        return true;
+    }
 
     public static final String TEXTURE_FOLDER = "slime_experiment";
     public static final ResourceLocation SKIN_TEXTURE =
@@ -751,6 +758,7 @@ public abstract class AbstractSlimeExperimentEntity extends Monster
             return;
         }
         this.initializeSpawnEquipment(random);
+        this.installEmptyRadiationPlates();
         this.spawnEquipmentReady = true;
     }
 

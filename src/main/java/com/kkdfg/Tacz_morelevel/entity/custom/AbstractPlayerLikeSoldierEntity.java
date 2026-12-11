@@ -144,6 +144,8 @@ public abstract class AbstractPlayerLikeSoldierEntity extends Monster
                 JumpActingMob, SoldierWeaponArrangeHost, GunCombatSightHolder, MobCreativeAmmoBoxHolder,
                 SimThreadCapableMob, SoldierAlertness, SoldierThrowableThreatSense,
                 com.kkdfg.Tacz_morelevel.api.GunStrafeSpeedMob,
+                com.kkdfg.Tacz_morelevel.api.RadiationPlateLevelMob,
+                com.kkdfg.Tacz_morelevel.api.RadiationImmune,
                 RidingPathSource,
                 HorseRidingNpc {
 
@@ -866,6 +868,7 @@ public abstract class AbstractPlayerLikeSoldierEntity extends Monster
             return;
         }
         this.initializeSpawnEquipment(random);
+        this.installEmptyRadiationPlates();
         this.spawnEquipmentReady = true;
     }
 

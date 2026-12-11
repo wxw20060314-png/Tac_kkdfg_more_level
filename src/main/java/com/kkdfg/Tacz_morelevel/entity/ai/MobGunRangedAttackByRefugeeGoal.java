@@ -12,7 +12,11 @@ import net.minecraft.world.entity.monster.RangedAttackMob;
  * <p>
  * 父类 {@link MobGunRangedAttackGoal} 的状态字段为 private，无法在子类 tick 中访问；此处用本类自有字段驱动走位与开火节奏，
  * {@link #start()} / {@link #stop()} / {@link #tick()} 与父类并行维护同一实体上的行为。
+ *
+ * @deprecated 自 1.5.0 起过时。走位用 {@link MobGunRangedAttackByRefugeePassthroughGoal}，射击用 {@link MobGunRangedFireGoal}。
  */
+@Deprecated(since = "1.5.0")
+@SuppressWarnings("deprecation")
 public final class MobGunRangedAttackByRefugeeGoal<T extends Mob & RangedAttackMob>
         extends MobGunRangedAttackGoal<T> {
 

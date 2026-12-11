@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "tacz_morelevel:block/war_portal_frame"
+    },
+    "facing=down": {
+      "model": "tacz_morelevel:block/war_portal_frame",
+      "x": 180
+    },
+    "facing=north": {
+      "model": "tacz_morelevel:block/war_portal_frame",
+      "x": 90
+    },
+    "facing=east": {
+      "model": "tacz_morelevel:block/war_portal_frame",
+      "x": 90,
+      "y": 90
+    },
+    "facing=south": {
+      "model": "tacz_morelevel:block/war_portal_frame",
+      "x": 90,
+      "y": 180
+    },
+    "facing=west": {
+      "model": "tacz_morelevel:block/war_portal_frame",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

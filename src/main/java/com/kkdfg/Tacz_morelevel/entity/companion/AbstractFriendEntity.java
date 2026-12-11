@@ -125,6 +125,7 @@ public abstract class AbstractFriendEntity extends PathfinderMob
                 SoldierAlertness,
                 SoldierThrowableThreatSense,
                 com.kkdfg.Tacz_morelevel.api.GunStrafeSpeedMob,
+                com.kkdfg.Tacz_morelevel.api.RadiationImmune,
                 RidingPathSource,
                 HorseRidingNpc {
 

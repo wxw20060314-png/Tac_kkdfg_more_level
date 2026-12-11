@@ -217,7 +217,7 @@ public class ModEntityLootTablesProvider extends EntityLootSubProvider {
         this.add(ModEntities.BOMB_BABY.get(), LootTable.lootTable());
     }
 
-    /** 判罚者：必定掉落 1 个超级升级模板。 */
+    /** 判罚者：必定掉落 1 张战争维度传送凭证。 */
     private void punisherDrops() {
         this.add(
                 ModEntities.PUNISHER.get(),
@@ -227,7 +227,7 @@ public class ModEntityLootTablesProvider extends EntityLootSubProvider {
                                         .setRolls(ConstantValue.exactly(1.0F))
                                         .add(
                                                 LootItem.lootTableItem(
-                                                        ModItems.SUPER_UPGRADE_TEMPLATE.get()))));
+                                                        ModItems.WAR_DIMENSION_TELEPORT_VOUCHER.get()))));
     }
 
     private static LootTable.Builder bossCoreThrusterDrops(

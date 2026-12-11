@@ -32,7 +32,8 @@ import net.minecraftforge.common.util.LazyOptional;
  * 护航不走这条线。
  */
 public abstract class AbstractSoldierArrangeFriendEntity extends AbstractFriendEntity
-        implements SoldierWeaponArrangeHost, MobCreativeAmmoBoxHolder {
+        implements SoldierWeaponArrangeHost, MobCreativeAmmoBoxHolder,
+                com.kkdfg.Tacz_morelevel.api.RadiationPlateLevelMob {
 
     private static final String TAG_PREFERRED_MAIN_GUN_DATA_ID = "TaczMoreLevelPreferredMainGunDataId";
 
@@ -107,6 +108,7 @@ public abstract class AbstractSoldierArrangeFriendEntity extends AbstractFriendE
             return;
         }
         this.initializeSpawnEquipment(random);
+        this.installEmptyRadiationPlates();
         this.spawnEquipmentReady = true;
     }
 

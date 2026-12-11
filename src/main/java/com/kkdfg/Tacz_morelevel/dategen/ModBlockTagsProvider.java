@@ -22,6 +22,10 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
+        tag(BlockTags.IRON_ORES).add(ModBlocks.RADIATION_IRON_ORE.get());
+        tag(BlockTags.BEACON_BASE_BLOCKS).add(ModBlocks.RADIATION_IRON_BLOCK.get());
+        tag(net.minecraftforge.common.Tags.Blocks.STORAGE_BLOCKS_IRON).add(ModBlocks.RADIATION_IRON_BLOCK.get());
+        tag(net.minecraftforge.common.Tags.Blocks.ORES_IRON).add(ModBlocks.RADIATION_IRON_ORE.get());
         tag(BlockTags.DEAD_BUSH_MAY_PLACE_ON).add(ModBlocks.RADIATION_DIRT.get(), ModBlocks.RADIATION_SAND.get());
         tag(BlockTags.REPLACEABLE).add(ModBlocks.RADIATION_GRASS.get(), ModBlocks.RADIATION_TALL_GRASS.get(), ModBlocks.RADIATION_DEAD_GRASS.get());
         tag(BlockTags.REPLACEABLE_BY_TREES).add(ModBlocks.RADIATION_GRASS.get(), ModBlocks.RADIATION_TALL_GRASS.get(), ModBlocks.RADIATION_DEAD_GRASS.get());
@@ -92,6 +96,8 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                         ModBlocks.EXPLOSION_PROOF_STEEL_BLOCK.get());
         this.tag(BlockTags.NEEDS_STONE_TOOL)
                 .add(
+                        ModBlocks.RADIATION_IRON_ORE.get(),
+                        ModBlocks.RADIATION_IRON_BLOCK.get(),
                         ModBlocks.LANDMINE.get(),
                         ModBlocks.FROZEN_LANDMINE.get(),
                         ModBlocks.SIGNAL_SUMMONING_BLOCK.get());

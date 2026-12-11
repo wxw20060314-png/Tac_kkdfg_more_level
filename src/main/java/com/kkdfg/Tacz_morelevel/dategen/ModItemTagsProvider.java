@@ -27,6 +27,12 @@ public class ModItemTagsProvider extends ItemTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
+        copy(net.minecraft.tags.BlockTags.IRON_ORES, ItemTags.IRON_ORES);
+        copy(net.minecraftforge.common.Tags.Blocks.ORES_IRON, net.minecraftforge.common.Tags.Items.ORES_IRON);
+        tag(net.minecraftforge.common.Tags.Items.RAW_MATERIALS_IRON).add(ModItems.RAW_RADIATION_IRON.get());
+        tag(net.minecraftforge.common.Tags.Items.INGOTS_IRON).add(ModItems.RADIATION_IRON_INGOT.get());
+        copy(net.minecraftforge.common.Tags.Blocks.STORAGE_BLOCKS_IRON, net.minecraftforge.common.Tags.Items.STORAGE_BLOCKS_IRON);
+        ModItems.RADIATION_IRON_ARMOR_ITEMS.forEach(item -> tag(ItemTags.TRIMMABLE_ARMOR).add(item.get()));
         copy(net.minecraft.tags.BlockTags.LOGS, ItemTags.LOGS);
         copy(net.minecraft.tags.BlockTags.LOGS_THAT_BURN, ItemTags.LOGS_THAT_BURN);
         copy(net.minecraft.tags.BlockTags.PLANKS, ItemTags.PLANKS);

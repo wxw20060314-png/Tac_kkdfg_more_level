@@ -11,7 +11,7 @@
       }
     },
     "trunk_placer": {
-      "type": "minecraft:mega_jungle_trunk_placer",
+      "type": "minecraft:dark_oak_trunk_placer",
       "base_height": 26,
       "height_rand_a": 8,
       "height_rand_b": 6

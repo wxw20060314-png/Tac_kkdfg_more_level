@@ -47,6 +47,9 @@ public class MobGunRangedFireGoal<T extends Mob & RangedAttackMob> extends Goal
 
     private int attackTime;
     private int seeTime;
+    /** Goal 私有的步进历史；每轮启动、停止或换目标时从实际朝向重新开始。 */
+    private final MobGunPlayerLikeAimHelper.SteppedAimState aimState =
+            new MobGunPlayerLikeAimHelper.SteppedAimState();
 
     public MobGunRangedFireGoal(
             T mob,
@@ -191,6 +194,7 @@ public class MobGunRangedFireGoal<T extends Mob & RangedAttackMob> extends Goal
 
     @Override
     public void start() {
+        this.aimState.reset();
         this.mob.setAggressive(true);
         this.attackTime = this.attackIntervalMin / 2;
         this.seeTime = 0;
@@ -203,6 +207,7 @@ public class MobGunRangedFireGoal<T extends Mob & RangedAttackMob> extends Goal
 
     @Override
     public void stop() {
+        this.aimState.reset();
         this.seeTime = 0;
         this.attackTime = 0;
         this.mob.setAggressive(false);
@@ -215,6 +220,7 @@ public class MobGunRangedFireGoal<T extends Mob & RangedAttackMob> extends Goal
     public void tick() {
         LivingEntity target = this.mob.getTarget();
         if (target == null) {
+            this.aimState.reset();
             return;
         }
         this.mob.setSprinting(false);
@@ -231,7 +237,7 @@ public class MobGunRangedFireGoal<T extends Mob & RangedAttackMob> extends Goal
         } else {
             this.seeTime = Math.max(this.seeTime - this.seeTimeTune.decayPerMissTick(), 0);
         }
-        MobGunPlayerLikeAimHelper.applyPlayerLikeView(this.mob, target);
+        MobGunPlayerLikeAimHelper.applySteppedPlayerLikeView(this.mob, target, this.aimState);
         if (this.mob.level().isClientSide()) {
             return;
         }

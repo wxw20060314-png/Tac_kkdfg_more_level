@@ -1,5 +1,9 @@
 {
   "values": [
-    "#tacz_morelevel:tacz_armor"
+    "#tacz_morelevel:tacz_armor",
+    "tacz_morelevel:radiation_iron_helmet",
+    "tacz_morelevel:radiation_iron_chestplate",
+    "tacz_morelevel:radiation_iron_leggings",
+    "tacz_morelevel:radiation_iron_boots"
   ]
 }

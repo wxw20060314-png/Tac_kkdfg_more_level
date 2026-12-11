@@ -2,6 +2,7 @@ package com.kkdfg.Tacz_morelevel.armor.plugin;
 
 import com.kkdfg.Tacz_morelevel.effect.ModMobEffects;
 import com.kkdfg.Tacz_morelevel.item.custom.BulletproofArmor;
+import com.kkdfg.Tacz_morelevel.item.custom.RadiationIronArmorItem;
 import com.kkdfg.Tacz_morelevel.item.custom.RadiationSeventhBulletproofArmorItem;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
@@ -40,13 +41,15 @@ public class RadiationResistArmorPlateItem extends ArmorPluginItem {
     }
 
     /**
-     * 最终抗性 = 抗板 + 辐抗七级每件 0.8 + 综合免疫（amplifier+1，无则 0）。
+     * 最终抗性 = 抗板 + 辐抗七级每件 1 + 辐射铁甲每件 0.5 + 综合免疫（amplifier+1，无则 0）。
      */
     public static float totalResistance(LivingEntity entity) {
         float sum =
                 sumResistance(entity)
                         + RadiationSeventhBulletproofArmorItem.countEquippedPieces(entity)
-                                * RadiationSeventhBulletproofArmorItem.RADIATION_RESISTANCE_PER_PIECE;
+                                * RadiationSeventhBulletproofArmorItem.RADIATION_RESISTANCE_PER_PIECE
+                        + RadiationIronArmorItem.countEquippedPieces(entity)
+                                * RadiationIronArmorItem.RADIATION_RESISTANCE_PER_PIECE;
         MobEffectInstance immunity = entity.getEffect(ModMobEffects.COMPREHENSIVE_IMMUNITY.get());
         if (immunity != null) {
             sum += Math.max(1, immunity.getAmplifier() + 1);

@@ -32,11 +32,19 @@
   "features": [
     [],
     [],
+    [
+      "tacz_morelevel:radiation_dead_forest_crater_large",
+      "tacz_morelevel:radiation_dead_forest_crater_medium",
+      "tacz_morelevel:radiation_dead_forest_crater_small"
+    ],
     [],
     [],
     [],
-    [],
-    [],
+    [
+      "tacz_morelevel:radiation_iron_ore_upper",
+      "tacz_morelevel:radiation_iron_ore_middle",
+      "tacz_morelevel:radiation_iron_ore_small"
+    ],
     [],
     [],
     [

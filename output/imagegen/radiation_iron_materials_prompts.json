@@ -1,0 +1,41 @@
+{
+  "tool": "built-in image_gen",
+  "final_paths": [
+    "src/main/resources/assets/tacz_morelevel/textures/item/radiation_iron_ingot.png",
+    "src/main/resources/assets/tacz_morelevel/textures/block/radiation_iron_block.png"
+  ],
+  "prompts": [
+    {
+      "id": "radiation_iron_ingot",
+      "prompt": "Create ONE standalone Minecraft inventory IRON INGOT sprite, real transparent alpha background, strict 16x16 logical-pixel grid enlarged nearest-neighbor with crisp square pixels. Match the familiar vanilla iron ingot silhouette: a short wide silver-gray trapezoidal metal bar viewed slightly from above, pale gray upper face, medium gray beveled front edge, dark gray outline; centered, about 13 logical pixels wide and 8 high, with transparent margin. Add just a few muted dark olive/green contamination speckles and short green streaks on the top face and one side, 10 to 15 percent of the surface. Supporting image is raw irradiated iron palette reference only, not an edit target. This is refined metal: keep 85 to 90 percent clean silver/gray iron, no brown ore stone, no gold/yellow metal, no gemstones. Flat vanilla pixel art, no fine detail below one logical pixel, no antialiasing, no smooth gradients, no glow, no neon, no background, no shadow, no text."
+    },
+    {
+      "id": "radiation_iron_block",
+      "prompt": "Create ONE opaque full-bleed square Minecraft IRON BLOCK face texture tile on a strict 16x16 logical-pixel grid enlarged nearest-neighbor. Familiar vanilla iron block appearance: pale silver-gray iron panel, thin darker gray perimeter seams, a subtle inset square metal plate, restrained blocky gray scuffs. Add a few irregular muted dark olive-green contamination spots and short green streaks on the plate, about 10 to 15 percent of the face, mainly near seams; most of the block remains unmistakable silver iron. Supporting image is raw irradiated iron contamination-color reference only, not an edit target. Exact square tile, seamless edges, flat matte game albedo, no perspective or 3D cube, no riveted steel dungeon panel, no rust-brown ore, no gold or yellow tint, no glow or neon, no text, no border outside texture, no gradients or antialiasing, no transparency."
+    }
+  ],
+  "source_images": [
+    "exec-9fd574fe-9aaa-4536-9317-6b2fbbd80d97.png",
+    "exec-ed31af4a-eb29-4032-bcc3-34a93056b18e.png"
+  ],
+  "postprocessing": "16x16 nearest-neighbor center sampling; ingot cutout alpha; iron block opaque.",
+  "revisions": [
+    {
+      "tool": "built-in image_gen",
+      "prompts": [
+        {
+          "id": "radiation_iron_ingot",
+          "prompt": "Edit this exact Minecraft iron ingot sprite: make it clearly MORE GREEN while retaining the same silhouette, bevels, 16x16 logical-pixel layout, recognizable iron-bar form and transparent background. Tint the silver metal itself a LIGHT DESATURATED GRAY-GREEN (pale sage silver), with pale mint-gray highlights and gray-green shaded edges. Increase distinct muted olive/forest-green contamination spots/streaks to about 25 to 30 percent of metal area, including 2 broad connected marks on the top face and one visible side patch; each spot at least one whole logical pixel. Most of the material still reads as pale metal. Green must be readily visible at actual 16x16 game size. No yellow/gold, no brown/rust, no gemstone look, no leaves, no neon/glow. Flat vanilla Minecraft pixel art on strict 16x16 logical grid enlarged nearest-neighbor, uniform solid square pixels, no details smaller than a logical pixel, no antialiasing or gradients. Preserve REAL transparent alpha outside the ingot; opaque metal interior. Single centered item sprite, no text, frame, scenery or shadow."
+        },
+        {
+          "id": "radiation_iron_block",
+          "prompt": "Edit this exact Minecraft iron block face texture: make it clearly MORE GREEN but preserve its iron-panel layout, inset plate, edge seams, square format and 16x16 logical pixel style. Shift the silver base metal to LIGHT DESATURATED GRAY-GREEN / pale sage silver, with pale mint-gray highlights and slightly darker cool gray-green seams. Increase olive/forest-green pollution patches and short streaks to about 25 to 30 percent of the face, distributed both near edges and across part of the center: 3 to 5 irregular connected patches at least 2 logical pixels across so they remain clearly visible at actual 16x16 size. Keep the underlying manufactured metal panel recognizable; this is green-stained iron, not green moss-covered stone, not bricks or emerald. No yellow/gold tint, no brown rust, no plants, no glow/neon. Strict 16x16 logical pixel grid enlarged nearest-neighbor, uniform crisp square pixels, opaque full-bleed seamless square tile, flat game albedo, no antialiasing or smooth gradients, no 3D cube, text or border."
+        }
+      ],
+      "source_images": {
+        "radiation_iron_ingot": "exec-df4b96de-cb9c-4f1e-a98c-c7524ded9b98.png",
+        "radiation_iron_block": "exec-3759cca1-75d3-4a84-b841-231d1c860f81.png"
+      }
+    }
+  ]
+}

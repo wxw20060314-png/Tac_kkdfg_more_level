@@ -1,0 +1,35 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_raw_radiation_iron": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "tacz_morelevel:raw_radiation_iron"
+            ]
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "tacz_morelevel:iron_ingot_from_blasting_raw_radiation_iron"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_raw_radiation_iron",
+      "has_the_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "tacz_morelevel:iron_ingot_from_blasting_raw_radiation_iron"
+    ]
+  },
+  "sends_telemetry_event": false
+}

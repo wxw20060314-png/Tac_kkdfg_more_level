@@ -117,6 +117,18 @@ public final class ModBlocks {
                                             .strength(500.0F, 10.0F)
                                             .requiresCorrectToolForDrops()));
 
+    /** 固定 4×5 战争门框：生存不可挖掘、无掉落、不可被活塞推动。 */
+    public static final RegistryObject<Block> WAR_PORTAL_FRAME = BLOCKS.register("war_portal_frame",
+            () -> new com.kkdfg.Tacz_morelevel.block.custom.WarPortalFrameBlock(
+                    BlockBehaviour.Properties.copy(Blocks.BEDROCK).sound(SoundType.METAL).noLootTable()
+                            .pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)));
+    /** 门面由完整框架生成，不注册 BlockItem；光照只影响明亮程度，不提供彩色照明。 */
+    public static final RegistryObject<Block> WAR_PORTAL = BLOCKS.register("war_portal",
+            () -> new com.kkdfg.Tacz_morelevel.block.custom.WarPortalBlock(
+                    BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).strength(-1.0F, 3600000.0F)
+                            .noCollission().noOcclusion().noLootTable().lightLevel(state -> 11)
+                            .pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)));
+
     // 辐射之地基础建材：沿用原版行为类和对应参数，不添加接触伤害。
     public static final RegistryObject<Block> RADIATION_STONE =
             BLOCKS.register("radiation_stone", () -> new Block(BlockBehaviour.Properties.copy(Blocks.STONE)));
@@ -169,6 +181,28 @@ public final class ModBlocks {
     public static final RegistryObject<Block> RADIATION_CHISELED_STONE_BRICKS =
             BLOCKS.register("radiation_chiseled_stone_bricks", () -> new Block(BlockBehaviour.Properties.copy(Blocks.CHISELED_STONE_BRICKS)));
 
+    // 黄绿色辐射黏土砖：只复用原版建材行为，和辐射石砖分别注册。
+    public static final RegistryObject<Block> RADIATION_BRICKS =
+            BLOCKS.register("radiation_bricks", () -> new Block(BlockBehaviour.Properties.copy(Blocks.BRICKS)));
+    public static final RegistryObject<Block> RADIATION_BRICK_SLAB =
+            BLOCKS.register("radiation_brick_slab", () -> new SlabBlock(BlockBehaviour.Properties.copy(Blocks.BRICK_SLAB)));
+    public static final RegistryObject<Block> RADIATION_BRICK_STAIRS =
+            BLOCKS.register("radiation_brick_stairs", () -> new StairBlock(() -> RADIATION_BRICKS.get().defaultBlockState(), BlockBehaviour.Properties.copy(Blocks.BRICK_STAIRS)));
+    public static final RegistryObject<Block> RADIATION_BRICK_WALL =
+            BLOCKS.register("radiation_brick_wall", () -> new WallBlock(BlockBehaviour.Properties.copy(Blocks.BRICK_WALL)));
+    public static final RegistryObject<Block> RADIATION_CRACKED_BRICKS =
+            BLOCKS.register("radiation_cracked_bricks", () -> new Block(BlockBehaviour.Properties.copy(Blocks.BRICKS)));
+    public static final RegistryObject<Block> RADIATION_MOSSY_BRICKS =
+            BLOCKS.register("radiation_mossy_bricks", () -> new Block(BlockBehaviour.Properties.copy(Blocks.BRICKS)));
+
+    // 与铁矿相同硬度和工具要求；掉落与矿脉由数据文件管理，不增加接触辐射。
+    public static final RegistryObject<Block> RADIATION_IRON_ORE =
+            BLOCKS.register("radiation_iron_ore", () -> new Block(BlockBehaviour.Properties.copy(Blocks.IRON_ORE)));
+
+    /** 辐射铁锭的九合一存储方块，参数沿用铁块。 */
+    public static final RegistryObject<Block> RADIATION_IRON_BLOCK =
+            BLOCKS.register("radiation_iron_block", () -> new Block(BlockBehaviour.Properties.copy(Blocks.IRON_BLOCK)));
+
     public static final RegistryObject<Block> RADIATION_DIRT =
             BLOCKS.register("radiation_dirt", () -> new com.kkdfg.Tacz_morelevel.block.custom.RadiationDirtBlock(BlockBehaviour.Properties.copy(Blocks.DIRT)));
 
@@ -186,6 +220,8 @@ public final class ModBlocks {
     /** 顺序即方块创造栏的展示顺序；不包含已有功能方块。 */
     public static final java.util.List<RegistryObject<Block>> RADIATION_BLOCKS = java.util.List.of(
             RADIATION_STONE,
+            RADIATION_IRON_ORE,
+            RADIATION_IRON_BLOCK,
             RADIATION_STONE_SLAB,
             RADIATION_STONE_STAIRS,
             RADIATION_STONE_BUTTON,
@@ -202,6 +238,12 @@ public final class ModBlocks {
             RADIATION_STONE_BRICK_WALL,
             RADIATION_CRACKED_STONE_BRICKS,
             RADIATION_CHISELED_STONE_BRICKS,
+            RADIATION_BRICKS,
+            RADIATION_BRICK_SLAB,
+            RADIATION_BRICK_STAIRS,
+            RADIATION_BRICK_WALL,
+            RADIATION_CRACKED_BRICKS,
+            RADIATION_MOSSY_BRICKS,
             RADIATION_DIRT,
             RADIATION_GRASS_BLOCK,
             RADIATION_SAND,

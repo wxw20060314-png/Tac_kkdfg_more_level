@@ -18,7 +18,10 @@ import net.minecraft.world.entity.monster.RangedAttackMob;
  * <p>现行士兵/护航已改用 {@link MobGunRangedPassthroughAttackGoal}；难民用
  * {@link MobGunRangedAttackByRefugeePassthroughGoal}。本类及 {@link MobGunRangedAttackByRefugeeGoal}
  * 不再挂实体，保留作原版 Sensing 非穿透基线与回归对照，勿删。
+ *
+ * @deprecated 自 1.5.0 起过时。走位用 {@link MobGunRangedPassthroughAttackGoal}，射击用 {@link MobGunRangedFireGoal}。
  */
+@Deprecated(since = "1.5.0")
 public class MobGunRangedAttackGoal<T extends Mob & RangedAttackMob> extends Goal implements MobGunSoldierRangedGoal {
     /** 横移：{@code distSqr > attackRadiusSqr * 此值} 视为外圈，强制前压（与 {@link #attackRadiusSqr} 同度量）。 */
     private static final float STRAFE_OUTER_RING_ATTACK_RADIUS_SQ_FRACTION = 0.5F;

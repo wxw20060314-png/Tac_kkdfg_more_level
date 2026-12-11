@@ -306,6 +306,32 @@ public final class ModItems {
                     "black_market_contact",
                     () -> new BlackMarketContactBlockItem(new Item.Properties()));
 
+    public static final RegistryObject<Item> WAR_PORTAL_FRAME = ITEMS.register("war_portal_frame",
+            () -> new BlockItem(ModBlocks.WAR_PORTAL_FRAME.get(), new Item.Properties()));
+    /** 可重复使用的普通物品；校验和传送由战争门方块处理，不接 Boss 掉落。 */
+    public static final RegistryObject<Item> WAR_DIMENSION_TELEPORT_VOUCHER = ITEMS.register("war_dimension_teleport_voucher",
+            () -> new Item(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
+
+    /** 粗辐射铁：普通材料物品，烧炼/高炉均产出独立的辐射铁锭。 */
+    public static final RegistryObject<Item> RAW_RADIATION_IRON =
+            ITEMS.register("raw_radiation_iron", () -> new Item(new Item.Properties()));
+
+    public static final RegistryObject<Item> RADIATION_IRON_INGOT =
+            ITEMS.register("radiation_iron_ingot", () -> new Item(new Item.Properties()));
+
+    // 铁甲等值材质只指定独立的绿斑贴图；属性、耐久、附魔能力、修理材料仍与原版铁甲一致。
+    // 普通 ArmorItem 不进入 GeckoLib / BulletproofArmor 的注册和技能体系。
+    public static final RegistryObject<Item> RADIATION_IRON_HELMET =
+            ITEMS.register("radiation_iron_helmet", () -> new RadiationIronArmorItem(ArmorItem.Type.HELMET, new Item.Properties()));
+    public static final RegistryObject<Item> RADIATION_IRON_CHESTPLATE =
+            ITEMS.register("radiation_iron_chestplate", () -> new RadiationIronArmorItem(ArmorItem.Type.CHESTPLATE, new Item.Properties()));
+    public static final RegistryObject<Item> RADIATION_IRON_LEGGINGS =
+            ITEMS.register("radiation_iron_leggings", () -> new RadiationIronArmorItem(ArmorItem.Type.LEGGINGS, new Item.Properties()));
+    public static final RegistryObject<Item> RADIATION_IRON_BOOTS =
+            ITEMS.register("radiation_iron_boots", () -> new RadiationIronArmorItem(ArmorItem.Type.BOOTS, new Item.Properties()));
+    public static final List<RegistryObject<Item>> RADIATION_IRON_ARMOR_ITEMS = List.of(
+            RADIATION_IRON_HELMET, RADIATION_IRON_CHESTPLATE, RADIATION_IRON_LEGGINGS, RADIATION_IRON_BOOTS);
+
     /** 每个辐射方块使用普通 BlockItem，注册名与方块一致。 */
     public static final java.util.List<RegistryObject<Item>> RADIATION_BLOCK_ITEMS =
             ModBlocks.RADIATION_BLOCKS.stream()
@@ -360,15 +386,15 @@ public final class ModItems {
     /** 枪械升级凭证：improved 绿 / refined 蓝 / perfect 紫 / excellent 红 */
     public static final RegistryObject<Item> IMPROVED_GUN_UPGRADE_VOUCHER =
             ITEMS.register(
-                    "improved_gun_upgrade_voucher", () -> new Item(new Item.Properties()));
+                    "improved_gun_upgrade_voucher", () -> new Item(new Item.Properties().rarity(Rarity.COMMON)));
     public static final RegistryObject<Item> REFINED_GUN_UPGRADE_VOUCHER =
             ITEMS.register(
-                    "refined_gun_upgrade_voucher", () -> new Item(new Item.Properties()));
+                    "refined_gun_upgrade_voucher", () -> new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
     public static final RegistryObject<Item> PERFECT_GUN_UPGRADE_VOUCHER =
-            ITEMS.register("perfect_gun_upgrade_voucher", () -> new Item(new Item.Properties()));
+            ITEMS.register("perfect_gun_upgrade_voucher", () -> new Item(new Item.Properties().rarity(Rarity.RARE)));
     public static final RegistryObject<Item> EXCELLENT_GUN_UPGRADE_VOUCHER =
             ITEMS.register(
-                    "excellent_gun_upgrade_voucher", () -> new Item(new Item.Properties()));
+                    "excellent_gun_upgrade_voucher", () -> new Item(new Item.Properties().rarity(Rarity.EPIC)));
 
     public static final List<RegistryObject<Item>> ALL_GUN_UPGRADE_VOUCHERS =
             List.of(
@@ -380,16 +406,16 @@ public final class ModItems {
     /** 黑色通用货币（八进制位）：1 位→2 位→3 位→4 位，8 张低一级合成 1 张高一级。 */
     public static final RegistryObject<Item> BLACK_UNIVERSAL_CURRENCY_DIGIT_1 =
             ITEMS.register(
-                    "black_universal_currency_digit_1", () -> new Item(new Item.Properties()));
+                    "black_universal_currency_digit_1", () -> new Item(new Item.Properties().rarity(Rarity.COMMON)));
     public static final RegistryObject<Item> BLACK_UNIVERSAL_CURRENCY_DIGIT_2 =
             ITEMS.register(
-                    "black_universal_currency_digit_2", () -> new Item(new Item.Properties()));
+                    "black_universal_currency_digit_2", () -> new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
     public static final RegistryObject<Item> BLACK_UNIVERSAL_CURRENCY_DIGIT_3 =
             ITEMS.register(
-                    "black_universal_currency_digit_3", () -> new Item(new Item.Properties()));
+                    "black_universal_currency_digit_3", () -> new Item(new Item.Properties().rarity(Rarity.RARE)));
     public static final RegistryObject<Item> BLACK_UNIVERSAL_CURRENCY_DIGIT_4 =
             ITEMS.register(
-                    "black_universal_currency_digit_4", () -> new Item(new Item.Properties()));
+                    "black_universal_currency_digit_4", () -> new Item(new Item.Properties().rarity(Rarity.EPIC)));
 
     public static final List<RegistryObject<Item>> ALL_BLACK_UNIVERSAL_CURRENCIES =
             List.of(
@@ -400,11 +426,11 @@ public final class ModItems {
 
     /** 六级钢锭（创造栏展示名见语言文件 §5 紫色） */
     public static final RegistryObject<Item> SIXTH_STEEL_INGOT =
-            ITEMS.register("sixth_steel_ingot", () -> new Item(new Item.Properties()));
+            ITEMS.register("sixth_steel_ingot", () -> new Item(new Item.Properties().rarity(Rarity.RARE)));
 
     /** 七级钢锭（创造栏展示名见语言文件 §c 红色） */
     public static final RegistryObject<Item> SEVENTH_STEEL_INGOT =
-            ITEMS.register("seventh_steel_ingot", () -> new Item(new Item.Properties()));
+            ITEMS.register("seventh_steel_ingot", () -> new Item(new Item.Properties().rarity(Rarity.EPIC)));
 
     /** 防爆钢锭 */
     public static final RegistryObject<Item> EXPLOSION_PROOF_STEEL_INGOT =
@@ -416,19 +442,19 @@ public final class ModItems {
                     "carbon_fiber_armor_plate_junior",
                     () ->
                             new CarbonFiberArmorPlateItem(
-                                    new Item.Properties().stacksTo(16), 0.1f, 0.032f, 0.1f));
+                                    new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON), 0.1f, 0.032f, 0.1f));
     public static final RegistryObject<Item> CARBON_FIBER_ARMOR_PLATE_MEDIUM =
             ITEMS.register(
                     "carbon_fiber_armor_plate_medium",
                     () ->
                             new CarbonFiberArmorPlateItem(
-                                    new Item.Properties().stacksTo(16), 0.175f, 0.056f, 0.175f));
+                                    new Item.Properties().stacksTo(16).rarity(Rarity.RARE), 0.175f, 0.056f, 0.175f));
     public static final RegistryObject<Item> CARBON_FIBER_ARMOR_PLATE_ADVANCED =
             ITEMS.register(
                     "carbon_fiber_armor_plate_advanced",
                     () ->
                             new CarbonFiberArmorPlateItem(
-                                    new Item.Properties().stacksTo(16), 0.25f, 0.08f, 0.25f));
+                                    new Item.Properties().stacksTo(16).rarity(Rarity.EPIC), 0.25f, 0.08f, 0.25f));
 
     /** 防弹钢板（幽匿差）：初 / 中 / 高 */
     public static final RegistryObject<Item> BALLISTIC_STEEL_ARMOR_PLATE_JUNIOR =
@@ -436,77 +462,77 @@ public final class ModItems {
                     "ballistic_steel_armor_plate_junior",
                     () ->
                             new BallisticSteelArmorPlateItem(
-                                    new Item.Properties().stacksTo(16), 0.003f, 0.008f));
+                                    new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON), 0.003f, 0.008f));
     public static final RegistryObject<Item> BALLISTIC_STEEL_ARMOR_PLATE_MEDIUM =
             ITEMS.register(
                     "ballistic_steel_armor_plate_medium",
                     () ->
                             new BallisticSteelArmorPlateItem(
-                                    new Item.Properties().stacksTo(16), 0.00525f, 0.014f));
+                                    new Item.Properties().stacksTo(16).rarity(Rarity.RARE), 0.00525f, 0.014f));
     public static final RegistryObject<Item> BALLISTIC_STEEL_ARMOR_PLATE_ADVANCED =
             ITEMS.register(
                     "ballistic_steel_armor_plate_advanced",
                     () ->
                             new BallisticSteelArmorPlateItem(
-                                    new Item.Properties().stacksTo(16), 0.0075f, 0.02f));
+                                    new Item.Properties().stacksTo(16).rarity(Rarity.EPIC), 0.0075f, 0.02f));
 
     /** 防爆钢板（爆炎轴）：初 / 中 / 高 */
     public static final RegistryObject<Item> BLAST_STEEL_ARMOR_PLATE_JUNIOR =
             ITEMS.register(
                     "blast_steel_armor_plate_junior",
-                    () -> new BlastSteelArmorPlateItem(new Item.Properties().stacksTo(16), 0.08f));
+                    () -> new BlastSteelArmorPlateItem(new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON), 0.08f));
     public static final RegistryObject<Item> BLAST_STEEL_ARMOR_PLATE_MEDIUM =
             ITEMS.register(
                     "blast_steel_armor_plate_medium",
-                    () -> new BlastSteelArmorPlateItem(new Item.Properties().stacksTo(16), 0.14f));
+                    () -> new BlastSteelArmorPlateItem(new Item.Properties().stacksTo(16).rarity(Rarity.RARE), 0.14f));
     public static final RegistryObject<Item> BLAST_STEEL_ARMOR_PLATE_ADVANCED =
             ITEMS.register(
                     "blast_steel_armor_plate_advanced",
-                    () -> new BlastSteelArmorPlateItem(new Item.Properties().stacksTo(16), 0.20f));
+                    () -> new BlastSteelArmorPlateItem(new Item.Properties().stacksTo(16).rarity(Rarity.EPIC), 0.20f));
 
-    /** 辐射抗板：初 / 中 / 高（抗性 0.32 / 0.56 / 0.80） */
+    /** 辐射抗板：初 / 中 / 高（抗性 0.5 / 0.75 / 1）。 */
     public static final RegistryObject<Item> RADIATION_RESIST_ARMOR_PLATE_JUNIOR =
             ITEMS.register(
                     "radiation_resist_armor_plate_junior",
                     () ->
                             new RadiationResistArmorPlateItem(
-                                    new Item.Properties().stacksTo(16), 0.32f));
+                                    new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON), 0.5f));
     public static final RegistryObject<Item> RADIATION_RESIST_ARMOR_PLATE_MEDIUM =
             ITEMS.register(
                     "radiation_resist_armor_plate_medium",
                     () ->
                             new RadiationResistArmorPlateItem(
-                                    new Item.Properties().stacksTo(16), 0.56f));
+                                    new Item.Properties().stacksTo(16).rarity(Rarity.RARE), 0.75f));
     public static final RegistryObject<Item> RADIATION_RESIST_ARMOR_PLATE_ADVANCED =
             ITEMS.register(
                     "radiation_resist_armor_plate_advanced",
                     () ->
                             new RadiationResistArmorPlateItem(
-                                    new Item.Properties().stacksTo(16), 0.80f));
+                                    new Item.Properties().stacksTo(16).rarity(Rarity.EPIC), 1.0f));
 
     /** 防闪光护目镜（仅头盔）：初 / 中 / 高 每 10 tick 削减 20 / 40 / 60 tick */
     public static final RegistryObject<Item> FLASH_RESIST_GOGGLES_JUNIOR =
             ITEMS.register(
                     "flash_resist_goggles_junior",
-                    () -> new FlashResistGogglesItem(new Item.Properties().stacksTo(16), 20));
+                    () -> new FlashResistGogglesItem(new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON), 20));
     public static final RegistryObject<Item> FLASH_RESIST_GOGGLES_MEDIUM =
             ITEMS.register(
                     "flash_resist_goggles_medium",
-                    () -> new FlashResistGogglesItem(new Item.Properties().stacksTo(16), 40));
+                    () -> new FlashResistGogglesItem(new Item.Properties().stacksTo(16).rarity(Rarity.RARE), 40));
     public static final RegistryObject<Item> FLASH_RESIST_GOGGLES_ADVANCED =
             ITEMS.register(
                     "flash_resist_goggles_advanced",
-                    () -> new FlashResistGogglesItem(new Item.Properties().stacksTo(16), 60));
+                    () -> new FlashResistGogglesItem(new Item.Properties().stacksTo(16).rarity(Rarity.EPIC), 60));
 
     public static final RegistryObject<Item> PUNISHER_SHOULDER_CANNON_PLUGIN =
             ITEMS.register(
                     "punisher_shoulder_cannon_plugin",
-                    () -> new PunisherShoulderCannonPluginItem(new Item.Properties().stacksTo(1)));
+                    () -> new PunisherShoulderCannonPluginItem(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
 
     public static final RegistryObject<Item> GATLING_SHOULDER_CANNON_PLUGIN =
             ITEMS.register(
                     "gatling_shoulder_cannon_plugin",
-                    () -> new GatlingShoulderCannonPluginItem(new Item.Properties().stacksTo(1)));
+                    () -> new GatlingShoulderCannonPluginItem(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
 
     public static final List<RegistryObject<Item>> ALL_ARMOR_PLATE_ITEMS =
             List.of(
@@ -755,131 +781,131 @@ public final class ModItems {
     public static final RegistryObject<Item> SEVENTH_BLAST_BULLETPROOF_HELMET =
             ITEMS.register(
                     "seventh_blast_bulletproof_helmet",
-                    () -> new BlastSeventhBulletproofArmorItem(ArmorItem.Type.HELMET, new Item.Properties()));
+                    () -> new BlastSeventhBulletproofArmorItem(ArmorItem.Type.HELMET, new Item.Properties().rarity(Rarity.EPIC)));
     public static final RegistryObject<Item> SEVENTH_BLAST_BULLETPROOF_CHESTPLATE =
             ITEMS.register(
                     "seventh_blast_bulletproof_chestplate",
-                    () -> new BlastSeventhBulletproofArmorItem(ArmorItem.Type.CHESTPLATE, new Item.Properties()));
+                    () -> new BlastSeventhBulletproofArmorItem(ArmorItem.Type.CHESTPLATE, new Item.Properties().rarity(Rarity.EPIC)));
     public static final RegistryObject<Item> SEVENTH_BLAST_BULLETPROOF_LEGGINGS =
             ITEMS.register(
                     "seventh_blast_bulletproof_leggings",
-                    () -> new BlastSeventhBulletproofArmorItem(ArmorItem.Type.LEGGINGS, new Item.Properties()));
+                    () -> new BlastSeventhBulletproofArmorItem(ArmorItem.Type.LEGGINGS, new Item.Properties().rarity(Rarity.EPIC)));
     public static final RegistryObject<Item> SEVENTH_BLAST_BULLETPROOF_BOOTS =
             ITEMS.register(
                     "seventh_blast_bulletproof_boots",
-                    () -> new BlastSeventhBulletproofArmorItem(ArmorItem.Type.BOOTS, new Item.Properties()));
+                    () -> new BlastSeventhBulletproofArmorItem(ArmorItem.Type.BOOTS, new Item.Properties().rarity(Rarity.EPIC)));
 
     /** 冲击波套：数值同七级防弹；Gecko {@code geo/armor/shockwave_bulletproof.geo.json}。 */
     public static final RegistryObject<Item> SHOCKWAVE_BULLETPROOF_HELMET =
             ITEMS.register(
                     "shockwave_bulletproof_helmet",
-                    () -> new ShockwaveBulletproofArmorItem(ArmorItem.Type.HELMET, new Item.Properties()));
+                    () -> new ShockwaveBulletproofArmorItem(ArmorItem.Type.HELMET, new Item.Properties().rarity(Rarity.EPIC)));
     public static final RegistryObject<Item> SHOCKWAVE_BULLETPROOF_CHESTPLATE =
             ITEMS.register(
                     "shockwave_bulletproof_chestplate",
-                    () -> new ShockwaveBulletproofArmorItem(ArmorItem.Type.CHESTPLATE, new Item.Properties()));
+                    () -> new ShockwaveBulletproofArmorItem(ArmorItem.Type.CHESTPLATE, new Item.Properties().rarity(Rarity.EPIC)));
     public static final RegistryObject<Item> SHOCKWAVE_BULLETPROOF_LEGGINGS =
             ITEMS.register(
                     "shockwave_bulletproof_leggings",
-                    () -> new ShockwaveBulletproofArmorItem(ArmorItem.Type.LEGGINGS, new Item.Properties()));
+                    () -> new ShockwaveBulletproofArmorItem(ArmorItem.Type.LEGGINGS, new Item.Properties().rarity(Rarity.EPIC)));
     public static final RegistryObject<Item> SHOCKWAVE_BULLETPROOF_BOOTS =
             ITEMS.register(
                     "shockwave_bulletproof_boots",
-                    () -> new ShockwaveBulletproofArmorItem(ArmorItem.Type.BOOTS, new Item.Properties()));
+                    () -> new ShockwaveBulletproofArmorItem(ArmorItem.Type.BOOTS, new Item.Properties().rarity(Rarity.EPIC)));
 
     /** 爆炎七级套：数值同七级防弹，额外防爆伤减免（见 {@link com.kkdfg.Tacz_morelevel.event.ExplosionArmorEvents}）。 */
     public static final RegistryObject<Item> SEVENTH_BLAZEFLAME_BULLETPROOF_HELMET =
             ITEMS.register(
                     "seventh_blazeflame_bulletproof_helmet",
-                    () -> new BlazeflameSeventhBulletproofArmorItem(ArmorItem.Type.HELMET, new Item.Properties()));
+                    () -> new BlazeflameSeventhBulletproofArmorItem(ArmorItem.Type.HELMET, new Item.Properties().rarity(Rarity.EPIC)));
     public static final RegistryObject<Item> SEVENTH_BLAZEFLAME_BULLETPROOF_CHESTPLATE =
             ITEMS.register(
                     "seventh_blazeflame_bulletproof_chestplate",
-                    () -> new BlazeflameSeventhBulletproofArmorItem(ArmorItem.Type.CHESTPLATE, new Item.Properties()));
+                    () -> new BlazeflameSeventhBulletproofArmorItem(ArmorItem.Type.CHESTPLATE, new Item.Properties().rarity(Rarity.EPIC)));
     public static final RegistryObject<Item> SEVENTH_BLAZEFLAME_BULLETPROOF_LEGGINGS =
             ITEMS.register(
                     "seventh_blazeflame_bulletproof_leggings",
-                    () -> new BlazeflameSeventhBulletproofArmorItem(ArmorItem.Type.LEGGINGS, new Item.Properties()));
+                    () -> new BlazeflameSeventhBulletproofArmorItem(ArmorItem.Type.LEGGINGS, new Item.Properties().rarity(Rarity.EPIC)));
     public static final RegistryObject<Item> SEVENTH_BLAZEFLAME_BULLETPROOF_BOOTS =
             ITEMS.register(
                     "seventh_blazeflame_bulletproof_boots",
-                    () -> new BlazeflameSeventhBulletproofArmorItem(ArmorItem.Type.BOOTS, new Item.Properties()));
+                    () -> new BlazeflameSeventhBulletproofArmorItem(ArmorItem.Type.BOOTS, new Item.Properties().rarity(Rarity.EPIC)));
 
     /** 深渊七级套：数值同七级防弹；移速与跳跃见 {@link com.kkdfg.Tacz_morelevel.event.AbyssSeventhArmorAttributeEvents}（无合成配方）。 */
     public static final RegistryObject<Item> SEVENTH_ABYSS_BULLETPROOF_HELMET =
             ITEMS.register(
                     "seventh_abyss_bulletproof_helmet",
-                    () -> new AbyssSeventhBulletproofArmorItem(ArmorItem.Type.HELMET, new Item.Properties()));
+                    () -> new AbyssSeventhBulletproofArmorItem(ArmorItem.Type.HELMET, new Item.Properties().rarity(Rarity.EPIC)));
     public static final RegistryObject<Item> SEVENTH_ABYSS_BULLETPROOF_CHESTPLATE =
             ITEMS.register(
                     "seventh_abyss_bulletproof_chestplate",
-                    () -> new AbyssSeventhBulletproofArmorItem(ArmorItem.Type.CHESTPLATE, new Item.Properties()));
+                    () -> new AbyssSeventhBulletproofArmorItem(ArmorItem.Type.CHESTPLATE, new Item.Properties().rarity(Rarity.EPIC)));
     public static final RegistryObject<Item> SEVENTH_ABYSS_BULLETPROOF_LEGGINGS =
             ITEMS.register(
                     "seventh_abyss_bulletproof_leggings",
-                    () -> new AbyssSeventhBulletproofArmorItem(ArmorItem.Type.LEGGINGS, new Item.Properties()));
+                    () -> new AbyssSeventhBulletproofArmorItem(ArmorItem.Type.LEGGINGS, new Item.Properties().rarity(Rarity.EPIC)));
     public static final RegistryObject<Item> SEVENTH_ABYSS_BULLETPROOF_BOOTS =
             ITEMS.register(
                     "seventh_abyss_bulletproof_boots",
-                    () -> new AbyssSeventhBulletproofArmorItem(ArmorItem.Type.BOOTS, new Item.Properties()));
+                    () -> new AbyssSeventhBulletproofArmorItem(ArmorItem.Type.BOOTS, new Item.Properties().rarity(Rarity.EPIC)));
 
     /** 幽匿七级套：防弹档位 8；Gecko 与七级同模，贴图见 {@link com.kkdfg.Tacz_morelevel.item.client.SculkSeventhBulletproofArmorGeoModel}。 */
     public static final RegistryObject<Item> SEVENTH_SCULK_BULLETPROOF_HELMET =
             ITEMS.register(
                     "seventh_sculk_bulletproof_helmet",
-                    () -> new SculkSeventhBulletproofArmorItem(ArmorItem.Type.HELMET, new Item.Properties()));
+                    () -> new SculkSeventhBulletproofArmorItem(ArmorItem.Type.HELMET, new Item.Properties().rarity(Rarity.EPIC)));
     public static final RegistryObject<Item> SEVENTH_SCULK_BULLETPROOF_CHESTPLATE =
             ITEMS.register(
                     "seventh_sculk_bulletproof_chestplate",
-                    () -> new SculkSeventhBulletproofArmorItem(ArmorItem.Type.CHESTPLATE, new Item.Properties()));
+                    () -> new SculkSeventhBulletproofArmorItem(ArmorItem.Type.CHESTPLATE, new Item.Properties().rarity(Rarity.EPIC)));
     public static final RegistryObject<Item> SEVENTH_SCULK_BULLETPROOF_LEGGINGS =
             ITEMS.register(
                     "seventh_sculk_bulletproof_leggings",
-                    () -> new SculkSeventhBulletproofArmorItem(ArmorItem.Type.LEGGINGS, new Item.Properties()));
+                    () -> new SculkSeventhBulletproofArmorItem(ArmorItem.Type.LEGGINGS, new Item.Properties().rarity(Rarity.EPIC)));
     public static final RegistryObject<Item> SEVENTH_SCULK_BULLETPROOF_BOOTS =
             ITEMS.register(
                     "seventh_sculk_bulletproof_boots",
-                    () -> new SculkSeventhBulletproofArmorItem(ArmorItem.Type.BOOTS, new Item.Properties()));
+                    () -> new SculkSeventhBulletproofArmorItem(ArmorItem.Type.BOOTS, new Item.Properties().rarity(Rarity.EPIC)));
 
     /** 判罚者套：数值同七级；传说技能：限制伤害。见 {@link com.kkdfg.Tacz_morelevel.armor.skill.ArmorPunisherDamageCapHandler}。 */
     public static final RegistryObject<Item> PUNISHER_BULLETPROOF_HELMET =
             ITEMS.register(
                     "punisher_bulletproof_helmet",
-                    () -> new PunisherBulletproofArmorItem(ArmorItem.Type.HELMET, new Item.Properties()));
+                    () -> new PunisherBulletproofArmorItem(ArmorItem.Type.HELMET, new Item.Properties().rarity(Rarity.EPIC)));
     public static final RegistryObject<Item> PUNISHER_BULLETPROOF_CHESTPLATE =
             ITEMS.register(
                     "punisher_bulletproof_chestplate",
-                    () -> new PunisherBulletproofArmorItem(ArmorItem.Type.CHESTPLATE, new Item.Properties()));
+                    () -> new PunisherBulletproofArmorItem(ArmorItem.Type.CHESTPLATE, new Item.Properties().rarity(Rarity.EPIC)));
     public static final RegistryObject<Item> PUNISHER_BULLETPROOF_LEGGINGS =
             ITEMS.register(
                     "punisher_bulletproof_leggings",
-                    () -> new PunisherBulletproofArmorItem(ArmorItem.Type.LEGGINGS, new Item.Properties()));
+                    () -> new PunisherBulletproofArmorItem(ArmorItem.Type.LEGGINGS, new Item.Properties().rarity(Rarity.EPIC)));
     public static final RegistryObject<Item> PUNISHER_BULLETPROOF_BOOTS =
             ITEMS.register(
                     "punisher_bulletproof_boots",
-                    () -> new PunisherBulletproofArmorItem(ArmorItem.Type.BOOTS, new Item.Properties()));
+                    () -> new PunisherBulletproofArmorItem(ArmorItem.Type.BOOTS, new Item.Properties().rarity(Rarity.EPIC)));
 
-    /** 辐抗七级套：数值同七级防弹；每件辐射抗性 0.8，见 {@link com.kkdfg.Tacz_morelevel.event.RadiationResistArmorPlateEvents}。 */
+    /** 辐抗七级套：数值同七级防弹；每件辐射抗性 1，见 {@link com.kkdfg.Tacz_morelevel.event.RadiationResistArmorPlateEvents}。 */
     public static final RegistryObject<Item> SEVENTH_RADIATION_BULLETPROOF_HELMET =
             ITEMS.register(
                     "seventh_radiation_bulletproof_helmet",
-                    () -> new RadiationSeventhBulletproofArmorItem(ArmorItem.Type.HELMET, new Item.Properties()));
+                    () -> new RadiationSeventhBulletproofArmorItem(ArmorItem.Type.HELMET, new Item.Properties().rarity(Rarity.EPIC)));
     public static final RegistryObject<Item> SEVENTH_RADIATION_BULLETPROOF_CHESTPLATE =
             ITEMS.register(
                     "seventh_radiation_bulletproof_chestplate",
                     () ->
                             new RadiationSeventhBulletproofArmorItem(
-                                    ArmorItem.Type.CHESTPLATE, new Item.Properties()));
+                                    ArmorItem.Type.CHESTPLATE, new Item.Properties().rarity(Rarity.EPIC)));
     public static final RegistryObject<Item> SEVENTH_RADIATION_BULLETPROOF_LEGGINGS =
             ITEMS.register(
                     "seventh_radiation_bulletproof_leggings",
                     () ->
                             new RadiationSeventhBulletproofArmorItem(
-                                    ArmorItem.Type.LEGGINGS, new Item.Properties()));
+                                    ArmorItem.Type.LEGGINGS, new Item.Properties().rarity(Rarity.EPIC)));
     public static final RegistryObject<Item> SEVENTH_RADIATION_BULLETPROOF_BOOTS =
             ITEMS.register(
                     "seventh_radiation_bulletproof_boots",
-                    () -> new RadiationSeventhBulletproofArmorItem(ArmorItem.Type.BOOTS, new Item.Properties()));
+                    () -> new RadiationSeventhBulletproofArmorItem(ArmorItem.Type.BOOTS, new Item.Properties().rarity(Rarity.EPIC)));
 
     /** 动力机甲防弹套：档位 7；Gecko 见 {@link com.kkdfg.Tacz_morelevel.item.client.PowerMechBulletproofArmorGeoModel}。 */
     public static final RegistryObject<Item> POWER_MECH_BULLETPROOF_HELMET =
@@ -888,7 +914,7 @@ public final class ModItems {
                     () ->
                             new PowerMechBulletproofArmorItem(
                                     ArmorItem.Type.HELMET,
-                                    new Item.Properties(),
+                                    new Item.Properties().rarity(Rarity.EPIC),
                                     PowerMechBulletproofArmorItem.Kind.POWER_MECH));
     public static final RegistryObject<Item> POWER_MECH_BULLETPROOF_CHESTPLATE =
             ITEMS.register(
@@ -896,7 +922,7 @@ public final class ModItems {
                     () ->
                             new PowerMechBulletproofArmorItem(
                                     ArmorItem.Type.CHESTPLATE,
-                                    new Item.Properties(),
+                                    new Item.Properties().rarity(Rarity.EPIC),
                                     PowerMechBulletproofArmorItem.Kind.POWER_MECH));
     public static final RegistryObject<Item> POWER_MECH_BULLETPROOF_LEGGINGS =
             ITEMS.register(
@@ -904,7 +930,7 @@ public final class ModItems {
                     () ->
                             new PowerMechBulletproofArmorItem(
                                     ArmorItem.Type.LEGGINGS,
-                                    new Item.Properties(),
+                                    new Item.Properties().rarity(Rarity.EPIC),
                                     PowerMechBulletproofArmorItem.Kind.POWER_MECH));
     public static final RegistryObject<Item> POWER_MECH_BULLETPROOF_BOOTS =
             ITEMS.register(
@@ -912,7 +938,7 @@ public final class ModItems {
                     () ->
                             new PowerMechBulletproofArmorItem(
                                     ArmorItem.Type.BOOTS,
-                                    new Item.Properties(),
+                                    new Item.Properties().rarity(Rarity.EPIC),
                                     PowerMechBulletproofArmorItem.Kind.POWER_MECH));
 
     /** 黑色动力机甲防弹套：与动力机甲同一类，{@link PowerMechBulletproofArmorItem.Kind#BLACK}。 */
@@ -922,7 +948,7 @@ public final class ModItems {
                     () ->
                             new PowerMechBulletproofArmorItem(
                                     ArmorItem.Type.HELMET,
-                                    new Item.Properties(),
+                                    new Item.Properties().rarity(Rarity.EPIC),
                                     PowerMechBulletproofArmorItem.Kind.BLACK));
     public static final RegistryObject<Item> BLACK_POWER_MECH_BULLETPROOF_CHESTPLATE =
             ITEMS.register(
@@ -930,7 +956,7 @@ public final class ModItems {
                     () ->
                             new PowerMechBulletproofArmorItem(
                                     ArmorItem.Type.CHESTPLATE,
-                                    new Item.Properties(),
+                                    new Item.Properties().rarity(Rarity.EPIC),
                                     PowerMechBulletproofArmorItem.Kind.BLACK));
     public static final RegistryObject<Item> BLACK_POWER_MECH_BULLETPROOF_LEGGINGS =
             ITEMS.register(
@@ -938,7 +964,7 @@ public final class ModItems {
                     () ->
                             new PowerMechBulletproofArmorItem(
                                     ArmorItem.Type.LEGGINGS,
-                                    new Item.Properties(),
+                                    new Item.Properties().rarity(Rarity.EPIC),
                                     PowerMechBulletproofArmorItem.Kind.BLACK));
     public static final RegistryObject<Item> BLACK_POWER_MECH_BULLETPROOF_BOOTS =
             ITEMS.register(
@@ -946,7 +972,7 @@ public final class ModItems {
                     () ->
                             new PowerMechBulletproofArmorItem(
                                     ArmorItem.Type.BOOTS,
-                                    new Item.Properties(),
+                                    new Item.Properties().rarity(Rarity.EPIC),
                                     PowerMechBulletproofArmorItem.Kind.BLACK));
 
     /** 神秘商人防弹套：数值同四级甲；穿戴 Gecko 见 {@code geo/armor/mysterious_merchant_bulletproof.geo.json}。 */
@@ -1031,23 +1057,23 @@ public final class ModItems {
     public static final RegistryObject<Item> STEALTH_SEVENTH_HELMET =
             ITEMS.register(
                     "stealth_seventh_helmet",
-                    () -> new StealthSeventhArmorItem(ArmorItem.Type.HELMET, new Item.Properties()));
+                    () -> new StealthSeventhArmorItem(ArmorItem.Type.HELMET, new Item.Properties().rarity(Rarity.EPIC)));
     public static final RegistryObject<Item> STEALTH_SEVENTH_CHESTPLATE =
             ITEMS.register(
                     "stealth_seventh_chestplate",
                     () ->
                             new StealthSeventhArmorItem(
-                                    ArmorItem.Type.CHESTPLATE, new Item.Properties()));
+                                    ArmorItem.Type.CHESTPLATE, new Item.Properties().rarity(Rarity.EPIC)));
     public static final RegistryObject<Item> STEALTH_SEVENTH_LEGGINGS =
             ITEMS.register(
                     "stealth_seventh_leggings",
                     () ->
                             new StealthSeventhArmorItem(
-                                    ArmorItem.Type.LEGGINGS, new Item.Properties()));
+                                    ArmorItem.Type.LEGGINGS, new Item.Properties().rarity(Rarity.EPIC)));
     public static final RegistryObject<Item> STEALTH_SEVENTH_BOOTS =
             ITEMS.register(
                     "stealth_seventh_boots",
-                    () -> new StealthSeventhArmorItem(ArmorItem.Type.BOOTS, new Item.Properties()));
+                    () -> new StealthSeventhArmorItem(ArmorItem.Type.BOOTS, new Item.Properties().rarity(Rarity.EPIC)));
 
     /**
      * 小丑七级防弹头盔：档位 7；Gecko {@code geo/armor/xiaocou_armor.geo.json}。
@@ -1056,25 +1082,25 @@ public final class ModItems {
     public static final RegistryObject<Item> JOKER_SEVENTH_BULLETPROOF_HELMET =
             ITEMS.register(
                     "joker_seventh_bulletproof_helmet",
-                    () -> new JokerSeventhBulletproofHelmetItem(new Item.Properties()));
+                    () -> new JokerSeventhBulletproofHelmetItem(new Item.Properties().rarity(Rarity.EPIC)));
 
     /** 时空防弹套：档位 7；Gecko 见 {@link com.kkdfg.Tacz_morelevel.item.client.SpacetimeBulletproofArmorGeoModel}。 */
     public static final RegistryObject<Item> SPACETIME_BULLETPROOF_HELMET =
             ITEMS.register(
                     "spacetime_bulletproof_helmet",
-                    () -> new SpacetimeBulletproofArmorItem(ArmorItem.Type.HELMET, new Item.Properties()));
+                    () -> new SpacetimeBulletproofArmorItem(ArmorItem.Type.HELMET, new Item.Properties().rarity(Rarity.EPIC)));
     public static final RegistryObject<Item> SPACETIME_BULLETPROOF_CHESTPLATE =
             ITEMS.register(
                     "spacetime_bulletproof_chestplate",
-                    () -> new SpacetimeBulletproofArmorItem(ArmorItem.Type.CHESTPLATE, new Item.Properties()));
+                    () -> new SpacetimeBulletproofArmorItem(ArmorItem.Type.CHESTPLATE, new Item.Properties().rarity(Rarity.EPIC)));
     public static final RegistryObject<Item> SPACETIME_BULLETPROOF_LEGGINGS =
             ITEMS.register(
                     "spacetime_bulletproof_leggings",
-                    () -> new SpacetimeBulletproofArmorItem(ArmorItem.Type.LEGGINGS, new Item.Properties()));
+                    () -> new SpacetimeBulletproofArmorItem(ArmorItem.Type.LEGGINGS, new Item.Properties().rarity(Rarity.EPIC)));
     public static final RegistryObject<Item> SPACETIME_BULLETPROOF_BOOTS =
             ITEMS.register(
                     "spacetime_bulletproof_boots",
-                    () -> new SpacetimeBulletproofArmorItem(ArmorItem.Type.BOOTS, new Item.Properties()));
+                    () -> new SpacetimeBulletproofArmorItem(ArmorItem.Type.BOOTS, new Item.Properties().rarity(Rarity.EPIC)));
 
     /** 时空之石：右键视线/随机闪现；冷却 20s；模型后补。 */
     public static final RegistryObject<Item> SPACETIME_STONE =
@@ -1192,7 +1218,7 @@ public final class ModItems {
                     "hardening_needle_junior",
                     () ->
                             new ChannelMedicineItem(
-                                    new Item.Properties().stacksTo(16),
+                                    new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON),
                                     MedicineSpec.builder()
                                             .useTicks(60)
                                             .heal(HealSpec.none())
@@ -1213,7 +1239,7 @@ public final class ModItems {
                     "hardening_needle_medium",
                     () ->
                             new ChannelMedicineItem(
-                                    new Item.Properties().stacksTo(16),
+                                    new Item.Properties().stacksTo(16).rarity(Rarity.RARE),
                                     MedicineSpec.builder()
                                             .useTicks(60)
                                             .heal(HealSpec.none())
@@ -1234,7 +1260,7 @@ public final class ModItems {
                     "hardening_needle_advanced",
                     () ->
                             new ChannelMedicineItem(
-                                    new Item.Properties().stacksTo(16),
+                                    new Item.Properties().stacksTo(16).rarity(Rarity.EPIC),
                                     MedicineSpec.builder()
                                             .useTicks(60)
                                             .heal(HealSpec.none())
@@ -1255,7 +1281,7 @@ public final class ModItems {
                     "comprehensive_immunity_needle_junior",
                     () ->
                             new ChannelMedicineItem(
-                                    new Item.Properties().stacksTo(16),
+                                    new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON),
                                     MedicineSpec.builder()
                                             .useTicks(60)
                                             .heal(HealSpec.none())
@@ -1276,7 +1302,7 @@ public final class ModItems {
                     "comprehensive_immunity_needle_medium",
                     () ->
                             new ChannelMedicineItem(
-                                    new Item.Properties().stacksTo(16),
+                                    new Item.Properties().stacksTo(16).rarity(Rarity.RARE),
                                     MedicineSpec.builder()
                                             .useTicks(60)
                                             .heal(HealSpec.none())
@@ -1297,7 +1323,7 @@ public final class ModItems {
                     "comprehensive_immunity_needle_advanced",
                     () ->
                             new ChannelMedicineItem(
-                                    new Item.Properties().stacksTo(16),
+                                    new Item.Properties().stacksTo(16).rarity(Rarity.EPIC),
                                     MedicineSpec.builder()
                                             .useTicks(60)
                                             .heal(HealSpec.none())
@@ -1523,6 +1549,12 @@ public final class ModItems {
                     SPACETIME_BULLETPROOF_BOOTS);
 
     private static RegistryObject<Item> registerHorseArmor(String name, int level, int protection) {
+        Item.Properties properties = new Item.Properties();
+        if (level >= 7) {
+            properties.rarity(Rarity.EPIC);
+        } else if (level == 6) {
+            properties.rarity(Rarity.RARE);
+        }
         return ITEMS.register(
                 name,
                 () ->
@@ -1531,13 +1563,24 @@ public final class ModItems {
                                 protection,
                                 ResourceLocation.fromNamespaceAndPath(
                                         Tacz_MoreLevel.MOD_ID, "textures/entity/horse/armor/" + name + ".png"),
-                                new Item.Properties()));
+                                properties));
     }
 
     private static RegistryObject<Item> registerTierArmor(
             String name, BulletproofArmorTier tier, ArmorItem.Type slot) {
         return ITEMS.register(
-                name, () -> new TieredBulletproofGeoArmorItem(tier, slot, new Item.Properties()));
+                name, () -> new TieredBulletproofGeoArmorItem(tier, slot, tierArmorProperties(tier)));
+    }
+
+    /** 五级黄、六级青、七级淡紫。一到四级保持默认白色。 */
+    private static Item.Properties tierArmorProperties(BulletproofArmorTier tier) {
+        Item.Properties properties = new Item.Properties();
+        return switch (tier) {
+            case FIFTH -> properties.rarity(Rarity.UNCOMMON);
+            case SIXTH -> properties.rarity(Rarity.RARE);
+            case SEVENTH -> properties.rarity(Rarity.EPIC);
+            default -> properties;
+        };
     }
 
     public static void register(IEventBus modEventBus) {

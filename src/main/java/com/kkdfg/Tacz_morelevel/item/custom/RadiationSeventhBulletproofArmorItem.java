@@ -29,7 +29,7 @@ import software.bernie.geckolib.util.GeckoLibUtil;
 public class RadiationSeventhBulletproofArmorItem extends BulletproofArmor implements GeoItem {
 
     /** 每件对辐射等级比较的抗性增量。 */
-    public static final float RADIATION_RESISTANCE_PER_PIECE = 0.8f;
+    public static final float RADIATION_RESISTANCE_PER_PIECE = 1.0f;
 
     private static final Style NAME_STYLE =
             Style.EMPTY.withColor(ChatFormatting.YELLOW).withBold(true);

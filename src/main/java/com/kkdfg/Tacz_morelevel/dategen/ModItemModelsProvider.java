@@ -25,6 +25,12 @@ public class ModItemModelsProvider extends ItemModelProvider {
 
     @Override
     protected void registerModels() {
+        basicItem(ModItems.WAR_DIMENSION_TELEPORT_VOUCHER.get());
+        // 战争门框的模型、方块状态与物品模型在 main/resources 手写维护。
+        basicItem(ModItems.RAW_RADIATION_IRON.get());
+        basicItem(ModItems.RADIATION_IRON_INGOT.get());
+        // 图标使用独立绿斑PNG；穿戴仍采用原版模型与UV，由材质名解析两张layer贴图。
+        ModItems.RADIATION_IRON_ARMOR_ITEMS.forEach(item -> basicItem(item.get()));
         ModItems.ALL_SPAWN_EGGS.forEach(
                 ro -> {
                     // 潜伏者 / 毒蝎：自定义 16×16 贴图（src/main/resources/.../textures/item/*_spawn_egg.png）

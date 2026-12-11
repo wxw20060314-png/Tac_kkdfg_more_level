@@ -104,6 +104,8 @@ public abstract class AbstractNeutralGunNpcEntity extends PathfinderMob
                 SoldierAlertness,
                 SoldierThrowableThreatSense,
                 com.kkdfg.Tacz_morelevel.api.GunStrafeSpeedMob,
+                com.kkdfg.Tacz_morelevel.api.RadiationPlateLevelMob,
+                com.kkdfg.Tacz_morelevel.api.RadiationImmune,
                 RidingPathSource,
                 HorseRidingNpc {
 
@@ -363,6 +365,7 @@ public abstract class AbstractNeutralGunNpcEntity extends PathfinderMob
             return;
         }
         this.initializeSpawnEquipment(random);
+        this.installEmptyRadiationPlates();
         this.spawnEquipmentReady = true;
     }
 

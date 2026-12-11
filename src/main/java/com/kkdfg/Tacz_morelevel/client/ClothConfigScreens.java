@@ -146,6 +146,17 @@ public final class ClothConfigScreens {
                         .setTooltip(Component.translatable("config.tacz_morelevel.tooltip.npc_outgoing_damage"))
                         .setSaveConsumer(damageScale::set)
                         .build());
+        ForgeConfigSpec.DoubleValue aimRemaining = Config.aimRemainingFractionSpec();
+        general.addEntry(
+                entries.startDoubleField(
+                                Component.translatable("config.tacz_morelevel.aim_remaining_fraction"),
+                                aimRemaining.get())
+                        .setDefaultValue(aimRemaining.getDefault())
+                        .setMin(0.0D)
+                        .setMax(1.0D)
+                        .setTooltip(Component.translatable("config.tacz_morelevel.tooltip.aim_remaining_fraction"))
+                        .setSaveConsumer(aimRemaining::set)
+                        .build());
         addPlayerDamageScale(general, entries, "soldier", Config.playerDamageToSoldierScaleSpec());
         addPlayerDamageScale(general, entries, "neutral", Config.playerDamageToNeutralNpcScaleSpec());
         addPlayerDamageScale(general, entries, "slime", Config.playerDamageToSlimeScaleSpec());

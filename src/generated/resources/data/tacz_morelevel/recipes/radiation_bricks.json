@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "#D#",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "minecraft:bricks"
+    },
+    "D": {
+      "item": "tacz_morelevel:radiation_dirt"
+    }
+  },
+  "result": {
+    "item": "tacz_morelevel:radiation_bricks",
+    "count": 8
+  },
+  "show_notification": true
+}

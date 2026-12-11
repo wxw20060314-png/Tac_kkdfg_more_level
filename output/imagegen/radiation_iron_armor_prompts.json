@@ -1,0 +1,74 @@
+{
+  "tool": "built-in image_gen",
+  "prompts": [
+    {
+      "id": "radiation_iron_helmet",
+      "prompt": "Recolor the FIRST input image, the exact vanilla Minecraft iron helmet inventory ICON, using the SECOND image only as palette/style reference. Preserve its original silhouette, proportions, pixel placement, bevels, cutouts and original 16x16 logical pixel grid; do NOT redraw the armor shape. Change silver iron to pale sage silver / light desaturated gray-green metal, with mint-gray highlights and darker cool gray-green edges. Add clearly visible irregular olive/forest-green speckles and 1-2 pixel-wide connected contamination marks, around 25 percent of opaque icon area. Match the green-stained iron ingot's color style while retaining the recognizable vanilla helmet shape. Uniform solid square logical pixels enlarged nearest-neighbor. Real transparent alpha outside the original armor silhouette and inside its original holes, all metal opaque. No extra accessories, no model render, no new geometry, no neon/glow, no gold/yellow or brown rust, no text, no border, background, shadow, antialiasing or smooth gradients. Output only the single texture sprite."
+    },
+    {
+      "id": "radiation_iron_chestplate",
+      "prompt": "Recolor the FIRST input image, the exact vanilla Minecraft iron chestplate inventory ICON, using the SECOND image only as palette/style reference. Preserve its original silhouette, proportions, pixel placement, bevels, cutouts and original 16x16 logical pixel grid; do NOT redraw the armor shape. Change silver iron to pale sage silver / light desaturated gray-green metal, with mint-gray highlights and darker cool gray-green edges. Add clearly visible irregular olive/forest-green speckles and 1-2 pixel-wide connected contamination marks, around 25 percent of opaque icon area. Match the green-stained iron ingot's color style while retaining the recognizable vanilla chestplate shape. Uniform solid square logical pixels enlarged nearest-neighbor. Real transparent alpha outside the original armor silhouette and inside its original holes, all metal opaque. No extra accessories, no model render, no new geometry, no neon/glow, no gold/yellow or brown rust, no text, no border, background, shadow, antialiasing or smooth gradients. Output only the single texture sprite."
+    },
+    {
+      "id": "radiation_iron_leggings",
+      "prompt": "Recolor the FIRST input image, the exact vanilla Minecraft iron leggings inventory ICON, using the SECOND image only as palette/style reference. Preserve its original silhouette, proportions, pixel placement, bevels, cutouts and original 16x16 logical pixel grid; do NOT redraw the armor shape. Change silver iron to pale sage silver / light desaturated gray-green metal, with mint-gray highlights and darker cool gray-green edges. Add clearly visible irregular olive/forest-green speckles and 1-2 pixel-wide connected contamination marks, around 25 percent of opaque icon area. Match the green-stained iron ingot's color style while retaining the recognizable vanilla leggings shape. Uniform solid square logical pixels enlarged nearest-neighbor. Real transparent alpha outside the original armor silhouette and inside its original holes, all metal opaque. No extra accessories, no model render, no new geometry, no neon/glow, no gold/yellow or brown rust, no text, no border, background, shadow, antialiasing or smooth gradients. Output only the single texture sprite."
+    },
+    {
+      "id": "radiation_iron_boots",
+      "prompt": "Recolor the FIRST input image, the exact vanilla Minecraft iron boots inventory ICON, using the SECOND image only as palette/style reference. Preserve its original silhouette, proportions, pixel placement, bevels, cutouts and original 16x16 logical pixel grid; do NOT redraw the armor shape. Change silver iron to pale sage silver / light desaturated gray-green metal, with mint-gray highlights and darker cool gray-green edges. Add clearly visible irregular olive/forest-green speckles and 1-2 pixel-wide connected contamination marks, around 25 percent of opaque icon area. Match the green-stained iron ingot's color style while retaining the recognizable vanilla boots shape. Uniform solid square logical pixels enlarged nearest-neighbor. Real transparent alpha outside the original armor silhouette and inside its original holes, all metal opaque. No extra accessories, no model render, no new geometry, no neon/glow, no gold/yellow or brown rust, no text, no border, background, shadow, antialiasing or smooth gradients. Output only the single texture sprite."
+    },
+    {
+      "id": "radiation_iron_layer_1",
+      "prompt": "Recolor the FIRST input image, the exact vanilla Minecraft iron armor layer_1 UV TEXTURE MAP, using the SECOND image only as color reference. This is a production UV atlas, NOT a picture of a suit of armor. Preserve every island position, island size, empty transparent region, rectangular UV boundary and seam EXACTLY; no moving, rotating, scaling, inventing or joining islands. Keep the same wide 2:1 canvas and exact 64x32 logical pixel layout, enlarged nearest-neighbor with hard square pixels. Only recolor existing opaque texels: silver iron becomes pale desaturated sage-gray/gray-green metal with pale mint-gray highlights and darker gray-green edges. Add distinct irregular muted olive/forest-green contamination spots, covering about 25 percent of the existing metal texels; patches span 1 to 3 whole logical pixels and are scattered on chest/back, shoulder/arm/leg panels appropriate to this layer. Preserve vanilla panel shading, joint boundaries and recognizable iron armor. Real transparent alpha outside original UV islands; all metal texels opaque. No model render, no mannequin, no ground or background, no new geometry or accessories, no emissive glow, no neon or gold, no text, no antialiasing or smooth gradients. Output ONLY the colored UV texture atlas in its original proportions."
+    },
+    {
+      "id": "radiation_iron_layer_2",
+      "prompt": "Recolor the FIRST input image, the exact vanilla Minecraft iron armor layer_2 UV TEXTURE MAP, using the SECOND image only as color reference. This is a production UV atlas, NOT a picture of a suit of armor. Preserve every island position, island size, empty transparent region, rectangular UV boundary and seam EXACTLY; no moving, rotating, scaling, inventing or joining islands. Keep the same wide 2:1 canvas and exact 64x32 logical pixel layout, enlarged nearest-neighbor with hard square pixels. Only recolor existing opaque texels: silver iron becomes pale desaturated sage-gray/gray-green metal with pale mint-gray highlights and darker gray-green edges. Add distinct irregular muted olive/forest-green contamination spots, covering about 25 percent of the existing metal texels; patches span 1 to 3 whole logical pixels and are scattered on chest/back, shoulder/arm/leg panels appropriate to this layer. Preserve vanilla panel shading, joint boundaries and recognizable iron armor. Real transparent alpha outside original UV islands; all metal texels opaque. No model render, no mannequin, no ground or background, no new geometry or accessories, no emissive glow, no neon or gold, no text, no antialiasing or smooth gradients. Output ONLY the colored UV texture atlas in its original proportions."
+    }
+  ],
+  "assets": [
+    {
+      "id": "radiation_iron_helmet",
+      "part": "helmet",
+      "source": "C:\\Users\\kkdfg\\.codex\\generated_images\\01a2414e-4f71-72d0-840a-593ea5ed970d\\exec-10c1465a-1b9a-49b0-a96b-c244c0bbc128.png",
+      "reference": "C:/Users/kkdfg/AppData/Local/Temp/codex_iron_armor_reference/iron_helmet.png",
+      "target": "D:/JAVAproject/Tac_kkdfg_more_level/src/main/resources/assets/tacz_morelevel/textures/item/radiation_iron_helmet.png"
+    },
+    {
+      "id": "radiation_iron_chestplate",
+      "part": "chestplate",
+      "source": "C:\\Users\\kkdfg\\.codex\\generated_images\\01a2414e-4f71-72d0-840a-593ea5ed970d\\exec-d1466c77-9a96-4ed0-a744-ebc8f9e5c1e5.png",
+      "reference": "C:/Users/kkdfg/AppData/Local/Temp/codex_iron_armor_reference/iron_chestplate.png",
+      "target": "D:/JAVAproject/Tac_kkdfg_more_level/src/main/resources/assets/tacz_morelevel/textures/item/radiation_iron_chestplate.png"
+    },
+    {
+      "id": "radiation_iron_leggings",
+      "part": "leggings",
+      "source": "C:\\Users\\kkdfg\\.codex\\generated_images\\01a2414e-4f71-72d0-840a-593ea5ed970d\\exec-d9f21035-3a50-44c8-ab5d-60574c98181e.png",
+      "reference": "C:/Users/kkdfg/AppData/Local/Temp/codex_iron_armor_reference/iron_leggings.png",
+      "target": "D:/JAVAproject/Tac_kkdfg_more_level/src/main/resources/assets/tacz_morelevel/textures/item/radiation_iron_leggings.png"
+    },
+    {
+      "id": "radiation_iron_boots",
+      "part": "boots",
+      "source": "C:\\Users\\kkdfg\\.codex\\generated_images\\01a2414e-4f71-72d0-840a-593ea5ed970d\\exec-9a77e6ce-ec59-4586-a7f5-fe9f27c10764.png",
+      "reference": "C:/Users/kkdfg/AppData/Local/Temp/codex_iron_armor_reference/iron_boots.png",
+      "target": "D:/JAVAproject/Tac_kkdfg_more_level/src/main/resources/assets/tacz_morelevel/textures/item/radiation_iron_boots.png"
+    },
+    {
+      "id": "radiation_iron_layer_1",
+      "part": "layer_1",
+      "source": "C:\\Users\\kkdfg\\.codex\\generated_images\\01a2414e-4f71-72d0-840a-593ea5ed970d\\exec-4a63c262-19de-40d8-98f7-3f3b40f9cfb8.png",
+      "reference": "C:/Users/kkdfg/AppData/Local/Temp/codex_iron_armor_reference/iron_layer_1.png",
+      "target": "D:/JAVAproject/Tac_kkdfg_more_level/src/main/resources/assets/tacz_morelevel/textures/models/armor/radiation_iron_layer_1.png"
+    },
+    {
+      "id": "radiation_iron_layer_2",
+      "part": "layer_2",
+      "source": "C:\\Users\\kkdfg\\.codex\\generated_images\\01a2414e-4f71-72d0-840a-593ea5ed970d\\exec-5cf745e0-59f0-4e14-8bdf-0faca2ab5a6d.png",
+      "reference": "C:/Users/kkdfg/AppData/Local/Temp/codex_iron_armor_reference/iron_layer_2.png",
+      "target": "D:/JAVAproject/Tac_kkdfg_more_level/src/main/resources/assets/tacz_morelevel/textures/models/armor/radiation_iron_layer_2.png"
+    }
+  ],
+  "postprocessing": "Nearest-neighbor sampling to original vanilla dimensions. Original vanilla alpha mask preserved exactly for every texel, retaining UV islands and icon silhouettes. Rare generated transparent gaps on original opaque pixels filled with gray-green native shading. Original reference assets were not modified."
+}
