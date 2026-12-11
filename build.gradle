@@ -179,11 +179,6 @@ dependencies {
     // Jade（玉）：仅开发环境运行客户端，与 JEI 类似不写入发布产物
     runtimeOnly fg.deobf("maven.modrinth:jade:${jade_version}")
 
-    // Item Borders：仅开发环境客户端，不写入发布产物。硬前置 Iceberg、Prism
-    runtimeOnly fg.deobf("maven.modrinth:item-borders:${item_borders_version}")
-    runtimeOnly fg.deobf("maven.modrinth:iceberg:${iceberg_version}")
-    runtimeOnly fg.deobf("maven.modrinth:prism-lib:${prism_version}")
-
     // WorldEdit（创世神）：仅开发环境，不写入发布产物
     runtimeOnly fg.deobf("curse.maven:worldedit-225608:${worldedit_file_id}")
 
