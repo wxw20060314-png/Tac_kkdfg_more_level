@@ -93,6 +93,7 @@ import net.minecraft.world.level.pathfinder.BlockPathTypes;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.boss.wither.WitherBoss;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.monster.RangedAttackMob;
 import net.minecraft.world.entity.monster.warden.Warden;
@@ -576,6 +577,12 @@ public abstract class AbstractPlayerLikeSoldierEntity extends Monster
         SoldierTaczCrawlHelper.applyCrawlPose(this);
     }
 
+    /** 装备槽掉落不要求玩家击杀。凭证和货币仍走战利品表。 */
+    @Override
+    protected void dropCustomDeathLoot(DamageSource source, int looting, boolean recentlyHit) {
+        super.dropCustomDeathLoot(source, looting, true);
+    }
+
     /** 将主副手及四个盔甲槽的掉落概率设为 {@link Config#equipmentDropChance}。 */
     protected void applyEquipmentDropChances() {
         float p = Config.equipmentDropChance;
@@ -986,7 +993,15 @@ public abstract class AbstractPlayerLikeSoldierEntity extends Monster
                 false,
                 this.requiresPreferredMainGunForCombat()
                         ? AbstractPlayerLikeSoldierEntity::isHoldingPreferredMainGun
-                        : null);
+                        : null,
+                MobGunRangedFireGoal.SeeTimeTune.DEFAULT,
+                this.aimK(),
+                MobGunRangedFireGoal.DEFAULT_AIM_D);
+    }
+
+    /** 二阶阻尼拉力。子类按枪的档覆盖。 */
+    protected float aimK() {
+        return MobGunRangedFireGoal.DEFAULT_AIM_K;
     }
 
     /** 默认交火视线；宝宝等可覆盖为 {@link GunCombatSight#BLAST}。 */

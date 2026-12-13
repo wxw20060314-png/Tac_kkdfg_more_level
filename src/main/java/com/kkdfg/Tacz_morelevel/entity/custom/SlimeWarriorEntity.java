@@ -101,7 +101,9 @@ public final class SlimeWarriorEntity extends AbstractSlimeExperimentEntity {
                         (float) a.gunMeleeFrac,
                         a.gunAttackIntervalMin,
                         a.seeTimeToShoot,
-                        GunCombatSight.COMBAT);
+                        GunCombatSight.COMBAT,
+                        0.61F,
+                        MobGunRangedFireGoal.DEFAULT_AIM_D);
         this.meleeGoal =
                 new MeleeAttackGoal(this, a.meleeSpeed, false) {
                     @Override

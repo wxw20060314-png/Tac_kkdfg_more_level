@@ -58,6 +58,11 @@ public final class BeautyBodyguardEntity extends AbstractFriendlyCompanionEntity
         return PROFILE;
     }
 
+    @Override
+    protected float aimK() {
+        return 0.52F;
+    }
+
     private final MobGunRangedPassthroughAttackGoal<BeautyBodyguardEntity> gunGoal =
             new MobGunRangedPassthroughAttackGoal<>(
                     this,

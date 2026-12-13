@@ -191,6 +191,11 @@ public final class ScorpionEntity extends AbstractHolsterGunSoldierEntity {
     }
 
     @Override
+    protected float aimK() {
+        return 0.68F;
+    }
+
+    @Override
     protected Config.NpcAttributeStats configuredAttributeStats() {
         return Config.scorpionAttributes;
     }

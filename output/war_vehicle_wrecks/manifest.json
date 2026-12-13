@@ -1,0 +1,214 @@
+{
+  "minecraft": "1.20.1",
+  "data_version": 3465,
+  "structures": [
+    {
+      "name": "abandoned_tank",
+      "title": "废弃坦克",
+      "file": "abandoned_tank.nbt",
+      "size": [
+        17,
+        10,
+        26
+      ],
+      "quota": 6,
+      "spawn_radius": [
+        6,
+        10
+      ],
+      "spawner": [
+        8,
+        1,
+        15
+      ],
+      "chests": [
+        {
+          "position": [
+            6,
+            3,
+            18
+          ],
+          "loot_table": "tacz_morelevel:chests/supply_ammo/supply_ammo_medium",
+          "role": "弹药"
+        },
+        {
+          "position": [
+            10,
+            3,
+            18
+          ],
+          "loot_table": "tacz_morelevel:chests/supply_food/supply_food1",
+          "role": "食物"
+        },
+        {
+          "position": [
+            8,
+            5,
+            14
+          ],
+          "loot_table": "tacz_morelevel:chests/supply/supply34",
+          "role": "宝物34"
+        }
+      ],
+      "placed_blocks": 801,
+      "iron_candidates": 323,
+      "sha256": "404809543f299e66d11660b45920dfa67affe0d8e1696e558a975b324c653ae2"
+    },
+    {
+      "name": "crashed_helicopter",
+      "title": "报废直升机",
+      "file": "crashed_helicopter.nbt",
+      "size": [
+        27,
+        12,
+        35
+      ],
+      "quota": 6,
+      "spawn_radius": [
+        7,
+        11
+      ],
+      "spawner": [
+        13,
+        1,
+        15
+      ],
+      "chests": [
+        {
+          "position": [
+            11,
+            4,
+            16
+          ],
+          "loot_table": "tacz_morelevel:chests/supply_gun/supply_gun34",
+          "role": "武器34"
+        },
+        {
+          "position": [
+            15,
+            4,
+            18
+          ],
+          "loot_table": "tacz_morelevel:chests/supply_food/supply_food2",
+          "role": "食物"
+        },
+        {
+          "position": [
+            13,
+            4,
+            20
+          ],
+          "loot_table": "tacz_morelevel:chests/supply/supply34",
+          "role": "宝物34"
+        }
+      ],
+      "placed_blocks": 690,
+      "iron_candidates": 349,
+      "sha256": "2d90e102d9a2d7e6e1ca0e28195aad6a769343f66192ec109736f77c9f3ee4d1"
+    },
+    {
+      "name": "abandoned_armored_car",
+      "title": "废弃装甲车",
+      "file": "abandoned_armored_car.nbt",
+      "size": [
+        15,
+        9,
+        21
+      ],
+      "quota": 5,
+      "spawn_radius": [
+        5,
+        8
+      ],
+      "spawner": [
+        7,
+        1,
+        11
+      ],
+      "chests": [
+        {
+          "position": [
+            5,
+            4,
+            14
+          ],
+          "loot_table": "tacz_morelevel:chests/supply_ammo/supply_ammo_medium",
+          "role": "弹药"
+        },
+        {
+          "position": [
+            9,
+            4,
+            14
+          ],
+          "loot_table": "tacz_morelevel:chests/supply_food/supply_food1",
+          "role": "食物"
+        },
+        {
+          "position": [
+            7,
+            4,
+            10
+          ],
+          "loot_table": "tacz_morelevel:chests/supply/supply34",
+          "role": "宝物34"
+        }
+      ],
+      "placed_blocks": 619,
+      "iron_candidates": 344,
+      "sha256": "cb9c307b051ec20cfff293bef7e68dfcfe3344cbec4d8c7f715cbb01d4426dca"
+    },
+    {
+      "name": "abandoned_jeep",
+      "title": "废弃吉普车",
+      "file": "abandoned_jeep.nbt",
+      "size": [
+        13,
+        8,
+        16
+      ],
+      "quota": 4,
+      "spawn_radius": [
+        4,
+        6
+      ],
+      "spawner": [
+        6,
+        1,
+        7
+      ],
+      "chests": [
+        {
+          "position": [
+            5,
+            3,
+            10
+          ],
+          "loot_table": "tacz_morelevel:chests/supply_gun/supply_gun23",
+          "role": "武器23"
+        },
+        {
+          "position": [
+            7,
+            3,
+            10
+          ],
+          "loot_table": "tacz_morelevel:chests/supply_food/supply_food1",
+          "role": "食物"
+        },
+        {
+          "position": [
+            6,
+            1,
+            11
+          ],
+          "loot_table": "tacz_morelevel:chests/supply/supply34",
+          "role": "宝物34（车底后部）"
+        }
+      ],
+      "placed_blocks": 190,
+      "iron_candidates": 50,
+      "sha256": "72ac1426e2e3a1a56dd6566eb34b9e1e4f0dd159a67ccd54cb7c7ccda2e5230b"
+    }
+  ]
+}

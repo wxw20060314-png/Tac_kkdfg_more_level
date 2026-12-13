@@ -11,27 +11,27 @@
   "bullet": {
     "life": 0.75,
     "bullet_amount": 1,
-    "damage": 23,
+    "damage": 32,
     "tracer_count_interval": 0,
     "extra_damage": {
       "armor_ignore": 0.84,
-      "head_shot_multiplier": 4.0,
+      "head_shot_multiplier": 3.0,
       "damage_adjust": [
         {
           "distance": 25,
-          "damage": 23
+          "damage": 32
         },
         {
           "distance": 60,
-          "damage": 19.46
+          "damage": 26
         },
         {
           "distance": "infinite",
-          "damage": 15.92
+          "damage": 20
         }
       ]
     },
-    "speed": 270,
+    "speed": 400,
     "gravity": 0.06,
     "knockback": 0,
     "friction": 0.015,

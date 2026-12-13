@@ -74,7 +74,7 @@ import net.minecraft.world.phys.Vec3;
  * 皮肤 {@code textures/entity/annihilator/skin_0..9.png}，生成时随机一套。
  * 主动传送扫描仅针对 {@link Player}（优先）与 {@link AbstractFriendEntity}（护航/护卫）；被打可还击任意生物。
  * 空间传送见 {@link AnnihilatorBlink}、{@link AnnihilatorBlinkSkillGoal}。
- * 死亡装备掉落概率见 common 配置 {@code [annihilatorDeathDrops] equipmentDropChance}（默认 20%）。
+     * 死亡装备掉落概率见 bosses 配置 {@code [annihilator] equipmentDropChance}（默认 40%）。
  * 额外掉落：战利品表 {@code loot_tables/entities/annihilator.json} 必定 1–3 时空之石。
  */
 public final class AnnihilatorEntity extends AbstractPlayerLikeSoldierEntity {
@@ -218,6 +218,11 @@ public final class AnnihilatorEntity extends AbstractPlayerLikeSoldierEntity {
     @Override
     protected SoldierSpawnArmorProfile spawnArmorWeightProfile() {
         return SoldierSpawnArmorProfile.SUPER_SPECIAL;
+    }
+
+    @Override
+    protected float aimK() {
+        return 0.68F;
     }
 
     @Override

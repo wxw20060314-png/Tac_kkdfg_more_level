@@ -84,6 +84,11 @@ public final class SuperSpecialSoldierEntity extends AbstractPlayerLikeSoldierEn
     }
 
     @Override
+    protected float aimK() {
+        return 0.65F;
+    }
+
+    @Override
     public String spawnArmorPoolId() {
         return "super_special";
     }

@@ -69,7 +69,7 @@ import net.minecraft.world.level.ServerLevelAccessor;
  * 战斗走位抄超级特种兵；抗性 III（amplifier 3 = 80% 减伤）。
  * 皮肤 {@code textures/entity/bomb_baby/skin_0..2.png}，生成时随机一套。
  * 技能：有目标时走传说技能 {@link BlastSummonBombCartSkill} 召唤认主小车（冷却见技能）。
- * 装备掉落见 {@code bombBabyDeathDrops.equipmentDropChance}（默认 20%）。
+     * 装备掉落见 {@code [bombBaby] equipmentDropChance}（默认 40%）。
  */
 public final class BombBabyEntity extends AbstractDualGunSoldierEntity {
 
@@ -212,6 +212,11 @@ public final class BombBabyEntity extends AbstractDualGunSoldierEntity {
     }
 
     @Override
+    protected float aimK() {
+        return 0.65F;
+    }
+
+    @Override
     protected GunCombatSight gunCombatSight() {
         return GunCombatSight.BLAST;
     }
@@ -330,7 +335,10 @@ public final class BombBabyEntity extends AbstractDualGunSoldierEntity {
                         false,
                         m ->
                                 !m.isHoldingPreferredMainGun()
-                                        && !m.isHoldingPreferredOffhandGun());
+                                        && !m.isHoldingPreferredOffhandGun(),
+                        MobGunRangedFireGoal.SeeTimeTune.DEFAULT,
+                        0.65F,
+                        MobGunRangedFireGoal.DEFAULT_AIM_D);
         this.goalSelector.addGoal(3, this.normalFireGoal);
         this.goalSelector.addGoal(4, new MobInvestigateGunSoundGoal(this));
         this.goalSelector.addGoal(5, new WaterAvoidingRandomStrollGoal(this, 1.0D));

@@ -200,7 +200,9 @@ public final class MysteriousMerchantEntity extends AbstractNeutralGunNpcEntity
                         (float) attrs.gunMeleeFrac,
                         attrs.gunAttackIntervalMin,
                         attrs.seeTimeToShoot,
-                        GunCombatSight.COMBAT);
+                        GunCombatSight.COMBAT,
+                        0.65F,
+                        MobGunRangedFireGoal.DEFAULT_AIM_D);
         this.meleeAttackGoal =
                 new MeleeAttackGoal(this, attrs.meleeSpeed, false) {
                     @Override

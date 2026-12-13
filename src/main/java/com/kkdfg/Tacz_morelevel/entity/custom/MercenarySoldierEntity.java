@@ -66,6 +66,11 @@ public final class MercenarySoldierEntity extends AbstractPlayerLikeSoldierEntit
     }
 
     @Override
+    protected float aimK() {
+        return 0.52F;
+    }
+
+    @Override
     public String spawnArmorPoolId() {
         return "mercenary";
     }

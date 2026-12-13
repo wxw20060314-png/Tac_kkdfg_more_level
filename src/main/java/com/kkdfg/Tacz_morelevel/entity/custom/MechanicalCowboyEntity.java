@@ -157,6 +157,11 @@ public final class MechanicalCowboyEntity extends AbstractHolsterGunSoldierEntit
     }
 
     @Override
+    protected float aimK() {
+        return 0.65F;
+    }
+
+    @Override
     public boolean appliesSpawnArmorOnFinalize() {
         return false;
     }

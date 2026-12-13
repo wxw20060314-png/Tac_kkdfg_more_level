@@ -198,7 +198,9 @@ public final class PoliceEntity extends AbstractNeutralGunNpcEntity implements M
                         (float) attrs.gunMeleeFrac,
                         attrs.gunAttackIntervalMin,
                         attrs.seeTimeToShoot,
-                        GunCombatSight.COMBAT);
+                        GunCombatSight.COMBAT,
+                        0.61F,
+                        MobGunRangedFireGoal.DEFAULT_AIM_D);
         this.meleeAttackGoal =
                 new MeleeAttackGoal(this, attrs.meleeSpeed, false) {
                     @Override

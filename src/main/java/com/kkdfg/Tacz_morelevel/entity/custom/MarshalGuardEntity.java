@@ -272,6 +272,11 @@ public final class MarshalGuardEntity extends AbstractPlayerLikeSoldierEntity
     }
 
     @Override
+    protected float aimK() {
+        return 0.61F;
+    }
+
+    @Override
     protected Config.NpcAttributeStats configuredAttributeStats() {
         return Config.marshalGuardAttributes;
     }

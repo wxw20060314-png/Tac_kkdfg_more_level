@@ -83,7 +83,9 @@ public final class SlimeCommanderEntity extends AbstractSlimeExperimentEntity {
                     (float) Config.slimeCommanderAttributes.gunMeleeFrac,
                     Config.slimeCommanderAttributes.gunAttackIntervalMin,
                     Config.slimeCommanderAttributes.seeTimeToShoot,
-                    GunCombatSight.COMBAT);
+                    GunCombatSight.COMBAT,
+                    0.65F,
+                    MobGunRangedFireGoal.DEFAULT_AIM_D);
 
     private final MeleeAttackGoal meleeGoal =
             new MeleeAttackGoal(this, Config.slimeCommanderAttributes.meleeSpeed, false) {

@@ -290,6 +290,12 @@ public abstract class AbstractFriendEntity extends PathfinderMob
         return JumpController.calculateFallDamage(this, this, fallDistance, multiplier);
     }
 
+    /** 装备槽掉落不要求玩家击杀。槽位概率仍由 {@link #disableVanillaEquipmentDrops()} 写成 0。 */
+    @Override
+    protected void dropCustomDeathLoot(DamageSource source, int looting, boolean recentlyHit) {
+        super.dropCustomDeathLoot(source, looting, true);
+    }
+
     /** ??????????Helper ??????????????????*/
     private void disableVanillaEquipmentDrops() {
         this.setDropChance(EquipmentSlot.MAINHAND, 0.0F);
@@ -491,7 +497,14 @@ public abstract class AbstractFriendEntity extends PathfinderMob
                 Config.bodyguardGunMeleeFracFor(profile),
                 Config.bodyguardGunAttackIntervalMinFor(profile),
                 Config.bodyguardSeeTimeToShootFor(profile),
-                GunCombatSight.COMBAT);
+                GunCombatSight.COMBAT,
+                this.aimK(),
+                MobGunRangedFireGoal.DEFAULT_AIM_D);
+    }
+
+    /** 二阶阻尼拉力。各护航按档覆盖。 */
+    protected float aimK() {
+        return MobGunRangedFireGoal.DEFAULT_AIM_K;
     }
 
     protected int bodyguardGunBurstIntervalTicks() {

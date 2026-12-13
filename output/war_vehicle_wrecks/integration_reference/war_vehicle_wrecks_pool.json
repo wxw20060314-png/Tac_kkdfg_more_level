@@ -1,0 +1,42 @@
+{
+  "name": "tacz_morelevel:war_vehicle_wrecks",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "tacz_morelevel:war_vehicle_wrecks/abandoned_tank",
+        "processors": "tacz_morelevel:radiation_iron_50_percent",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "tacz_morelevel:war_vehicle_wrecks/crashed_helicopter",
+        "processors": "tacz_morelevel:radiation_iron_50_percent",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "tacz_morelevel:war_vehicle_wrecks/abandoned_armored_car",
+        "processors": "tacz_morelevel:radiation_iron_50_percent",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "tacz_morelevel:war_vehicle_wrecks/abandoned_jeep",
+        "processors": "tacz_morelevel:radiation_iron_50_percent",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

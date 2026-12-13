@@ -1,6 +1,5 @@
 package com.kkdfg.Tacz_morelevel.entity.ai;
 
-import com.kkdfg.Tacz_morelevel.Config;
 import com.kkdfg.Tacz_morelevel.api.TaczCrawlCapableMob;
 import java.util.Optional;
 import net.minecraft.util.Mth;
@@ -27,8 +26,15 @@ public final class MobGunPlayerLikeAimHelper {
     private static final float BODY_CATCHUP_DEG_PER_TICK = 50.0F;
     private static final double MIN_MOVE_DELTA_SQ = 0.0025000002D;
     private static final double FOOT_AIM_Y_OFFSET = 0.1D;
-    /** 在 yaw 步进后检查；保留独立判断，方便后续调整执行顺序。 */
-    private static final float PITCH_UNLOCK_YAW_DEG = 61.0F;
+    /** 肩炮只瞄准：拉力、速度保留。不加每拍抖动。 */
+    public static final float FIXED_AIM_K = 0.9F;
+    public static final float FIXED_AIM_D = 0.15F;
+    /** 基础拉力每 tick 的抖动幅度。 */
+    private static final float AIM_K_JITTER = 0.03F;
+    /** 速度保留每 tick 的抖动幅度。 */
+    private static final float AIM_D_JITTER = 0.02F;
+    /** 剩余 yaw 大于此值时不转 pitch，并把 pitch 速度归零。 */
+    private static final float PITCH_UNLOCK_YAW_DEG = 60.0F;
 
     /** 每个射击 Goal 持有自己的实例，不与肩炮、投掷或其他实体共享历史。 */
     public static final class SteppedAimState {
@@ -38,6 +44,8 @@ public final class MobGunPlayerLikeAimHelper {
         private int lastTick = Integer.MIN_VALUE;
         private float yawError;
         private float pitchError;
+        private float yawVelocity;
+        private float pitchVelocity;
 
         public void reset() {
             lastTarget = null;
@@ -46,6 +54,8 @@ public final class MobGunPlayerLikeAimHelper {
             lastTick = Integer.MIN_VALUE;
             yawError = 0.0F;
             pitchError = 0.0F;
+            yawVelocity = 0.0F;
+            pitchVelocity = 0.0F;
         }
     }
 
@@ -105,11 +115,13 @@ public final class MobGunPlayerLikeAimHelper {
 
     /**
      * 只供接入步进模式的射击 Goal 调用；原来的两参数即时瞄准入口保持不变。
-     * 先用上一瞄点重算参考角，再减去上次剩余误差以补偿自身位移；
-     * 随后 yaw 剩余误差缩至 1/3，剩余 yaw 差在 61 度内才补偿并推进 pitch。
+     * 先用上一瞄点重算参考角，再减去上次剩余误差以补偿自身位移。
+     * 然后各轴 {@code velocity = velocity * aimD + error * aimK}，再加到当前角上。
+     * Yaw、Pitch 速度分开记。同一目标变向时保留速度；换目标时清零。
+     * 剩余 yaw 大于 60° 时不转 pitch，并把 pitch 速度归零。
      */
     public static void applySteppedPlayerLikeView(
-            LivingEntity shooter, LivingEntity target, SteppedAimState state) {
+            LivingEntity shooter, LivingEntity target, SteppedAimState state, float aimK, float aimD) {
         if (shooter == null || target == null || !target.isAlive() || shooter.level() != target.level()) {
             state.reset();
             return;
@@ -142,17 +154,30 @@ public final class MobGunPlayerLikeAimHelper {
                 yaw += Mth.wrapDegrees(compensatedYaw - yaw);
             }
         }
-        float aimStep = 1.0F - Config.aimRemainingFraction;
-        yaw += Mth.wrapDegrees(targetYaw - yaw) * aimStep;
-        float remainingYaw = Mth.wrapDegrees(targetYaw - yaw);
-        if (Math.abs(remainingYaw) <= PITCH_UNLOCK_YAW_DEG) {
-            if (hasHistory) {
-                pitch = Mth.clamp(computePitchToward(shooter, state.lastAimPoint)
-                        - state.pitchError, -90.0F, 90.0F);
-            }
-            pitch += (targetPitch - pitch) * aimStep;
+        if (state.lastTarget != target) {
+            state.yawVelocity = 0.0F;
+            state.pitchVelocity = 0.0F;
         }
-        pitch = Mth.clamp(pitch, -90.0F, 90.0F);
+        float actualK = aimK + shooter.getRandom().nextFloat() * (AIM_K_JITTER * 2.0F) - AIM_K_JITTER;
+        float actualD = aimD + shooter.getRandom().nextFloat() * (AIM_D_JITTER * 2.0F) - AIM_D_JITTER;
+        float yawError = Mth.wrapDegrees(targetYaw - yaw);
+        state.yawVelocity = state.yawVelocity * actualD + yawError * actualK;
+        yaw = Mth.wrapDegrees(yaw + state.yawVelocity);
+        float remainingYaw = Mth.wrapDegrees(targetYaw - yaw);
+        if (Math.abs(remainingYaw) > PITCH_UNLOCK_YAW_DEG) {
+            state.pitchVelocity = 0.0F;
+        } else {
+            if (hasHistory) {
+                pitch = Mth.clamp(
+                        computePitchToward(shooter, state.lastAimPoint) - state.pitchError, -90.0F, 90.0F);
+            }
+            float pitchBefore = pitch;
+            state.pitchVelocity = state.pitchVelocity * actualD + (targetPitch - pitch) * actualK;
+            pitch = Mth.clamp(pitch + state.pitchVelocity, -90.0F, 90.0F);
+            if (pitch != pitchBefore + state.pitchVelocity) {
+                state.pitchVelocity = pitch - pitchBefore;
+            }
+        }
         shooter.setYRot(yaw);
         shooter.setYHeadRot(yaw);
         shooter.setXRot(pitch);
@@ -163,6 +188,46 @@ public final class MobGunPlayerLikeAimHelper {
         state.yawError = remainingYaw;
         state.pitchError = targetPitch - pitch;
         state.lastAimPoint = aim;
+        state.lastTarget = target;
+        state.lastLevel = level;
+        state.lastTick = tick;
+    }
+
+    /**
+     * 只转朝向，不补偿自身位移。Yaw、Pitch 都每拍阻尼；换目标时两轴速度清零。
+     */
+    public static void applyFixedAim(
+            LivingEntity shooter, LivingEntity target, SteppedAimState state, float aimK, float aimD) {
+        if (shooter == null || target == null || !target.isAlive() || shooter.level() != target.level()) {
+            state.reset();
+            return;
+        }
+        int tick = shooter.tickCount;
+        Level level = shooter.level();
+        if (state.lastLevel == level && state.lastTick == tick) {
+            return;
+        }
+        if (state.lastTarget != target) {
+            state.yawVelocity = 0.0F;
+            state.pitchVelocity = 0.0F;
+        }
+        Vec3 aim = findAimPoint(shooter, target).orElseGet(() -> target.getEyePosition(1.0F));
+        float targetYaw = computeYawToward(shooter, aim);
+        float targetPitch = computePitchToward(shooter, aim);
+        float yaw = shooter.getYRot();
+        float pitch = shooter.getXRot();
+        float yawError = Mth.wrapDegrees(targetYaw - yaw);
+        state.yawVelocity = state.yawVelocity * aimD + yawError * aimK;
+        yaw = Mth.wrapDegrees(yaw + state.yawVelocity);
+        float pitchBefore = pitch;
+        state.pitchVelocity = state.pitchVelocity * aimD + (targetPitch - pitch) * aimK;
+        pitch = Mth.clamp(pitch + state.pitchVelocity, -90.0F, 90.0F);
+        if (pitch != pitchBefore + state.pitchVelocity) {
+            state.pitchVelocity = pitch - pitchBefore;
+        }
+        shooter.setYRot(yaw);
+        shooter.setYHeadRot(yaw);
+        shooter.setXRot(pitch);
         state.lastTarget = target;
         state.lastLevel = level;
         state.lastTick = tick;

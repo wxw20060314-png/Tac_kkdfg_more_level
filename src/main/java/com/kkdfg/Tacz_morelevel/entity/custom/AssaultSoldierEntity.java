@@ -67,6 +67,11 @@ public final class AssaultSoldierEntity extends AbstractPlayerLikeSoldierEntity 
     }
 
     @Override
+    protected float aimK() {
+        return 0.56F;
+    }
+
+    @Override
     public String spawnArmorPoolId() {
         return "assault";
     }

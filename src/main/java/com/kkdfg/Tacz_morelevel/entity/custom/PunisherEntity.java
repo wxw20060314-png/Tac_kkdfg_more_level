@@ -161,6 +161,11 @@ public final class PunisherEntity extends AbstractHolsterGunSoldierEntity {
     }
 
     @Override
+    protected float aimK() {
+        return 0.65F;
+    }
+
+    @Override
     protected Config.NpcAttributeStats configuredAttributeStats() {
         return Config.punisherAttributes;
     }

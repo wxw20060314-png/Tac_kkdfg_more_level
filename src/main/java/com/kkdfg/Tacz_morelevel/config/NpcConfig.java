@@ -466,6 +466,11 @@ public final class NpcConfig {
         return GUN_STRAFE_SPEED_MODIFIER_SCALE_B;
     }
 
+    /** Cloth：神秘商人装备掉落。 */
+    public static ForgeConfigSpec.DoubleValue mysteriousMerchantEquipmentDropChance() {
+        return MYSTERIOUS_MERCHANT.unit().equipmentDropChance();
+    }
+
     private NpcConfig() {}
 
     private static CombatUnitConfig.SpecEntry[] defineSoldiers() {

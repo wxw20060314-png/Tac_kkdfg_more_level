@@ -84,6 +84,11 @@ public final class SpecialForcesSoldierEntity extends AbstractPlayerLikeSoldierE
     }
 
     @Override
+    protected float aimK() {
+        return 0.61F;
+    }
+
+    @Override
     public String spawnArmorPoolId() {
         return "special_forces";
     }

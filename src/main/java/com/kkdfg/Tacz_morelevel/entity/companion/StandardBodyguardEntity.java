@@ -71,6 +71,11 @@ public final class StandardBodyguardEntity extends AbstractFriendlyCompanionEnti
         return PROFILE;
     }
 
+    @Override
+    protected float aimK() {
+        return 0.56F;
+    }
+
     private final MobGunRangedPassthroughAttackGoal<StandardBodyguardEntity> gunGoal =
             new MobGunRangedPassthroughAttackGoal<>(
                     this,

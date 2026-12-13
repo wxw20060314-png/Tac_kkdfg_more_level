@@ -35,6 +35,11 @@ public class MobGunRangedFireGoal<T extends Mob & RangedAttackMob> extends Goal
         public static final SeeTimeTune LEGACY = new SeeTimeTune(1000, 1, true);
     }
 
+    /** 二阶阻尼拉力。现有构造都传这个，具体兵种以后再接。 */
+    public static final float DEFAULT_AIM_K = 0.45F;
+    /** 二阶阻尼速度保留。同一次瞄准保持构造时传入的值。 */
+    public static final float DEFAULT_AIM_D = 0.25F;
+
     private final T mob;
     private final float attackRadiusSqr;
     private final double meleeDistSq;
@@ -44,6 +49,8 @@ public class MobGunRangedFireGoal<T extends Mob & RangedAttackMob> extends Goal
     private final boolean tapFireRhythm;
     @Nullable private final Predicate<T> extraCanUse;
     private final SeeTimeTune seeTimeTune;
+    private final float aimK;
+    private final float aimD;
 
     private int attackTime;
     private int seeTime;
@@ -84,6 +91,53 @@ public class MobGunRangedFireGoal<T extends Mob & RangedAttackMob> extends Goal
                 sight,
                 false,
                 null);
+    }
+
+    public MobGunRangedFireGoal(
+            T mob,
+            float attackRadius,
+            float meleeLinearFracOfRadius,
+            int attackIntervalMin,
+            int seeTimeToShoot,
+            GunCombatSight sight,
+            float aimK,
+            float aimD) {
+        this(
+                mob,
+                attackRadius,
+                meleeLinearFracOfRadius,
+                attackIntervalMin,
+                seeTimeToShoot,
+                sight,
+                false,
+                null,
+                SeeTimeTune.DEFAULT,
+                aimK,
+                aimD);
+    }
+
+    public MobGunRangedFireGoal(
+            T mob,
+            float attackRadius,
+            float meleeLinearFracOfRadius,
+            int attackIntervalMin,
+            int seeTimeToShoot,
+            GunCombatSight sight,
+            boolean tapFireRhythm,
+            float aimK,
+            float aimD) {
+        this(
+                mob,
+                attackRadius,
+                meleeLinearFracOfRadius,
+                attackIntervalMin,
+                seeTimeToShoot,
+                sight,
+                tapFireRhythm,
+                null,
+                SeeTimeTune.DEFAULT,
+                aimK,
+                aimD);
     }
 
     public MobGunRangedFireGoal(
@@ -136,6 +190,32 @@ public class MobGunRangedFireGoal<T extends Mob & RangedAttackMob> extends Goal
             boolean tapFireRhythm,
             @Nullable Predicate<T> extraCanUse,
             SeeTimeTune seeTimeTune) {
+        this(
+                mob,
+                attackRadius,
+                meleeLinearFracOfRadius,
+                attackIntervalMin,
+                seeTimeToShoot,
+                sight,
+                tapFireRhythm,
+                extraCanUse,
+                seeTimeTune,
+                DEFAULT_AIM_K,
+                DEFAULT_AIM_D);
+    }
+
+    public MobGunRangedFireGoal(
+            T mob,
+            float attackRadius,
+            float meleeLinearFracOfRadius,
+            int attackIntervalMin,
+            int seeTimeToShoot,
+            GunCombatSight sight,
+            boolean tapFireRhythm,
+            @Nullable Predicate<T> extraCanUse,
+            SeeTimeTune seeTimeTune,
+            float aimK,
+            float aimD) {
         this.mob = mob;
         this.attackRadiusSqr = attackRadius * attackRadius;
         float f = Mth.clamp(meleeLinearFracOfRadius, 0.05F, 1.0F);
@@ -147,6 +227,8 @@ public class MobGunRangedFireGoal<T extends Mob & RangedAttackMob> extends Goal
         this.tapFireRhythm = tapFireRhythm;
         this.extraCanUse = extraCanUse;
         this.seeTimeTune = seeTimeTune != null ? seeTimeTune : SeeTimeTune.DEFAULT;
+        this.aimK = aimK;
+        this.aimD = aimD;
         this.setFlags(EnumSet.of(Flag.LOOK));
     }
 
@@ -237,7 +319,8 @@ public class MobGunRangedFireGoal<T extends Mob & RangedAttackMob> extends Goal
         } else {
             this.seeTime = Math.max(this.seeTime - this.seeTimeTune.decayPerMissTick(), 0);
         }
-        MobGunPlayerLikeAimHelper.applySteppedPlayerLikeView(this.mob, target, this.aimState);
+        MobGunPlayerLikeAimHelper.applySteppedPlayerLikeView(
+                this.mob, target, this.aimState, this.aimK, this.aimD);
         if (this.mob.level().isClientSide()) {
             return;
         }

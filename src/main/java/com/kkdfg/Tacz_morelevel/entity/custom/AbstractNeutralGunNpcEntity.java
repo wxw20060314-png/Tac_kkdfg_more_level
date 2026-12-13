@@ -63,6 +63,7 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.SpawnGroupData;
@@ -464,6 +465,12 @@ public abstract class AbstractNeutralGunNpcEntity extends PathfinderMob
 
     public boolean setTaczCrawling(boolean crawling) {
         return SoldierTaczCrawlHelper.applyCrawl(this, crawling);
+    }
+
+    /** 装备槽掉落不要求玩家击杀。 */
+    @Override
+    protected void dropCustomDeathLoot(DamageSource source, int looting, boolean recentlyHit) {
+        super.dropCustomDeathLoot(source, looting, true);
     }
 
     protected void applyEquipmentDropChances() {

@@ -16,7 +16,7 @@ import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 
 /**
  * Cloth Config 屏（对照官方：ConfigBuilder → Category → EntryBuilder → setSavingRunnable）。
- * 全局：血量 / 移速 / moveTo / strafe（NPC+Boss）、对玩家伤害、玩家对四基类伤害与 1–8 档防弹参数。
+ * 全局：血量 / 移速 / moveTo / strafe（NPC+Boss）、装备掉落页、对玩家伤害、玩家对四基类伤害与 1–8 档防弹参数。
  */
 public final class ClothConfigScreens {
     private ClothConfigScreens() {}
@@ -103,6 +103,45 @@ public final class ClothConfigScreens {
                 BossConfig.gunStrafeSpeedModifierOffsetA(),
                 BossConfig.gunStrafeSpeedModifierScaleB());
 
+        ConfigCategory drops =
+                builder.getOrCreateCategory(Component.translatable("config.tacz_morelevel.category.drops"));
+        addEquipmentDrop(
+                drops,
+                entries,
+                "config.tacz_morelevel.npc.equipment_drop",
+                "config.tacz_morelevel.tooltip.npc_equipment_drop",
+                Config.equipmentDropChanceSpec());
+        addEquipmentDrop(
+                drops, entries, "config.tacz_morelevel.boss.war_machine_equipment_drop", BossConfig.warMachineEquipmentDropChance());
+        addEquipmentDrop(
+                drops, entries, "config.tacz_morelevel.boss.bomb_baby_equipment_drop", BossConfig.bombBabyEquipmentDropChance());
+        addEquipmentDrop(
+                drops, entries, "config.tacz_morelevel.boss.annihilator_equipment_drop", BossConfig.annihilatorEquipmentDropChance());
+        addEquipmentDrop(
+                drops, entries, "config.tacz_morelevel.boss.punisher_equipment_drop", BossConfig.punisherEquipmentDropChance());
+        addEquipmentDrop(
+                drops,
+                entries,
+                "config.tacz_morelevel.boss.mechanical_cowboy_equipment_drop",
+                BossConfig.mechanicalCowboyEquipmentDropChance());
+        addEquipmentDrop(
+                drops, entries, "config.tacz_morelevel.boss.scorpion_equipment_drop", BossConfig.scorpionEquipmentDropChance());
+        addEquipmentDrop(
+                drops, entries, "config.tacz_morelevel.boss.lev_marshal_equipment_drop", BossConfig.levMarshalEquipmentDropChance());
+        addEquipmentDrop(
+                drops, entries, "config.tacz_morelevel.boss.bomb_sight_equipment_drop", BossConfig.bombSightEquipmentDropChance());
+        addEquipmentDrop(
+                drops,
+                entries,
+                "config.tacz_morelevel.boss.ceiling_duel_equipment_drop",
+                "config.tacz_morelevel.tooltip.ceiling_duel_equipment_drop",
+                BossConfig.ceilingDuelEquipmentDropChance());
+        addEquipmentDrop(
+                drops,
+                entries,
+                "config.tacz_morelevel.npc.mysterious_merchant_equipment_drop",
+                NpcConfig.mysteriousMerchantEquipmentDropChance());
+
         ConfigCategory armor =
                 builder.getOrCreateCategory(Component.translatable("config.tacz_morelevel.category.armor"));
         for (int level = 1; level <= ArmorConfig.BULLETPROOF_TIER_COUNT; level++) {
@@ -145,17 +184,6 @@ public final class ClothConfigScreens {
                         .setMax(100.0D)
                         .setTooltip(Component.translatable("config.tacz_morelevel.tooltip.npc_outgoing_damage"))
                         .setSaveConsumer(damageScale::set)
-                        .build());
-        ForgeConfigSpec.DoubleValue aimRemaining = Config.aimRemainingFractionSpec();
-        general.addEntry(
-                entries.startDoubleField(
-                                Component.translatable("config.tacz_morelevel.aim_remaining_fraction"),
-                                aimRemaining.get())
-                        .setDefaultValue(aimRemaining.getDefault())
-                        .setMin(0.0D)
-                        .setMax(1.0D)
-                        .setTooltip(Component.translatable("config.tacz_morelevel.tooltip.aim_remaining_fraction"))
-                        .setSaveConsumer(aimRemaining::set)
                         .build());
         addPlayerDamageScale(general, entries, "soldier", Config.playerDamageToSoldierScaleSpec());
         addPlayerDamageScale(general, entries, "neutral", Config.playerDamageToNeutralNpcScaleSpec());
@@ -211,6 +239,31 @@ public final class ClothConfigScreens {
                         .setMin(0.001D)
                         .setMax(0.999D)
                         .setTooltip(Component.translatable("config.tacz_morelevel.tooltip.armor." + parameter))
+                        .setSaveConsumer(value::set)
+                        .build());
+    }
+
+    private static void addEquipmentDrop(
+            ConfigCategory category,
+            ConfigEntryBuilder entries,
+            String nameKey,
+            ForgeConfigSpec.DoubleValue value) {
+        addEquipmentDrop(
+                category, entries, nameKey, "config.tacz_morelevel.tooltip.boss_equipment_drop", value);
+    }
+
+    private static void addEquipmentDrop(
+            ConfigCategory category,
+            ConfigEntryBuilder entries,
+            String nameKey,
+            String tooltipKey,
+            ForgeConfigSpec.DoubleValue value) {
+        category.addEntry(
+                entries.startDoubleField(Component.translatable(nameKey), value.get())
+                        .setDefaultValue(value.getDefault())
+                        .setMin(0.0D)
+                        .setMax(1.0D)
+                        .setTooltip(Component.translatable(tooltipKey))
                         .setSaveConsumer(value::set)
                         .build());
     }

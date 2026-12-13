@@ -69,7 +69,7 @@ import net.minecraft.world.level.ServerLevelAccessor;
 /**
  * 战争机器：传说加特林主武器 + 卓越 RPG 背枪，固定动力机甲四件。
  * 贴图 {@code textures/entity/war_machine/skin_0.png}；Boss 血条；override {@link #equipDualGunLoadout()} 固定装配。
- * 死亡装备掉落概率见 common 配置 {@code [warMachineDeathDrops] equipmentDropChance}（默认 20%）。
+     * 死亡装备掉落概率见 bosses 配置 {@code [warMachine] equipmentDropChance}（默认 40%）。狂化战争机器共用。
  * 额外掉落：战利品表 {@code loot_tables/entities/war_machine.json}
  * 金色能量核心 1–2、金色动力推进器 3–5。
  * 免疫自身发射的 TaCZ 子弹/火箭爆炸伤害（见 {@link #hurt}）。
@@ -393,8 +393,10 @@ public final class WarMachineEntity extends AbstractDualGunSoldierEntity impleme
                         this.requiresPreferredMainGunForCombat()
                                 ? AbstractDualGunSoldierEntity::isHoldingPreferredMainGun
                                 : null,
-                        MobGunRangedFireGoal.SeeTimeTune.LEGACY);
-        this.rpgFireGoal = new WarMachineRpgFireGoal(this);
+                        MobGunRangedFireGoal.SeeTimeTune.LEGACY,
+                        0.65F,
+                        MobGunRangedFireGoal.DEFAULT_AIM_D);
+        this.rpgFireGoal = new WarMachineRpgFireGoal(this, 0.65F);
         this.normalFireGoal =
                 new MobGunRangedFireGoal<>(
                         this,
@@ -407,7 +409,9 @@ public final class WarMachineEntity extends AbstractDualGunSoldierEntity impleme
                         m ->
                                 !m.isHoldingPreferredMainGun()
                                         && !m.isHoldingPreferredOffhandGun(),
-                        MobGunRangedFireGoal.SeeTimeTune.LEGACY);
+                        MobGunRangedFireGoal.SeeTimeTune.LEGACY,
+                        0.65F,
+                        MobGunRangedFireGoal.DEFAULT_AIM_D);
         this.flyingGunGoal =
                 new WarMachineFlyingGunMoveGoal(
                         this,

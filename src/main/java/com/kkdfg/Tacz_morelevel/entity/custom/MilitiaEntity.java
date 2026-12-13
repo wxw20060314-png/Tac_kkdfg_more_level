@@ -69,6 +69,11 @@ public final class MilitiaEntity extends AbstractPlayerLikeSoldierEntity {
     }
 
     @Override
+    protected float aimK() {
+        return 0.47F;
+    }
+
+    @Override
     public String spawnArmorPoolId() {
         return "militia";
     }

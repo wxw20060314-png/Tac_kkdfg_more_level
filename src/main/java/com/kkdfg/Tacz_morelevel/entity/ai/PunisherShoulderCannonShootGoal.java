@@ -10,6 +10,8 @@ import net.minecraft.world.entity.ai.goal.Goal;
 public final class PunisherShoulderCannonShootGoal extends Goal {
 
     private final PunisherShoulderCannonEntity cannon;
+    private final MobGunPlayerLikeAimHelper.SteppedAimState aimState =
+            new MobGunPlayerLikeAimHelper.SteppedAimState();
 
     public PunisherShoulderCannonShootGoal(PunisherShoulderCannonEntity cannon) {
         this.cannon = cannon;
@@ -28,6 +30,7 @@ public final class PunisherShoulderCannonShootGoal extends Goal {
 
     @Override
     public void stop() {
+        this.aimState.reset();
         this.cannon.setTarget(null);
     }
 
@@ -41,10 +44,16 @@ public final class PunisherShoulderCannonShootGoal extends Goal {
         LivingEntity host = this.cannon.getHost();
         LivingEntity target = this.resolve();
         if (host == null || target == null) {
+            this.aimState.reset();
             return;
         }
         this.cannon.setTarget(target);
-        MobGunPlayerLikeAimHelper.applyPlayerLikeView(this.cannon, target);
+        MobGunPlayerLikeAimHelper.applyFixedAim(
+                this.cannon,
+                target,
+                this.aimState,
+                MobGunPlayerLikeAimHelper.FIXED_AIM_K,
+                MobGunPlayerLikeAimHelper.FIXED_AIM_D);
         this.cannon.yBodyRot = this.cannon.getYRot();
         boolean seen = PunisherShoulderCannonShoot.canSee(this.cannon, target);
         this.cannon.tickPlayerTargetLos(host, target, seen);

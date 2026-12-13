@@ -10,7 +10,7 @@ import com.kkdfg.Tacz_morelevel.entity.custom.AbstractDualGunSoldierEntity;
  */
 public final class WarMachineRpgFireGoal extends MobGunRangedFireGoal<AbstractDualGunSoldierEntity> {
 
-    public WarMachineRpgFireGoal(AbstractDualGunSoldierEntity mob) {
+    public WarMachineRpgFireGoal(AbstractDualGunSoldierEntity mob, float aimK) {
         super(
                 mob,
                 (float) Config.warMachineAttributes.gunRadius,
@@ -20,6 +20,8 @@ public final class WarMachineRpgFireGoal extends MobGunRangedFireGoal<AbstractDu
                 (m, t) -> true,
                 false,
                 AbstractDualGunSoldierEntity::isHoldingPreferredOffhandGun,
-                MobGunRangedFireGoal.SeeTimeTune.LEGACY);
+                MobGunRangedFireGoal.SeeTimeTune.LEGACY,
+                aimK,
+                MobGunRangedFireGoal.DEFAULT_AIM_D);
     }
 }

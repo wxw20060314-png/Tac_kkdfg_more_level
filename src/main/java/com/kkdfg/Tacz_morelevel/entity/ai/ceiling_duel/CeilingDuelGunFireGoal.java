@@ -22,6 +22,8 @@ public final class CeilingDuelGunFireGoal extends MobGunRangedFireGoal<CeilingDu
                 meleeLinearFracOfRadius,
                 attackIntervalMin,
                 seeTimeToShoot,
-                GunCombatSight.COMBAT);
+                GunCombatSight.COMBAT,
+                0.75F,
+                DEFAULT_AIM_D);
     }
 }

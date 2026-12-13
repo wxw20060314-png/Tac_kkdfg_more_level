@@ -405,8 +405,10 @@ public final class BerserkWarMachineEntity extends AbstractDualGunSoldierEntity 
                         this.requiresPreferredMainGunForCombat()
                                 ? AbstractDualGunSoldierEntity::isHoldingPreferredMainGun
                                 : null,
-                        MobGunRangedFireGoal.SeeTimeTune.LEGACY);
-        this.rpgFireGoal = new WarMachineRpgFireGoal(this);
+                        MobGunRangedFireGoal.SeeTimeTune.LEGACY,
+                        0.70F,
+                        MobGunRangedFireGoal.DEFAULT_AIM_D);
+        this.rpgFireGoal = new WarMachineRpgFireGoal(this, 0.70F);
         this.normalFireGoal =
                 new MobGunRangedFireGoal<>(
                         this,
@@ -419,7 +421,9 @@ public final class BerserkWarMachineEntity extends AbstractDualGunSoldierEntity 
                         m ->
                                 !m.isHoldingPreferredMainGun()
                                         && !m.isHoldingPreferredOffhandGun(),
-                        MobGunRangedFireGoal.SeeTimeTune.LEGACY);
+                        MobGunRangedFireGoal.SeeTimeTune.LEGACY,
+                        0.70F,
+                        MobGunRangedFireGoal.DEFAULT_AIM_D);
         this.flyingGunGoal =
                 new WarMachineFlyingGunMoveGoal(
                         this,

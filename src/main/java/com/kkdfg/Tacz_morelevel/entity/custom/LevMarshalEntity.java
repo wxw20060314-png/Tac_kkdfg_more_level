@@ -58,7 +58,7 @@ import net.minecraft.world.level.ServerLevelAccessor;
 
 /**
  * 列夫大帅：枪套士兵；小弟库（满 9）回补、三槽放出、链路保活、超距末影拉回。
- * 死亡装备掉落概率见 common 配置 {@code [levMarshalDeathDrops] equipmentDropChance}（默认 20%）。
+     * 死亡装备掉落概率见 bosses 配置 {@code [levMarshal] equipmentDropChance}（默认 40%）。
  */
 public final class LevMarshalEntity extends AbstractHolsterGunSoldierEntity {
 
@@ -132,6 +132,11 @@ public final class LevMarshalEntity extends AbstractHolsterGunSoldierEntity {
     @Override
     protected SoldierSpawnArmorProfile spawnArmorWeightProfile() {
         return SoldierSpawnArmorProfile.MERCENARY;
+    }
+
+    @Override
+    protected float aimK() {
+        return 0.61F;
     }
 
     @Override

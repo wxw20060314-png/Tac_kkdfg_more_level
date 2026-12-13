@@ -72,6 +72,11 @@ public final class DemonLordBodyguardEntity extends AbstractFriendlyCompanionEnt
         return PROFILE;
     }
 
+    @Override
+    protected float aimK() {
+        return 0.65F;
+    }
+
     private final MobGunSimThreadCoverStrafeMoveGoal<DemonLordBodyguardEntity> gunGoal =
             new MobGunSimThreadCoverStrafeMoveGoal<>(
                     this,

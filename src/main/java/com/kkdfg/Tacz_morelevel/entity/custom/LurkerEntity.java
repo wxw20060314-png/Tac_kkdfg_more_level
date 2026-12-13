@@ -90,6 +90,11 @@ public final class LurkerEntity extends AbstractPlayerLikeSoldierEntity {
     }
 
     @Override
+    protected float aimK() {
+        return 0.56F;
+    }
+
+    @Override
     protected Config.NpcAttributeStats configuredAttributeStats() {
         return Config.lurkerAttributes;
     }

@@ -402,6 +402,9 @@ public final class BossConfig {
         return new NormalShootConfigEntry(gunRadius, gunMeleeFrac, gunAttackIntervalMin, seeTimeToShoot);
     }
 
+    /** 身上装备掉落默认。主手、副手、四件盔甲各抽一次。狂化战争机器共用战争机器这一条。 */
+    private static final double DEFAULT_EQUIPMENT_DROP_CHANCE = 0.4D;
+
     static final CombatUnitConfig.SpecEntry WAR_MACHINE = defineWarMachine();
     static final CombatUnitConfig.SpecEntry BOMB_BABY = defineBombBaby();
     static final CeilingDuelConfigEntry CEILING_DUEL = defineCeilingDuel();
@@ -457,6 +460,51 @@ public final class BossConfig {
         return GUN_STRAFE_SPEED_MODIFIER_SCALE_B;
     }
 
+    /** Cloth：战争机器（含狂化）装备掉落。 */
+    public static ForgeConfigSpec.DoubleValue warMachineEquipmentDropChance() {
+        return WAR_MACHINE.equipmentDropChance();
+    }
+
+    /** Cloth：炸弹宝宝装备掉落。 */
+    public static ForgeConfigSpec.DoubleValue bombBabyEquipmentDropChance() {
+        return BOMB_BABY.equipmentDropChance();
+    }
+
+    /** Cloth：对掏枪与护甲掉落。头盔走 {@code helmetDropChance}。 */
+    public static ForgeConfigSpec.DoubleValue ceilingDuelEquipmentDropChance() {
+        return CEILING_DUEL.unit().equipmentDropChance();
+    }
+
+    /** Cloth：歼灭者装备掉落。 */
+    public static ForgeConfigSpec.DoubleValue annihilatorEquipmentDropChance() {
+        return ANNIHILATOR.equipmentDropChance();
+    }
+
+    /** Cloth：判罚者装备掉落。 */
+    public static ForgeConfigSpec.DoubleValue punisherEquipmentDropChance() {
+        return PUNISHER.equipmentDropChance();
+    }
+
+    /** Cloth：机械牛仔装备掉落。 */
+    public static ForgeConfigSpec.DoubleValue mechanicalCowboyEquipmentDropChance() {
+        return MECHANICAL_COWBOY.equipmentDropChance();
+    }
+
+    /** Cloth：毒蝎装备掉落。 */
+    public static ForgeConfigSpec.DoubleValue scorpionEquipmentDropChance() {
+        return SCORPION.equipmentDropChance();
+    }
+
+    /** Cloth：列夫大帅装备掉落。 */
+    public static ForgeConfigSpec.DoubleValue levMarshalEquipmentDropChance() {
+        return LEV_MARSHAL.equipmentDropChance();
+    }
+
+    /** Cloth：炸弹视野装备掉落。 */
+    public static ForgeConfigSpec.DoubleValue bombSightEquipmentDropChance() {
+        return BOMB_SIGHT.unit().equipmentDropChance();
+    }
+
     private BossConfig() {}
 
     private static CombatUnitConfig.SpecEntry defineWarMachine() {
@@ -472,7 +520,7 @@ public final class BossConfig {
                 attrs,
                 CombatUnitConfig.DEFAULT_NPC_COMBAT_GOAL_VALUES[CombatUnitConfig.SUPER_SPECIAL_NPC_DEFAULT_INDEX],
                 null,
-                0.2D,
+                DEFAULT_EQUIPMENT_DROP_CHANCE,
                 CombatGoalSection.none());
     }
 
@@ -488,7 +536,7 @@ public final class BossConfig {
                 CombatUnitConfig.DEFAULT_NPC_ATTRIBUTE_VALUES[superSpecialIndex],
                 CombatUnitConfig.DEFAULT_NPC_COMBAT_GOAL_VALUES[superSpecialIndex],
                 null,
-                0.2D);
+                DEFAULT_EQUIPMENT_DROP_CHANCE);
     }
 
     record CeilingDuelConfigEntry(
@@ -509,7 +557,7 @@ public final class BossConfig {
                         CombatUnitConfig.DEFAULT_NPC_COMBAT_GOAL_VALUES[
                                 CombatUnitConfig.SUPER_SPECIAL_NPC_DEFAULT_INDEX],
                         null,
-                        0.2D,
+                        DEFAULT_EQUIPMENT_DROP_CHANCE,
                         null,
                         () ->
                                 helmetDropChance[0] =
@@ -531,7 +579,7 @@ public final class BossConfig {
                 CombatUnitConfig.DEFAULT_NPC_ATTRIBUTE_VALUES[superSpecialIndex],
                 CombatUnitConfig.DEFAULT_NPC_COMBAT_GOAL_VALUES[superSpecialIndex],
                 null,
-                0.2D);
+                DEFAULT_EQUIPMENT_DROP_CHANCE);
     }
 
     private static CombatUnitConfig.SpecEntry definePunisher() {
@@ -546,7 +594,7 @@ public final class BossConfig {
                 CombatUnitConfig.DEFAULT_NPC_ATTRIBUTE_VALUES[superSpecialIndex],
                 CombatUnitConfig.DEFAULT_NPC_COMBAT_GOAL_VALUES[superSpecialIndex],
                 null,
-                0.2D);
+                DEFAULT_EQUIPMENT_DROP_CHANCE);
     }
 
     private static CombatUnitConfig.SpecEntry defineMechanicalCowboy() {
@@ -561,7 +609,7 @@ public final class BossConfig {
                 CombatUnitConfig.DEFAULT_NPC_ATTRIBUTE_VALUES[superSpecialIndex],
                 CombatUnitConfig.DEFAULT_NPC_COMBAT_GOAL_VALUES[superSpecialIndex],
                 null,
-                0.2D);
+                DEFAULT_EQUIPMENT_DROP_CHANCE);
     }
 
     private static CombatUnitConfig.SpecEntry defineScorpion() {
@@ -578,7 +626,7 @@ public final class BossConfig {
                 attrs,
                 CombatUnitConfig.DEFAULT_NPC_COMBAT_GOAL_VALUES[superSpecialIndex],
                 null,
-                0.2D);
+                DEFAULT_EQUIPMENT_DROP_CHANCE);
     }
 
     private static CombatUnitConfig.SpecEntry defineSlimeCommander() {
@@ -653,7 +701,7 @@ public final class BossConfig {
                 attrs,
                 CombatUnitConfig.DEFAULT_NPC_COMBAT_GOAL_VALUES[CombatUnitConfig.MERCENARY_NPC_DEFAULT_INDEX],
                 null,
-                0.2D,
+                DEFAULT_EQUIPMENT_DROP_CHANCE,
                 CombatGoalSection.jumpOnly());
     }
 
@@ -676,7 +724,7 @@ public final class BossConfig {
                         attrs,
                         CombatUnitConfig.DEFAULT_NPC_COMBAT_GOAL_VALUES[superSpecialIndex],
                         null,
-                        0.2D,
+                        DEFAULT_EQUIPMENT_DROP_CHANCE,
                         null,
                         () ->
                                 resistanceAmplifier[0] =

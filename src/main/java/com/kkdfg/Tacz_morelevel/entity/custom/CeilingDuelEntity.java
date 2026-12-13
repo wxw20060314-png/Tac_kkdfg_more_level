@@ -77,7 +77,7 @@ import net.minecraft.world.level.ServerLevelAccessor;
  * 走位由导演驱动 {@link CeilingDuelManeuverPhase}（BASE↔SKILL↔BRIDGE）。
  * <p>BASE→技能：空/准入失败不转；技能失败可用 {@link #failToBase()} 直回基础。
  * <p>死亡装备掉落见 common 配置 {@code [ceilingDuelDeathDrops]}：
- * 头盔默认 100%（{@code helmetDropChance}），其余同其它 Boss 默认 20%（{@code equipmentDropChance}）。
+     * 头盔默认 100%（{@code helmetDropChance}），其余装备默认 40%（{@code equipmentDropChance}）。
  */
 public final class CeilingDuelEntity extends AbstractHolsterGunSoldierEntity {
 

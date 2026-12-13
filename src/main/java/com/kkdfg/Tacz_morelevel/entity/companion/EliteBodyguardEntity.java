@@ -72,6 +72,11 @@ public final class EliteBodyguardEntity extends AbstractFriendlyCompanionEntity 
         return PROFILE;
     }
 
+    @Override
+    protected float aimK() {
+        return 0.61F;
+    }
+
     private final MobGunSimThreadCoverStrafeMoveGoal<EliteBodyguardEntity> gunGoal =
             new MobGunSimThreadCoverStrafeMoveGoal<>(
                     this,

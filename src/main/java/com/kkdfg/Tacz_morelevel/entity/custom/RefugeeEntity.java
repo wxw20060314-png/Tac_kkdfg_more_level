@@ -101,7 +101,9 @@ public final class RefugeeEntity extends AbstractPlayerLikeSoldierEntity {
                 attrs.gunAttackIntervalMin,
                 attrs.seeTimeToShoot,
                 GunCombatSight.COMBAT,
-                true);
+                true,
+                0.42F,
+                MobGunRangedFireGoal.DEFAULT_AIM_D);
     }
 
     @Override

@@ -212,7 +212,7 @@ public class ModEntityLootTablesProvider extends EntityLootSubProvider {
                         5));
     }
 
-    /** 炸弹宝宝：装备掉落走 20% 槽位概率；实体表暂空。 */
+    /** 炸弹宝宝：装备掉落走槽位概率（默认 40%）；实体表暂空。 */
     private void bombBabyDrops() {
         this.add(ModEntities.BOMB_BABY.get(), LootTable.lootTable());
     }

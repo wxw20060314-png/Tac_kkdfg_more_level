@@ -108,12 +108,6 @@ public final class Config {
                     "1.0 = unchanged.")
             .defineInRange("npcOutgoingDamageToPlayerScale", 1.0, 0.01, 100.0);
 
-    private static final ForgeConfigSpec.DoubleValue AIM_REMAINING_FRACTION = BUILDER
-            .comment(
-                    "Fraction of aim angle error kept each tick by stepped gun aim.",
-                    "0 = snap onto the target in one tick, 1 = do not turn. Default 1/3 keeps a 2/3 step.")
-            .defineInRange("aimRemainingFraction", 1.0D / 3.0D, 0.0D, 1.0D);
-
     private static final ForgeConfigSpec.DoubleValue PLAYER_DAMAGE_TO_SOLDIER_SCALE = BUILDER
             .comment(
                     "Multiplier for player damage to player-like soldiers, including holster, dual-gun,",
@@ -162,11 +156,6 @@ public final class Config {
         return NPC_OUTGOING_DAMAGE_TO_PLAYER_SCALE;
     }
 
-    /** Cloth：步进瞄准每拍保留的角度差比例。 */
-    public static ForgeConfigSpec.DoubleValue aimRemainingFractionSpec() {
-        return AIM_REMAINING_FRACTION;
-    }
-
     /** Cloth：玩家对敌对士兵伤害倍率。 */
     public static ForgeConfigSpec.DoubleValue playerDamageToSoldierScaleSpec() {
         return PLAYER_DAMAGE_TO_SOLDIER_SCALE;
@@ -185,6 +174,11 @@ public final class Config {
     /** Cloth：玩家对友方伤害倍率。 */
     public static ForgeConfigSpec.DoubleValue playerDamageToFriendScaleSpec() {
         return PLAYER_DAMAGE_TO_FRIEND_SCALE;
+    }
+
+    /** Cloth：普通兵与警察的装备掉落。 */
+    public static ForgeConfigSpec.DoubleValue equipmentDropChanceSpec() {
+        return EQUIPMENT_DROP_CHANCE;
     }
 
     /** 从已加载的 common Spec 刷新运行时字段（Cloth 保存后调用）。 */
@@ -237,7 +231,7 @@ public final class Config {
     public static double mechanicalCowboyMaxHealth = 20.0D;
     public static double mechanicalCowboyAttackDamage = 2.0D;
     public static double mechanicalCowboyGunGoalSpeedModifier = 1.2D;
-    public static float mechanicalCowboyEquipmentDropChance = 0.2F;
+    public static float mechanicalCowboyEquipmentDropChance = 0.4F;
 
     /** {@code [scorpion]}：毒蝎（枪套 M107 卓越）；交火 100 / 近战带 20 / 侧移外 80 内 40。 */
     public static NpcAttributeStats scorpionAttributes;
@@ -878,15 +872,15 @@ public final class Config {
     }
 
     public static float equipmentDropChance = 0.04f;
-    public static float warMachineEquipmentDropChance = 0.2f;
-    public static float annihilatorEquipmentDropChance = 0.2f;
-    public static float punisherEquipmentDropChance = 0.2f;
-    public static float scorpionEquipmentDropChance = 0.2f;
-    public static float bombBabyEquipmentDropChance = 0.2f;
-    public static float levMarshalEquipmentDropChance = 0.2f;
-    public static float bombSightEquipmentDropChance = 0.2f;
+    public static float warMachineEquipmentDropChance = 0.4f;
+    public static float annihilatorEquipmentDropChance = 0.4f;
+    public static float punisherEquipmentDropChance = 0.4f;
+    public static float scorpionEquipmentDropChance = 0.4f;
+    public static float bombBabyEquipmentDropChance = 0.4f;
+    public static float levMarshalEquipmentDropChance = 0.4f;
+    public static float bombSightEquipmentDropChance = 0.4f;
     public static float mysteriousMerchantEquipmentDropChance = 0.2f;
-    public static float ceilingDuelEquipmentDropChance = 0.2f;
+    public static float ceilingDuelEquipmentDropChance = 0.4f;
     public static float ceilingDuelHelmetDropChance = 1.0f;
 
     public static float molotovFireDamage = 5.0f;
@@ -908,8 +902,6 @@ public final class Config {
     public static double flashbangPointBlankFactor = 0.07;
     /** NPC 对玩家伤害倍率；对应 common.toml {@code npcOutgoingDamageToPlayerScale}（0.01–100，默认 1）。 */
     public static float npcOutgoingDamageToPlayerScale = 1.0f;
-    /** 步进瞄准每拍保留的角度差；对应 {@code aimRemainingFraction}（0–1，默认 1/3）。 */
-    public static float aimRemainingFraction = 1.0f / 3.0f;
     /** 玩家对敌对士兵伤害倍率；对应 {@code playerDamageToSoldierScale}。 */
     public static float playerDamageToSoldierScale = 1.0f;
     /** 玩家对中立持枪 NPC 伤害倍率；对应 {@code playerDamageToNeutralNpcScale}。 */
@@ -991,7 +983,6 @@ public final class Config {
         flashbangBaseDurationSeconds = FLASHBANG_BASE_DURATION_SECONDS.get();
         flashbangPointBlankFactor = FLASHBANG_POINT_BLANK_FACTOR.get();
         npcOutgoingDamageToPlayerScale = NPC_OUTGOING_DAMAGE_TO_PLAYER_SCALE.get().floatValue();
-        aimRemainingFraction = AIM_REMAINING_FRACTION.get().floatValue();
         playerDamageToSoldierScale = PLAYER_DAMAGE_TO_SOLDIER_SCALE.get().floatValue();
         playerDamageToNeutralNpcScale = PLAYER_DAMAGE_TO_NEUTRAL_NPC_SCALE.get().floatValue();
         playerDamageToSlimeScale = PLAYER_DAMAGE_TO_SLIME_SCALE.get().floatValue();

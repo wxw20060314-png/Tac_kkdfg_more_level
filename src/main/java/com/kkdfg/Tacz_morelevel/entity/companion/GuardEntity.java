@@ -156,7 +156,9 @@ public final class GuardEntity extends AbstractSoldierArrangeFriendEntity
                 (float) attrs.gunMeleeFrac,
                 attrs.gunAttackIntervalMin,
                 attrs.seeTimeToShoot,
-                GunCombatSight.COMBAT);
+                GunCombatSight.COMBAT,
+                0.61F,
+                MobGunRangedFireGoal.DEFAULT_AIM_D);
     }
 
     @Override
