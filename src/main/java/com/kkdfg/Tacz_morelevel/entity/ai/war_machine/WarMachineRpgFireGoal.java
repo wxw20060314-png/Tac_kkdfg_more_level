@@ -20,7 +20,6 @@ public final class WarMachineRpgFireGoal extends MobGunRangedFireGoal<AbstractDu
                 (m, t) -> true,
                 false,
                 AbstractDualGunSoldierEntity::isHoldingPreferredOffhandGun,
-                MobGunRangedFireGoal.SeeTimeTune.LEGACY,
                 aimK,
                 MobGunRangedFireGoal.DEFAULT_AIM_D);
     }

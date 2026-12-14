@@ -65,6 +65,7 @@ public class HorseMountGoal extends Goal {
         AbstractHorse mount = this.horse;
         this.horse = null;
         if (mount != null && mount.isAlive() && !mount.isVehicle()) {
+            mount.setTamed(true);
             this.mob.startRiding(mount, true);
         }
     }

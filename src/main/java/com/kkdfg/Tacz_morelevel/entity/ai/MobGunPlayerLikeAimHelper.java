@@ -2,6 +2,7 @@ package com.kkdfg.Tacz_morelevel.entity.ai;
 
 import com.kkdfg.Tacz_morelevel.api.TaczCrawlCapableMob;
 import java.util.Optional;
+import javax.annotation.Nullable;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
@@ -35,6 +36,8 @@ public final class MobGunPlayerLikeAimHelper {
     private static final float AIM_D_JITTER = 0.02F;
     /** 剩余 yaw 大于此值时不转 pitch，并把 pitch 速度归零。 */
     private static final float PITCH_UNLOCK_YAW_DEG = 60.0F;
+    /** 状态 3：头相对目标允许的水平夹角。超出则改朝这个边界靠。 */
+    private static final float MOVE_AIM_YAW_LIMIT_DEG = 55.0F;
 
     /** 每个射击 Goal 持有自己的实例，不与肩炮、投掷或其他实体共享历史。 */
     public static final class SteppedAimState {
@@ -56,6 +59,20 @@ public final class MobGunPlayerLikeAimHelper {
             pitchError = 0.0F;
             yawVelocity = 0.0F;
             pitchVelocity = 0.0F;
+        }
+
+        /** 上一拍记下的瞄点。没有时为空。 */
+        public Vec3 storedAimPoint() {
+            return this.lastAimPoint;
+        }
+
+        /** 丢掉预存瞄点，并清掉阻尼角速度。 */
+        public void clearStoredAim() {
+            this.lastAimPoint = null;
+            this.yawError = 0.0F;
+            this.pitchError = 0.0F;
+            this.yawVelocity = 0.0F;
+            this.pitchVelocity = 0.0F;
         }
     }
 
@@ -126,18 +143,33 @@ public final class MobGunPlayerLikeAimHelper {
             state.reset();
             return;
         }
+        if (state.lastTarget != target) {
+            state.yawVelocity = 0.0F;
+            state.pitchVelocity = 0.0F;
+        }
+        Vec3 aim = findAimPoint(shooter, target).orElseGet(() -> target.getEyePosition(1.0F));
+        applySteppedAim(shooter, aim, state, aimK, aimD);
+        state.lastTarget = target;
+    }
+
+    /**
+     * 阻尼转向给定世界坐标，并把该坐标记成下一拍回正用的预存点。
+     * 不自己选头、身、脚。
+     */
+    public static void applySteppedAim(
+            LivingEntity shooter, Vec3 aim, SteppedAimState state, float aimK, float aimD) {
+        if (shooter == null || aim == null) {
+            return;
+        }
         int tick = shooter.tickCount;
         Level level = shooter.level();
         if (state.lastLevel == level && state.lastTick == tick) {
-            return; // 同一 Goal 同 tick 被重复调用时，不重复逼近。
+            return;
         }
-        boolean hasHistory = state.lastAimPoint != null && state.lastTarget == target
-                && state.lastLevel == level && state.lastTick == tick - 1;
-        // 保留现有选点与遮挡回退规则；此次不改视线和开火策略，包括 RPG 的特殊规则。
-        Vec3 aim = findAimPoint(shooter, target).orElseGet(() -> target.getEyePosition(1.0F));
+        boolean hasHistory = state.lastAimPoint != null && state.lastLevel == level && state.lastTick == tick - 1;
         float targetYaw = computeYawToward(shooter, aim);
         float targetPitch = computePitchToward(shooter, aim);
-        float yaw = shooter.getYRot();
+        float yaw = shooter.yHeadRot;
         float pitch = shooter.getXRot();
         if (hasHistory) {
             Vec3 eye = shooter.getEyePosition(1.0F);
@@ -145,18 +177,12 @@ public final class MobGunPlayerLikeAimHelper {
             double oldDz = state.lastAimPoint.z - eye.z;
             double newDx = aim.x - eye.x;
             double newDz = aim.z - eye.z;
-            // 正上/正下方的水平角无定义，不使用这一轴的历史补偿。
             if (oldDx * oldDx + oldDz * oldDz >= 1.0E-8D
                     && newDx * newDx + newDz * newDz >= 1.0E-8D) {
                 float referenceYaw = computeYawToward(shooter, state.lastAimPoint);
                 float compensatedYaw = referenceYaw - state.yawError;
-                // 选择离当前角度最近的等价表示，避免 +180/-180 处出现视觉绕圈。
                 yaw += Mth.wrapDegrees(compensatedYaw - yaw);
             }
-        }
-        if (state.lastTarget != target) {
-            state.yawVelocity = 0.0F;
-            state.pitchVelocity = 0.0F;
         }
         float actualK = aimK + shooter.getRandom().nextFloat() * (AIM_K_JITTER * 2.0F) - AIM_K_JITTER;
         float actualD = aimD + shooter.getRandom().nextFloat() * (AIM_D_JITTER * 2.0F) - AIM_D_JITTER;
@@ -178,19 +204,50 @@ public final class MobGunPlayerLikeAimHelper {
                 state.pitchVelocity = pitch - pitchBefore;
             }
         }
-        shooter.setYRot(yaw);
         shooter.setYHeadRot(yaw);
         shooter.setXRot(pitch);
         if (shooter instanceof TaczCrawlCapableMob crawl && crawl.isTaczCrawling()) {
             shooter.yBodyRot = yaw;
         }
-        // 必须保存本次步进后的误差和本次瞄点，下一 tick 才能保持同一补偿基准。
         state.yawError = remainingYaw;
         state.pitchError = targetPitch - pitch;
         state.lastAimPoint = aim;
-        state.lastTarget = target;
         state.lastLevel = level;
         state.lastTick = tick;
+    }
+
+    /**
+     * 状态 3：头朝逻辑朝向每拍最多转 3 度。骑着生物时用直接坐骑的逻辑朝向，不再往下找。
+     * 这一步离目标超过 {@link #MOVE_AIM_YAW_LIMIT_DEG} 时，改为朝该边界靠，仍最多 3 度。
+     * pitch 每拍最多向 0 收 3 度。不写逻辑朝向。
+     */
+    public static void faceMovement(LivingEntity shooter, @Nullable LivingEntity target) {
+        if (shooter == null) {
+            return;
+        }
+        float logical = shooter.getYRot();
+        if (shooter.getVehicle() instanceof LivingEntity mount) {
+            logical = mount.getYRot();
+        }
+        float head = shooter.yHeadRot;
+        float yawStep = Mth.clamp(Mth.wrapDegrees(logical - head), -3.0F, 3.0F);
+        float yaw = Mth.wrapDegrees(head + yawStep);
+        if (target != null && target.isAlive() && shooter.level() == target.level()) {
+            float targetYaw = computeYawToward(shooter, target);
+            float offset = Mth.wrapDegrees(yaw - targetYaw);
+            if (offset > MOVE_AIM_YAW_LIMIT_DEG || offset < -MOVE_AIM_YAW_LIMIT_DEG) {
+                float edge = Mth.wrapDegrees(
+                        targetYaw + Mth.clamp(offset, -MOVE_AIM_YAW_LIMIT_DEG, MOVE_AIM_YAW_LIMIT_DEG));
+                float edgeStep = Mth.clamp(Mth.wrapDegrees(edge - head), -3.0F, 3.0F);
+                yaw = Mth.wrapDegrees(head + edgeStep);
+            }
+        }
+        float pitch = shooter.getXRot() + Mth.clamp(0.0F - shooter.getXRot(), -3.0F, 3.0F);
+        shooter.setYHeadRot(yaw);
+        shooter.setXRot(Mth.clamp(pitch, -90.0F, 90.0F));
+        if (shooter instanceof TaczCrawlCapableMob crawl && crawl.isTaczCrawling()) {
+            shooter.yBodyRot = yaw;
+        }
     }
 
     /**

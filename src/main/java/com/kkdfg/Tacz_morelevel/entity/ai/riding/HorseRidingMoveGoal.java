@@ -108,6 +108,8 @@ public class HorseRidingMoveGoal extends Goal {
         if (target == null || !(this.mob.getVehicle() instanceof AbstractHorse horse)) {
             return;
         }
+        // 原版受伤有三分之一概率起立。交火时每拍清掉。
+        horse.setStanding(false);
         RidingMoveControl ridingMove = this.paths.ridingMoveControl();
         if (ridingMove == null) {
             return;

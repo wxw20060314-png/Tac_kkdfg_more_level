@@ -1290,9 +1290,6 @@ public abstract class AbstractSlimeExperimentEntity extends Monster
             TaczGunMobHelper.normalizeFireModeIfInvalid(main);
             TaczGunMobHelper.preferAutoFireModeForMobMainHandGun(main);
         }
-        if (this.isGunCombatAiming()) {
-            this.yHeadRot = this.getYRot();
-        }
     }
 
     @Override
@@ -1306,11 +1303,11 @@ public abstract class AbstractSlimeExperimentEntity extends Monster
         if (dh != null) {
             dh.sprintTimeS = 0.0F;
         }
-        ShootResult result = op.shoot(this::getXRot, this::getYRot);
+        ShootResult result = op.shoot(this::getXRot, () -> this.yHeadRot);
         if (result == ShootResult.IS_SPRINTING && dh != null) {
             dh.sprintTimeS = 0.0F;
             this.setSprinting(false);
-            result = op.shoot(this::getXRot, this::getYRot);
+            result = op.shoot(this::getXRot, () -> this.yHeadRot);
         }
         if (result == ShootResult.NOT_DRAW || result == ShootResult.IS_DRAWING) {
             op.draw(this::getMainHandItem);

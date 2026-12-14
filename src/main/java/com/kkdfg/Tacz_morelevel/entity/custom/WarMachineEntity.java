@@ -393,7 +393,6 @@ public final class WarMachineEntity extends AbstractDualGunSoldierEntity impleme
                         this.requiresPreferredMainGunForCombat()
                                 ? AbstractDualGunSoldierEntity::isHoldingPreferredMainGun
                                 : null,
-                        MobGunRangedFireGoal.SeeTimeTune.LEGACY,
                         0.65F,
                         MobGunRangedFireGoal.DEFAULT_AIM_D);
         this.rpgFireGoal = new WarMachineRpgFireGoal(this, 0.65F);
@@ -409,7 +408,6 @@ public final class WarMachineEntity extends AbstractDualGunSoldierEntity impleme
                         m ->
                                 !m.isHoldingPreferredMainGun()
                                         && !m.isHoldingPreferredOffhandGun(),
-                        MobGunRangedFireGoal.SeeTimeTune.LEGACY,
                         0.65F,
                         MobGunRangedFireGoal.DEFAULT_AIM_D);
         this.flyingGunGoal =

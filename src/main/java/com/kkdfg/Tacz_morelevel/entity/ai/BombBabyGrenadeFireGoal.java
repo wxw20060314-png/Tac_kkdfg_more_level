@@ -135,7 +135,6 @@ public final class BombBabyGrenadeFireGoal extends Goal {
 
     private void applyHeldAim() {
         float xRot = Mth.clamp(-this.heldPitchElevationDeg, -90.0F, 90.0F);
-        this.mob.setYRot(this.heldYawDeg);
         this.mob.setYHeadRot(this.heldYawDeg);
         this.mob.setYBodyRot(this.heldYawDeg);
         this.mob.setXRot(xRot);

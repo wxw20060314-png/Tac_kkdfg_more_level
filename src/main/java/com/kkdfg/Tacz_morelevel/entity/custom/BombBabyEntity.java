@@ -336,7 +336,6 @@ public final class BombBabyEntity extends AbstractDualGunSoldierEntity {
                         m ->
                                 !m.isHoldingPreferredMainGun()
                                         && !m.isHoldingPreferredOffhandGun(),
-                        MobGunRangedFireGoal.SeeTimeTune.DEFAULT,
                         0.65F,
                         MobGunRangedFireGoal.DEFAULT_AIM_D);
         this.goalSelector.addGoal(3, this.normalFireGoal);

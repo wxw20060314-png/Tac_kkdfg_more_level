@@ -106,7 +106,10 @@ public final class NpcThrowGrenadeGoal extends Goal {
         if(this.mob.getRandom().nextInt(this.chancetofire) != 1) {
             return;
         }
-        MobGunPlayerLikeAimHelper.applyPlayerLikeView(this.mob, target);
+        Vec3 aim = MobGunPlayerLikeAimHelper.findAimPoint(this.mob, target)
+                .orElseGet(() -> target.getEyePosition(1.0F));
+        this.mob.setYHeadRot(MobGunPlayerLikeAimHelper.computeYawToward(this.mob, aim));
+        this.mob.setXRot(MobGunPlayerLikeAimHelper.computePitchToward(this.mob, aim));
         level.playSound(
                 null,
                 this.mob.getX(),
@@ -119,7 +122,7 @@ public final class NpcThrowGrenadeGoal extends Goal {
         GrenadeEntity grenade = new GrenadeEntity(level, this.mob);
         grenade.setFuseTicks(LAUNCHED_GRENADE_TICKS_UNTIL_DETONATION);
         grenade.setItem(new ItemStack(ModItems.GRENADE.get()));
-        grenade.shootFromRotation(this.mob, this.mob.getXRot(), this.mob.getYRot(), 0.0F, THROW_SPEED, 1.0F);
+        grenade.shootFromRotation(this.mob, this.mob.getXRot(), this.mob.yHeadRot, 0.0F, THROW_SPEED, 1.0F);
         level.addFreshEntity(grenade);
         this.mob.swing(InteractionHand.MAIN_HAND, true);
         this.threwThisCycle = true;

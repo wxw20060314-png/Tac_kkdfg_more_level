@@ -16,24 +16,16 @@ import net.minecraft.world.entity.monster.RangedAttackMob;
 /**
  * 通用枪械射击 Goal：仅占 {@link Flag#LOOK}；走位由 {@link MobGunRangedMoveGoal} 等负责。
  * <p>节奏：默认近战腰射可连发、中远距点射；{@code tapFireRhythm} 时近战也走点射间隔（难民）。
- * <p>通视记忆默认 {@link SeeTimeTune#DEFAULT}（上限 40、断视 −4）；战争机器等用 {@link SeeTimeTune#LEGACY}。
+ * <p>通视记忆：上限 40，断视每拍 −4，视线翻转不清零。中远距开枪仍要攒够 {@code seeTimeToShoot}。
+ * <p>有目标就每拍阻尼瞄准。头、身、脚都不通时仍朝眼睛转。看见与否只决定开枪。
  */
 public class MobGunRangedFireGoal<T extends Mob & RangedAttackMob> extends Goal
         implements MobGunSoldierRangedGoal {
 
-    /**
-     * 射击通视累计参数。
-     *
-     * @param max 上限
-     * @param decayPerMissTick 断视每 tick 递减
-     * @param resetOnLosFlip 通视与「曾看见」翻转时是否清零
-     */
-    public record SeeTimeTune(int max, int decayPerMissTick, boolean resetOnLosFlip) {
-        /** 士兵等：上限 40，断视 −4，无翻转清零。 */
-        public static final SeeTimeTune DEFAULT = new SeeTimeTune(40, 4, false);
-        /** 旧版：上限 1000，断视 −1，翻转清零（战争机器）。 */
-        public static final SeeTimeTune LEGACY = new SeeTimeTune(1000, 1, true);
-    }
+    /** 通视记忆上限。 */
+    private static final int SEE_TIME_MAX = 40;
+    /** 看不见时每拍减去的通视记忆。 */
+    private static final int SEE_TIME_DECAY = 4;
 
     /** 二阶阻尼拉力。现有构造都传这个，具体兵种以后再接。 */
     public static final float DEFAULT_AIM_K = 0.45F;
@@ -48,12 +40,12 @@ public class MobGunRangedFireGoal<T extends Mob & RangedAttackMob> extends Goal
     private final GunCombatSight sight;
     private final boolean tapFireRhythm;
     @Nullable private final Predicate<T> extraCanUse;
-    private final SeeTimeTune seeTimeTune;
     private final float aimK;
     private final float aimD;
 
     private int attackTime;
     private int seeTime;
+    @Nullable private LivingEntity trackedTarget;
     /** Goal 私有的步进历史；每轮启动、停止或换目标时从实际朝向重新开始。 */
     private final MobGunPlayerLikeAimHelper.SteppedAimState aimState =
             new MobGunPlayerLikeAimHelper.SteppedAimState();
@@ -111,7 +103,6 @@ public class MobGunRangedFireGoal<T extends Mob & RangedAttackMob> extends Goal
                 sight,
                 false,
                 null,
-                SeeTimeTune.DEFAULT,
                 aimK,
                 aimD);
     }
@@ -135,7 +126,6 @@ public class MobGunRangedFireGoal<T extends Mob & RangedAttackMob> extends Goal
                 sight,
                 tapFireRhythm,
                 null,
-                SeeTimeTune.DEFAULT,
                 aimK,
                 aimD);
     }
@@ -177,29 +167,6 @@ public class MobGunRangedFireGoal<T extends Mob & RangedAttackMob> extends Goal
                 sight,
                 tapFireRhythm,
                 extraCanUse,
-                SeeTimeTune.DEFAULT);
-    }
-
-    public MobGunRangedFireGoal(
-            T mob,
-            float attackRadius,
-            float meleeLinearFracOfRadius,
-            int attackIntervalMin,
-            int seeTimeToShoot,
-            GunCombatSight sight,
-            boolean tapFireRhythm,
-            @Nullable Predicate<T> extraCanUse,
-            SeeTimeTune seeTimeTune) {
-        this(
-                mob,
-                attackRadius,
-                meleeLinearFracOfRadius,
-                attackIntervalMin,
-                seeTimeToShoot,
-                sight,
-                tapFireRhythm,
-                extraCanUse,
-                seeTimeTune,
                 DEFAULT_AIM_K,
                 DEFAULT_AIM_D);
     }
@@ -213,7 +180,6 @@ public class MobGunRangedFireGoal<T extends Mob & RangedAttackMob> extends Goal
             GunCombatSight sight,
             boolean tapFireRhythm,
             @Nullable Predicate<T> extraCanUse,
-            SeeTimeTune seeTimeTune,
             float aimK,
             float aimD) {
         this.mob = mob;
@@ -226,7 +192,6 @@ public class MobGunRangedFireGoal<T extends Mob & RangedAttackMob> extends Goal
         this.sight = sight != null ? sight : GunCombatSight.COMBAT;
         this.tapFireRhythm = tapFireRhythm;
         this.extraCanUse = extraCanUse;
-        this.seeTimeTune = seeTimeTune != null ? seeTimeTune : SeeTimeTune.DEFAULT;
         this.aimK = aimK;
         this.aimD = aimD;
         this.setFlags(EnumSet.of(Flag.LOOK));
@@ -276,10 +241,9 @@ public class MobGunRangedFireGoal<T extends Mob & RangedAttackMob> extends Goal
 
     @Override
     public void start() {
-        this.aimState.reset();
+        this.resetAim();
         this.mob.setAggressive(true);
         this.attackTime = this.attackIntervalMin / 2;
-        this.seeTime = 0;
         if (!this.mob.level().isClientSide()) {
             IGunOperator op = IGunOperator.fromLivingEntity(this.mob);
             op.initialData();
@@ -289,8 +253,7 @@ public class MobGunRangedFireGoal<T extends Mob & RangedAttackMob> extends Goal
 
     @Override
     public void stop() {
-        this.aimState.reset();
-        this.seeTime = 0;
+        this.resetAim();
         this.attackTime = 0;
         this.mob.setAggressive(false);
         if (!this.mob.level().isClientSide()) {
@@ -298,26 +261,32 @@ public class MobGunRangedFireGoal<T extends Mob & RangedAttackMob> extends Goal
         }
     }
 
+    /** 进入、退出、失去目标时清掉看见记忆和阻尼速度。 */
+    private void resetAim() {
+        this.seeTime = 0;
+        this.trackedTarget = null;
+        this.aimState.reset();
+    }
+
     @Override
     public void tick() {
         LivingEntity target = this.mob.getTarget();
         if (target == null) {
-            this.aimState.reset();
+            this.resetAim();
             return;
         }
         this.mob.setSprinting(false);
         double distSqr = this.mob.distanceToSqr(target.getX(), target.getY(), target.getZ());
         boolean hasLineOfSight = this.hasGunLineOfSight(target);
-        if (this.seeTimeTune.resetOnLosFlip()) {
-            boolean hadSeeTime = this.seeTime > 0;
-            if (hasLineOfSight != hadSeeTime) {
-                this.seeTime = 0;
-            }
+        if (this.trackedTarget != target) {
+            this.seeTime = 0;
+            this.aimState.reset();
+            this.trackedTarget = target;
         }
         if (hasLineOfSight) {
-            this.seeTime = Math.min(this.seeTime + 1, this.seeTimeTune.max());
+            this.seeTime = Math.min(this.seeTime + 1, SEE_TIME_MAX);
         } else {
-            this.seeTime = Math.max(this.seeTime - this.seeTimeTune.decayPerMissTick(), 0);
+            this.seeTime = Math.max(this.seeTime - SEE_TIME_DECAY, 0);
         }
         MobGunPlayerLikeAimHelper.applySteppedPlayerLikeView(
                 this.mob, target, this.aimState, this.aimK, this.aimD);
@@ -370,4 +339,5 @@ public class MobGunRangedFireGoal<T extends Mob & RangedAttackMob> extends Goal
             this.attackTime = this.attackIntervalMin;
         }
     }
+
 }
