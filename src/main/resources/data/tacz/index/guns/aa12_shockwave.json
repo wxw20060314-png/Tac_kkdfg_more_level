@@ -1,6 +1,6 @@
 {
   "name": "tacz.gun.aa12_shockwave.name",
-  "display": "tacz:aa12_display",
+  "display": "tacz_morelevel:aa12_shockwave_display",
   "data": "tacz:aa12_shockwave_data",
   "type": "shotgun",
   "sort": 201

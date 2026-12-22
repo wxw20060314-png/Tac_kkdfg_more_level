@@ -1,6 +1,6 @@
 {
   "name": "tacz.gun.rpg7_legendary.name",
-  "display": "tacz:rpg7_display",
+  "display": "tacz_morelevel:rpg7_legendary_display",
   "data": "tacz:rpg7_legendary_data",
   "tooltip": "tacz.gun.rpg7_legendary.desc",
   "type": "rpg",

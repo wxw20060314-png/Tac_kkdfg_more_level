@@ -86,6 +86,7 @@ public final class MysteriousMerchantEntity extends AbstractNeutralGunNpcEntity
 
     public MysteriousMerchantEntity(EntityType<? extends MysteriousMerchantEntity> type, Level level) {
         super(type, level);
+        this.xpReward = 100;
         this.goalSelector.addGoal(3, new HorseMountGoal(this));
         this.goalSelector.addGoal(3, new HorseDismountGoal(this));
         this.goalSelector.addGoal(3, new HorseArmorEquipGoal(this));

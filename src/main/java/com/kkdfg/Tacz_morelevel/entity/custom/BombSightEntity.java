@@ -127,6 +127,7 @@ public final class BombSightEntity extends AbstractHolsterGunSoldierEntity {
 
     public BombSightEntity(EntityType<? extends Monster> type, Level level) {
         super(type, level);
+        this.xpReward = 1000;
         this.bossEvent.setProgress(this.getHealth() / this.getMaxHealth());
         this.reassessWeaponGoal();
     }

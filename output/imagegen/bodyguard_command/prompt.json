@@ -1,0 +1,6 @@
+{
+  "tool": "image_gen",
+  "prompt": "Use case: stylized-concept. Asset: one Minecraft 16x16 inventory item sprite for a bodyguard command baton. Produce ONLY one sprite, enlarged uniformly as a strict 16 by 16 logical pixel grid, crisp square pixels, nearest-neighbor appearance, genuinely transparent background. A slim military sci-fi command baton diagonally from bottom left to top right, charcoal dark gray shaft and grip, silver metal collar, compact cyan-blue illuminated command tip with a tiny pale cyan highlight. Readable simple silhouette, limited palette, 1 logical pixel dark outlines, flat pixel-art shading, no text, no letters, no scene, no ground, no shadow, no glow outside sprite, no blur, no decorative border or visible grid. Keep all sprite pixels inside the central 14x14 cells with one cell transparent margin on each side. This will be downsampled mechanically to 16x16, so do not add details smaller than one logical pixel.",
+  "source_image": "C:/Users/kkdfg/.codex/generated_images/01a2414e-4f71-72d0-840a-593ea5ed970d/exec-972bac25-6134-4bae-8af2-d85308fdf7dd.png",
+  "processing": "Nearest-neighbor resampling to 16x16 RGBA; 256x256 nearest-neighbor preview."
+}

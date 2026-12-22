@@ -67,6 +67,7 @@ public final class ModCreativeModeTabs {
                                                 ModItems.ALL_SPAWN_EGGS.forEach(ro -> output.accept(ro.get()));
                                                 ModItems.ALL_BODYGUARD_CONTACT_ITEMS.forEach(ro -> output.accept(ro.get()));
                                                 output.accept(ModItems.BODYGUARD_STORAGE.get());
+                                                output.accept(ModItems.BODYGUARD_COMMAND.get());
                                                 ModItems.ALL_BULLETPROOF_ITEMS.forEach(ro -> output.accept(ro.get()));
                                                 ModItems.BULLETPROOF_HORSE_ARMOR_ITEMS.forEach(ro -> output.accept(ro.get()));
                                                 ModItems.SEVENTH_BLAST_BULLETPROOF_ITEMS.forEach(ro -> output.accept(ro.get()));

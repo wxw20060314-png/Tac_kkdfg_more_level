@@ -136,6 +136,7 @@ public final class BerserkWarMachineEntity extends AbstractDualGunSoldierEntity 
 
     public BerserkWarMachineEntity(EntityType<? extends Monster> type, Level level) {
         super(type, level);
+        this.xpReward = 2000;
         this.bossEvent.setProgress(this.getHealth() / this.getMaxHealth());
         this.reassessWeaponGoal();
     }

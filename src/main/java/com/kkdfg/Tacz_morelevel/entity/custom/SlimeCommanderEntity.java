@@ -106,9 +106,15 @@ public final class SlimeCommanderEntity extends AbstractSlimeExperimentEntity {
 
     public SlimeCommanderEntity(EntityType<? extends Monster> type, Level level) {
         super(type, level);
+        this.xpReward = 1000;
         this.setRootIsCommander(true);
         this.bossEvent.setProgress(this.getHealth() / this.getMaxHealth());
         this.mountCombatGoals();
+    }
+
+    @Override
+    public boolean shouldDropExperience() {
+        return true;
     }
 
     @Override

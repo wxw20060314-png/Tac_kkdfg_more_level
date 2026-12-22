@@ -112,6 +112,7 @@ public final class LevMarshalEntity extends AbstractHolsterGunSoldierEntity {
 
     public LevMarshalEntity(EntityType<? extends Monster> type, Level level) {
         super(type, level);
+        this.xpReward = 1000;
         this.goalSelector.addGoal(3, new HorseMountGoal(this));
         this.goalSelector.addGoal(3, new HorseDismountGoal(this));
         this.goalSelector.addGoal(3, new HorseArmorEquipGoal(this));

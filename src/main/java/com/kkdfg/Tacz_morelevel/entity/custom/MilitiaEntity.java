@@ -57,6 +57,7 @@ public final class MilitiaEntity extends AbstractPlayerLikeSoldierEntity {
 
     public MilitiaEntity(EntityType<? extends Monster> type, Level level) {
         super(type, level);
+        this.xpReward = 10;
         this.goalSelector.addGoal(3, new HorseMountGoal(this));
         this.goalSelector.addGoal(3, new HorseDismountGoal(this));
         this.goalSelector.addGoal(3, new HorseArmorEquipGoal(this));

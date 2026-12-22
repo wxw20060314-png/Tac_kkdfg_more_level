@@ -376,6 +376,10 @@ public final class ModItems {
     public static final RegistryObject<Item> BODYGUARD_STORAGE =
             ITEMS.register("bodyguard_storage", () -> new BodyguardStorageItem(new Item.Properties()));
 
+    /** 护航指挥棒：单 UUID 选择，点方块可广播一次移动指令。 */
+    public static final RegistryObject<Item> BODYGUARD_COMMAND =
+            ITEMS.register("bodyguard_command", () -> new BodyguardCommandItem(new Item.Properties().stacksTo(1)));
+
     public static final RegistryObject<Item> INFINITE_NETWORK_RECEIVER =
             ITEMS.register(
                     "infinite_network_receiver",

@@ -31,7 +31,7 @@
   "bullet": {
     "life": 1.1,
     "bullet_amount": 1,
-    "damage": 26.4,
+    "damage": 24.0,
     "tracer_count_interval": 0,
     "extra_damage": {
       "armor_ignore": 1.0,
@@ -39,23 +39,23 @@
       "damage_adjust": [
         {
           "distance": 20,
-          "damage": 26.4
+          "damage": 24.0
         },
         {
           "distance": 30,
-          "damage": 23.1
+          "damage": 21.0
         },
         {
           "distance": 40,
-          "damage": 19.8
+          "damage": 18.0
         },
         {
           "distance": 50,
-          "damage": 16.5
+          "damage": 15.0
         },
         {
           "distance": "infinite",
-          "damage": 13.2
+          "damage": 12.0
         }
       ]
     },

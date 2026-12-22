@@ -55,6 +55,7 @@ public final class AssaultSoldierEntity extends AbstractPlayerLikeSoldierEntity 
 
     public AssaultSoldierEntity(EntityType<? extends Monster> type, Level level) {
         super(type, level);
+        this.xpReward = 40;
         this.goalSelector.addGoal(3, new HorseMountGoal(this));
         this.goalSelector.addGoal(3, new HorseDismountGoal(this));
         this.goalSelector.addGoal(3, new HorseArmorEquipGoal(this));

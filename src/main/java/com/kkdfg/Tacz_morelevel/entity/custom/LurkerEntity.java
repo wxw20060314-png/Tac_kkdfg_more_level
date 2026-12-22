@@ -77,6 +77,7 @@ public final class LurkerEntity extends AbstractPlayerLikeSoldierEntity {
 
     public LurkerEntity(EntityType<? extends Monster> type, Level level) {
         super(type, level);
+        this.xpReward = 40;
         this.goalSelector.addGoal(3, new HorseMountGoal(this));
         this.goalSelector.addGoal(3, new HorseDismountGoal(this));
         this.goalSelector.addGoal(3, new HorseArmorEquipGoal(this));

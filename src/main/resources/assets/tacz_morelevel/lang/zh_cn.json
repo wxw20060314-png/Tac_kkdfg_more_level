@@ -2207,5 +2207,10 @@
   "block.tacz_morelevel.radiation_iron_grate": "辐射铁格栅",
   "block.tacz_morelevel.radiation_iron_bars": "辐射铁栏杆",
   "block.tacz_morelevel.radiation_iron_door": "辐射铁门",
-  "block.tacz_morelevel.radiation_iron_trapdoor": "辐射铁活板门"
+  "block.tacz_morelevel.radiation_iron_trapdoor": "辐射铁活板门",
+  "item.tacz_morelevel.bodyguard_command": "护航指挥棒",
+  "tooltip.tacz_morelevel.bodyguard_command.selected": "§b已绑定：%s",
+  "tooltip.tacz_morelevel.bodyguard_command.broadcast": "§e未绑定：点地广播",
+  "tooltip.tacz_morelevel.bodyguard_command.select": "§7护航：选择／再点下坐骑",
+  "tooltip.tacz_morelevel.bodyguard_command.mount": "§7马：上马；方块：移动"
 }

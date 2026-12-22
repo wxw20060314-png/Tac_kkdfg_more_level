@@ -134,6 +134,7 @@ public final class WarMachineEntity extends AbstractDualGunSoldierEntity impleme
 
     public WarMachineEntity(EntityType<? extends Monster> type, Level level) {
         super(type, level);
+        this.xpReward = 1000;
         this.bossEvent.setProgress(this.getHealth() / this.getMaxHealth());
         this.reassessWeaponGoal();
     }

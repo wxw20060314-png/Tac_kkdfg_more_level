@@ -51,8 +51,14 @@ public final class SlimeWarriorEntity extends AbstractSlimeExperimentEntity {
 
     public SlimeWarriorEntity(EntityType<? extends Monster> type, Level level) {
         super(type, level);
+        this.xpReward = 100;
         this.initCombatGoals();
         this.mountCombatGoals();
+    }
+
+    @Override
+    public boolean shouldDropExperience() {
+        return true;
     }
 
     @Override

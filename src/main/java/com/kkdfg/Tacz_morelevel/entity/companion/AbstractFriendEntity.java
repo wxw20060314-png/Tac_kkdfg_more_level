@@ -81,6 +81,7 @@ import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.animal.horse.AbstractHorse;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.PathfinderMob;
@@ -701,6 +702,10 @@ public abstract class AbstractFriendEntity extends PathfinderMob
     @Override
     public void tick() {
         if (!this.level().isClientSide()) {
+            // 主 tick 先清理友方坐骑目标，再执行本 tick 的感知与 AI。
+            if (this.isFriendlyMountTarget(this.getTarget())) {
+                this.setTarget(null);
+            }
             this.tickGunCombatSight();
         }
         super.tick();
@@ -927,7 +932,12 @@ public abstract class AbstractFriendEntity extends PathfinderMob
             return false;
         }
 
-        if (target instanceof AbstractFriendEntity other && other.isTame() && other.isOwnedBy(owner)) {
+        if (this.isFriendlyMountTarget(target)) {
+            return false;
+        }
+        if (target == owner
+                || (target instanceof AbstractFriendEntity other
+                        && other.isTame() && other.isOwnedBy(owner))) {
             return false;
         }
 
@@ -946,9 +956,32 @@ public abstract class AbstractFriendEntity extends PathfinderMob
         return true;
     }
 
+    /** 检查友方骑手；马自身属于主人时也保留保护。 */
+    private boolean isFriendlyMountTarget(@Nullable LivingEntity target) {
+        if (!(target instanceof AbstractHorse horse)) {
+            return false;
+        }
+        UUID ownerId = this.getOwnerUUID();
+        if (ownerId == null) {
+            return false;
+        }
+
+        // 先看骑手归属，不受马是否已有主人影响。
+        for (Entity rider : horse.getPassengers()) {
+            if (ownerId.equals(rider.getUUID())
+                    || (rider instanceof AbstractFriendEntity friend
+                            && friend.isTame() && ownerId.equals(friend.getOwnerUUID()))) {
+                return true;
+            }
+        }
+        return ownerId.equals(horse.getOwnerUUID());
+    }
+
     @Override
     public boolean canAttack(LivingEntity target) {
-        return !this.isOwnedBy(target) && super.canAttack(target);
+        // 阻止索敌 Goal 将主 tick 清掉的友方坐骑重新设为目标。
+        return !this.isFriendlyMountTarget(target)
+                && !this.isOwnedBy(target) && super.canAttack(target);
     }
 
     @Override

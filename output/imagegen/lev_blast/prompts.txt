@@ -1,0 +1,9 @@
+Tool: built-in image_gen. The generated transparent decals are composited into the original Bedrock UV layout by compile_skins.cjs. Geometry and animations remain original.
+
+Bomb-skull decal prompt:
+Transparent background decal for a fictional game cosmetic. One single bold flat graphic emblem: an ivory cartoon skull centered inside a thick ivory circular cartoon bomb silhouette outline, short curved crimson fuse above, several sharp dark crimson and burnt-orange explosion rays radiating behind the circle. Intimidating clean graphic, perfectly front facing, centered, no text, no background, no weapon, no gore. Bone ivory / black / deep crimson / small orange. Large solid shapes readable at 64 pixels. Entire isolated emblem fits within canvas with transparent margin.
+
+Flame decal prompt:
+Transparent background flat painted flame decal strip for a fictional game cosmetic. One horizontal sweeping aggressive flame ornament, long curved tapering tongues pointing right, layered deep crimson and burnt orange, charcoal negative spaces transparent. Two dimensional sharp clean stencil-like painted graphic, slight distressed enamel texture. Wide 3:1 composition, no text, no background, no object, no weapon, no glow, no real smoke. Full isolated shape with transparent margin.
+
+Skin compilation: Taurus 943 uses gold RGB 220/170/55 with original luminance and alpha. MK14 uses charcoal, deep crimson and burnt orange, with generated flame decals on handguard, receiver and stock; bomb-skull emblem on magazine and receiver. Shared world-coordinate material rules for detailed and LoD textures. Slot silhouettes unchanged. mk14_blast_texture_preview.png is an offline side projection, not an in-game screenshot.

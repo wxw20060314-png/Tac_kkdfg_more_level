@@ -1,0 +1,9 @@
+HK magazine texture mapping correction
+- Corrected Bedrock rotations in native JSON coordinates: reflect X for Blockbench conversion, use [-rx, ry, -rz] and Z/Y/X application order. Reference: installed Blockbench bedrock parseCube and parseBone implementations (x mirror, rotation X/Y negation).
+- Receiver labels are explicitly limited to receiver geometry.
+- Magazine material is selected using bone ancestry. Standard and extended box magazines use their own side reticle rules.
+- mag_extended_3 / mag4 bypasses receiver and box-magazine materials entirely. Each drum uses its own center (+/-2.875, 6.5), dark blue-gray casing, blue front/back ring and yellow calibration marks.
+- LoD magazine geometry is classified separately; original LoD model does not provide the detailed mag4 variant. Original model files are unchanged.
+- Updated only HK detailed and LoD PNG textures. Slot icon, FN assets, display references, animation, model UV and gameplay data unchanged.
+- before/ preserves pre-fix HK PNGs. drum_front.png and drum_side.png are offline projections, not game screenshots.
+- No Gradle or game execution.

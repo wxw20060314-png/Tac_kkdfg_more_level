@@ -2207,5 +2207,10 @@
   "block.tacz_morelevel.radiation_iron_grate": "Irradiated Iron Grate",
   "block.tacz_morelevel.radiation_iron_bars": "Irradiated Iron Bars",
   "block.tacz_morelevel.radiation_iron_door": "Irradiated Iron Door",
-  "block.tacz_morelevel.radiation_iron_trapdoor": "Irradiated Iron Trapdoor"
+  "block.tacz_morelevel.radiation_iron_trapdoor": "Irradiated Iron Trapdoor",
+  "item.tacz_morelevel.bodyguard_command": "Bodyguard Command Baton",
+  "tooltip.tacz_morelevel.bodyguard_command.selected": "§bSelected: %s",
+  "tooltip.tacz_morelevel.bodyguard_command.broadcast": "§eUnbound: block commands broadcast",
+  "tooltip.tacz_morelevel.bodyguard_command.select": "§7Bodyguard: select / click again to dismount",
+  "tooltip.tacz_morelevel.bodyguard_command.mount": "§7Horse: mount; block: move"
 }

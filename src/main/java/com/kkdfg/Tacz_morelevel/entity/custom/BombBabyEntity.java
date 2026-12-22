@@ -26,7 +26,10 @@ import com.kkdfg.Tacz_morelevel.integration.tacz.TaczGunMobHelper;
 import com.kkdfg.Tacz_morelevel.item.ModItems;
 import com.kkdfg.Tacz_morelevel.item.custom.BlastSeventhBulletproofArmorItem;
 import com.kkdfg.Tacz_morelevel.sound.ModSounds;
+import com.google.common.collect.ImmutableMap;
+import com.tacz.guns.api.item.attachment.AttachmentType;
 import com.tacz.guns.entity.EntityKineticBullet;
+import java.util.Map;
 import javax.annotation.Nullable;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -89,6 +92,24 @@ public final class BombBabyEntity extends AbstractDualGunSoldierEntity {
     public static final ResourceLocation BACK_GUN =
             ResourceLocation.fromNamespaceAndPath("tacz", "m320_legendary");
 
+    private static ResourceLocation taczAttachment(String path) {
+        return ResourceLocation.fromNamespaceAndPath("tacz", path);
+    }
+
+    /**
+     * 主武器固定配件：标准 8 倍镜、FMJ、游骑兵握把、SBA3、三叉戟补偿器、小型激光。
+     * 爆破 MK14 无扩容弹匣槽，弹容保持 40。
+     */
+    private static final Map<AttachmentType, ResourceLocation> MAIN_GUN_ATTACHMENTS =
+            ImmutableMap.<AttachmentType, ResourceLocation>builder()
+                    .put(AttachmentType.SCOPE, taczAttachment("scope_standard_8x"))
+                    .put(AttachmentType.EXTENDED_MAG, taczAttachment("ammo_mod_fmj"))
+                    .put(AttachmentType.GRIP, taczAttachment("grip_vertical_ranger"))
+                    .put(AttachmentType.STOCK, taczAttachment("stock_sba3"))
+                    .put(AttachmentType.MUZZLE, taczAttachment("muzzle_compensator_trident"))
+                    .put(AttachmentType.LASER, taczAttachment("laser_compact"))
+                    .build();
+
     /** 抗性效果等级：amplifier 3 → 80% 减伤。 */
     private static final int RESISTANCE_AMPLIFIER = 2;
 
@@ -141,6 +162,7 @@ public final class BombBabyEntity extends AbstractDualGunSoldierEntity {
 
     public BombBabyEntity(EntityType<? extends Monster> type, Level level) {
         super(type, level);
+        this.xpReward = 1000;
         this.bossEvent.setProgress(this.getHealth() / this.getMaxHealth());
         this.reassessWeaponGoal();
     }
@@ -300,8 +322,9 @@ public final class BombBabyEntity extends AbstractDualGunSoldierEntity {
     @Override
     protected void equipDualGunLoadout() {
         this.setSoldierSkinIndex(this.random.nextInt(BOMB_BABY_SKIN_COUNT));
-        this.equipTaCZGunMainHand(MAIN_GUN);
-        this.setPreferredMainGunDataId(MAIN_GUN);
+        if (TaczGunMobHelper.equipMainHandWithAttachments(this, MAIN_GUN, MAIN_GUN_ATTACHMENTS)) {
+            this.setPreferredMainGunDataId(MAIN_GUN);
+        }
         this.equipTaCZGunBack(BACK_GUN);
         this.setPreferredOffhandGunDataId(BACK_GUN);
         this.setItemSlot(EquipmentSlot.HEAD, new ItemStack(ModItems.SEVENTH_BLAST_BULLETPROOF_HELMET.get()));

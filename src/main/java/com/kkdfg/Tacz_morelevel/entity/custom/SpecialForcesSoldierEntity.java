@@ -61,6 +61,7 @@ public final class SpecialForcesSoldierEntity extends AbstractPlayerLikeSoldierE
 
     public SpecialForcesSoldierEntity(EntityType<? extends Monster> type, Level level) {
         super(type, level);
+        this.xpReward = 80;
         this.goalSelector.addGoal(3, new HorseMountGoal(this));
         this.goalSelector.addGoal(3, new HorseDismountGoal(this));
         this.goalSelector.addGoal(3, new HorseArmorEquipGoal(this));

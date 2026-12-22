@@ -1,6 +1,6 @@
 {
   "name": "tacz.gun.minigun_legendary.name",
-  "display": "tacz:minigun_display",
+  "display": "tacz_morelevel:minigun_legendary_display",
   "data": "tacz:minigun_legendary_data",
   "tooltip": "tacz.gun.minigun_legendary.desc",
   "type": "mg",
