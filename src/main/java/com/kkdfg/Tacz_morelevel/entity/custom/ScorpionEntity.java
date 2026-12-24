@@ -14,7 +14,9 @@ import com.kkdfg.Tacz_morelevel.entity.ai.riding.HorseArmorEquipGoal;
 import com.kkdfg.Tacz_morelevel.entity.ai.riding.HorseWaterFloatGoal;
 import com.kkdfg.Tacz_morelevel.entity.ai.riding.HorseDismountGoal;
 import com.kkdfg.Tacz_morelevel.entity.ai.riding.HorseMountGoal;
+import com.kkdfg.Tacz_morelevel.entity.ai.MobGunPenetrableFireGoal;
 import com.kkdfg.Tacz_morelevel.entity.ai.MobGunReloadGoal;
+import com.kkdfg.Tacz_morelevel.entity.ai.MobGunRangedFireGoal;
 import com.kkdfg.Tacz_morelevel.entity.ai.MobInvestigateGunSoundGoal;
 import com.kkdfg.Tacz_morelevel.entity.ai.MobRandomJumpGoal;
 import com.kkdfg.Tacz_morelevel.entity.ai.MobRandomSneakWithNoTargetGoal;
@@ -65,7 +67,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 
 /**
- * 毒蝎 Boss：枪套 M107 .50 卓越（遇敌掏枪，同列夫）；配件：狙击大扩容 / MK5HD 5-25x / 秃鹫消音；
+ * 毒蝎 Boss：枪套 M107 .50 毒蝎（遇敌掏枪，同列夫）；配件：狙击大扩容 / MK5HD 5-25x / 秃鹫消音；
  * 潜行七级全套；有目标开潜行，丢目标后 {@code STEALTH_OFF_TTL_TICKS} 内保持。
  * 战斗数值独立 {@code [scorpion]} 配置；无空间闪现。
  * 皮肤 {@code textures/entity/scorpion/skin_0..5.png}（Alex 细臂 UV）；渲染见 {@code ScorpionRenderer}。
@@ -76,7 +78,7 @@ public final class ScorpionEntity extends AbstractHolsterGunSoldierEntity {
     public static final int SCORPION_SKIN_COUNT = 6;
 
     public static final ResourceLocation HOLSTER_GUN =
-            ResourceLocation.fromNamespaceAndPath("tacz", "m107_excellent");
+            ResourceLocation.fromNamespaceAndPath("tacz", "m107_legendary");
 
     private static ResourceLocation taczAttachment(String path) {
         return ResourceLocation.fromNamespaceAndPath("tacz", path);
@@ -194,6 +196,24 @@ public final class ScorpionEntity extends AbstractHolsterGunSoldierEntity {
     @Override
     protected float aimK() {
         return 0.68F;
+    }
+
+    @Override
+    protected Goal createGunFireGoal() {
+        Config.NpcAttributeStats attrs = this.configuredAttributeStats();
+        return new MobGunPenetrableFireGoal<>(
+                this,
+                (float) attrs.gunRadius,
+                (float) attrs.gunMeleeFrac,
+                attrs.gunAttackIntervalMin,
+                attrs.seeTimeToShoot,
+                this.gunCombatSight(),
+                false,
+                this.requiresPreferredMainGunForCombat()
+                        ? AbstractPlayerLikeSoldierEntity::isHoldingPreferredMainGun
+                        : null,
+                this.aimK(),
+                MobGunRangedFireGoal.DEFAULT_AIM_D);
     }
 
     @Override

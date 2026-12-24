@@ -50,7 +50,7 @@
       "size": 96,
       "item": {
         "id": "tacz:modern_kinetic_gun",
-        "nbt": "{GunId:\"tacz:m107_excellent\"}"
+        "nbt": "{GunId:\"tacz:m107_legendary\"}"
       }
     },
     {
@@ -86,7 +86,7 @@
       "text": {
         "translate": "guide.tacz_morelevel.creature_weapons.details"
       },
-      "target": "tacz_morelevel:gun_upgrade/standard/m107_excellent",
+      "target": "tacz_morelevel:gun_upgrade/legendary/m107_legendary",
       "color": "#6B4730",
       "hover_color": "#B86125"
     },

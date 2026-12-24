@@ -619,7 +619,7 @@ public final class BossConfig {
         return CombatUnitConfig.define(
                 BUILDER,
                 "scorpion",
-                "Scorpion boss; holster M107 excellent (draw on target); stealth seventh set; gunRadius 100, melee 16, strafe 80/40.",
+                "Scorpion boss; holster M107 Scorpion (draw on target); stealth seventh set; gunRadius 100, melee 16, strafe 80/40.",
                 20.0D,
                 2.0D,
                 1.2D,

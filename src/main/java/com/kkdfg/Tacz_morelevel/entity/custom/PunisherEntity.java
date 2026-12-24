@@ -11,6 +11,8 @@ import com.kkdfg.Tacz_morelevel.entity.ai.riding.HorseMountGoal;
 import com.kkdfg.Tacz_morelevel.entity.ai.MobGunNearestAttackablePassthroughTargetGoal;
 import com.kkdfg.Tacz_morelevel.entity.ai.MobGunFindCoverRequestGoal;
 import com.kkdfg.Tacz_morelevel.entity.ai.MobGunSimThreadCoverStrafeMoveGoal;
+import com.kkdfg.Tacz_morelevel.entity.ai.MobGunPenetrableFireGoal;
+import com.kkdfg.Tacz_morelevel.entity.ai.MobGunRangedFireGoal;
 import com.kkdfg.Tacz_morelevel.entity.ai.MobGunReloadGoal;
 import com.kkdfg.Tacz_morelevel.entity.ai.MobInvestigateGunSoundGoal;
 import com.kkdfg.Tacz_morelevel.entity.ai.MobRandomJumpGoal;
@@ -164,6 +166,24 @@ public final class PunisherEntity extends AbstractHolsterGunSoldierEntity {
     @Override
     protected float aimK() {
         return 0.65F;
+    }
+
+    @Override
+    protected Goal createGunFireGoal() {
+        Config.NpcAttributeStats attrs = this.configuredAttributeStats();
+        return new MobGunPenetrableFireGoal<>(
+                this,
+                (float) attrs.gunRadius,
+                (float) attrs.gunMeleeFrac,
+                attrs.gunAttackIntervalMin,
+                attrs.seeTimeToShoot,
+                this.gunCombatSight(),
+                false,
+                this.requiresPreferredMainGunForCombat()
+                        ? AbstractPlayerLikeSoldierEntity::isHoldingPreferredMainGun
+                        : null,
+                this.aimK(),
+                MobGunRangedFireGoal.DEFAULT_AIM_D);
     }
 
     @Override
