@@ -261,7 +261,9 @@ public abstract class AbstractSlimeExperimentEntity extends Monster
 
     @Override
     protected PathNavigation createNavigation(Level level) {
-        return new SoldierGroundPathNavigation(this, level);
+        SoldierGroundPathNavigation navigation = new SoldierGroundPathNavigation(this, level);
+        navigation.setCanWalkOverFences(true);
+        return navigation;
     }
 
     @Override

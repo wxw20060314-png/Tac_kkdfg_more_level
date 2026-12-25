@@ -3,6 +3,7 @@ package com.kkdfg.Tacz_morelevel.entity.custom;
 import com.kkdfg.Tacz_morelevel.Config;
 import com.kkdfg.Tacz_morelevel.SoldierSpawnArmorProfile;
 import com.kkdfg.Tacz_morelevel.entity.ai.*;
+import com.kkdfg.Tacz_morelevel.entity.ai.pathing.SoldierGroundPathNavigation;
 import com.kkdfg.Tacz_morelevel.entity.ai.riding.HorseArmorEquipGoal;
 import com.kkdfg.Tacz_morelevel.entity.ai.riding.HorseWaterFloatGoal;
 import com.kkdfg.Tacz_morelevel.entity.ai.riding.HorseDismountGoal;
@@ -22,6 +23,7 @@ import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -65,6 +67,14 @@ public final class RefugeeEntity extends AbstractPlayerLikeSoldierEntity {
         this.goalSelector.addGoal(3, new HorseWaterFloatGoal(this));
         this.reassessWeaponGoal();
     }
+    @Override
+    protected PathNavigation createNavigation(Level level) {
+        SoldierGroundPathNavigation navigation =
+                (SoldierGroundPathNavigation) super.createNavigation(level);
+        navigation.setCanWalkOverFences(false);
+        return navigation;
+    }
+
     @Override
     protected SoldierSpawnArmorProfile spawnArmorWeightProfile() {
         return SoldierSpawnArmorProfile.REFUGEE;

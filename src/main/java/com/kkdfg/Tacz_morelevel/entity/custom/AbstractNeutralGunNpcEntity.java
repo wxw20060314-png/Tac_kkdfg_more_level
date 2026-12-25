@@ -237,7 +237,10 @@ public abstract class AbstractNeutralGunNpcEntity extends PathfinderMob
 
     @Override
     protected PathNavigation createNavigation(Level level) {
-        return new SoldierGroundPathNavigation(this, level, this.allowsCrawlPathfinding());
+        SoldierGroundPathNavigation navigation =
+                new SoldierGroundPathNavigation(this, level, this.allowsCrawlPathfinding());
+        navigation.setCanWalkOverFences(true);
+        return navigation;
     }
 
     @Override

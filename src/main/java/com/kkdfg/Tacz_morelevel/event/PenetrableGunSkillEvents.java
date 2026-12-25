@@ -9,7 +9,6 @@ import com.tacz.guns.init.ModBlocks;
 import com.tacz.guns.network.message.ServerMessageBulletHitBlock;
 import com.tacz.guns.util.EntityUtil;
 import com.tacz.guns.util.TacHitResult;
-import com.tacz.guns.util.block.BlockRayTrace;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
@@ -17,12 +16,10 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Set;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
@@ -31,7 +28,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
@@ -41,17 +37,7 @@ import net.minecraftforge.fml.common.Mod;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-/**
- * 可穿透枪：子弹穿墙。名单见 {@link #GUNS}，当前为 {@code tacz:fn_evolys_legendary} 与 {@code tacz:m107_legendary}。
- *
- * <p>撞墙时取消原生销毁，再扫本 tick 碰撞点到 {@code position + deltaMovement} 的后半段。
- * 挡弹方块按 {@link #pierceCost}（{@code 2.5 × √硬度}）扣穿透；TaCZ 原生穿透方块不扣。
- * {@code DestroyGlass} 开启且玻璃可被打碎时不扣穿透。剩余穿透按小数记账。
- * 每成功穿过一块挡弹方块，伤害再减 {@code f / round(穿透 × 1.2)} 的基础伤害。
- *
- * <p>穿过去的格子用双 bool 看碰撞进出，进出各放一次与 TaCZ 相同的击中特效，间距至少
- * {@link #MIN_EFFECT_DISTANCE} 格。停弹那一面仍走原生 {@code onHitBlock}。
- */
+/** Resolve wall entries and TaCZ entity hits along the remaining tick trajectory. */
 @Mod.EventBusSubscriber(modid = Tacz_MoreLevel.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class PenetrableGunSkillEvents {
 
@@ -60,30 +46,21 @@ public final class PenetrableGunSkillEvents {
             Set.of(
                     ResourceLocation.fromNamespaceAndPath("tacz", "fn_evolys_legendary"),
                     ResourceLocation.fromNamespaceAndPath("tacz", "m107_legendary"));
-    private static final String TAG_PAID_BLOCK = "TaczMoreLevelPenetrableGunWallPos";
-    private static final String TAG_LAST_EFFECT = "TaczMoreLevelPenetrableGunLastEffect";
     private static final String TAG_PIERCE_LEFT = "TaczMoreLevelPenetrableGunPierceLeft";
     private static final String TAG_PIERCE_INT = "TaczMoreLevelPenetrableGunPierceInt";
     private static final String TAG_WALL_F = "TaczMoreLevelPenetrableGunWallF";
     private static final String TAG_DAMAGE_DIVISOR = "TaczMoreLevelPenetrableGunDamageDivisor";
     private static final String TAG_SHOT_MULT = "TaczMoreLevelPenetrableGunShotMult";
-    private static final float PIERCE_COST_FACTOR = 2.5F;
+    private static final int PIERCE_COST = 2;
     private static final float DAMAGE_PIERCE_FACTOR = 1.2F;
     private static final float PIERCE_EPSILON = 1.0E-4F;
-    private static final double MIN_ADVANCE = 1.0E-3D;
-    private static final double EFFECT_STEP = 0.05D;
-    private static final double MIN_EFFECT_DISTANCE = 0.8D;
-    private static final int MAX_SCAN_STEPS = 64;
-    private static final int MAX_EFFECT_STEPS = 4096;
-    private static final ThreadLocal<Boolean> REENTRANT = ThreadLocal.withInitial(() -> Boolean.FALSE);
+    private static final double EPSILON = 1.0E-7D;
 
     private static Field pierceField;
     private static Field shotDamageMultiplierField;
     private static Field igniteEntityField;
     private static Field igniteBlockField;
     private static Method onHitEntityMethod;
-    private static Method onHitBlockMethod;
-    private static Method projectileOnHitBlockMethod;
     private static Method sendBulletHitBlockEffectMethod;
 
     static {
@@ -101,13 +78,6 @@ public final class PenetrableGunSkillEvents {
                     EntityKineticBullet.class.getDeclaredMethod(
                             "onHitEntity", TacHitResult.class, Vec3.class, Vec3.class);
             onHitEntityMethod.setAccessible(true);
-            onHitBlockMethod =
-                    EntityKineticBullet.class.getDeclaredMethod(
-                            "onHitBlock", BlockHitResult.class, Vec3.class, Vec3.class);
-            onHitBlockMethod.setAccessible(true);
-            projectileOnHitBlockMethod =
-                    Projectile.class.getDeclaredMethod("onHitBlock", BlockHitResult.class);
-            projectileOnHitBlockMethod.setAccessible(true);
             sendBulletHitBlockEffectMethod =
                     EntityKineticBullet.class.getDeclaredMethod(
                             "sendBulletHitBlockEffect",
@@ -124,8 +94,6 @@ public final class PenetrableGunSkillEvents {
             pierceField = null;
             shotDamageMultiplierField = null;
             onHitEntityMethod = null;
-            onHitBlockMethod = null;
-            projectileOnHitBlockMethod = null;
             sendBulletHitBlockEffectMethod = null;
         }
     }
@@ -146,8 +114,7 @@ public final class PenetrableGunSkillEvents {
 
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void onAmmoHitBlock(AmmoHitBlockEvent event) {
-        if (Boolean.TRUE.equals(REENTRANT.get())
-                || event.isCanceled()
+        if (event.isCanceled()
                 || pierceField == null
                 || !(event.getLevel() instanceof ServerLevel level)) {
             return;
@@ -160,47 +127,40 @@ public final class PenetrableGunSkillEvents {
             return;
         }
 
-        BlockHitResult hit = event.getHitResult();
-        BlockPos hitPos = hit.getBlockPos();
-        BlockState state = event.getState();
-        boolean alreadyPaid = isPaidBlock(bullet, hitPos);
-        float cost = alreadyPaid ? 0.0F : pierceCost(level, state, hitPos);
+        BlockHitResult first = event.getHitResult();
+        Vec3 start = bullet.position();
+        Vec3 movement = bullet.getDeltaMovement();
+        double length = movement.length();
         float pierce = remainingPierce(bullet);
-        if (pierce < 0.0F) {
+        if (length <= EPSILON || pierce <= 0) {
             return;
         }
-        if (cost > pierce + PIERCE_EPSILON) {
-            return;
-        }
-        if (cost > 0.0F) {
-            pierce -= cost;
-            if (!setRemainingPierce(bullet, pierce)) {
-                return;
-            }
-        }
-        if (pierce <= PIERCE_EPSILON) {
-            clearPaidBlock(bullet);
-            return;
-        }
-        if (cost > 0.0F && !applyWallDamage(bullet, Math.round(cost))) {
-            event.setCanceled(true);
+        lockDamageState(bullet);
+        CompoundTag data = bullet.getPersistentData();
+        int previousCost = data.getInt(TAG_WALL_F);
+        int divisor = data.getInt(TAG_DAMAGE_DIVISOR);
+        float initialMultiplier = data.getFloat(TAG_SHOT_MULT);
+        Ray ray = new Ray(start, start.add(movement), movement.normalize(), length);
+        Prediction path = traceBlocks(level, bullet, ray, pierce, previousCost, divisor);
+        if (path.spans.isEmpty() && path.walls.isEmpty()) {
             return;
         }
 
-        destroyGlassIfNeeded(level, bullet, state, hitPos);
-        markPaidBlock(bullet, hitPos);
+        // TaCZ already tested the segment before the original impact.
+        Vec3 from = first.getLocation();
+        Vec3 to = path.limit;
+        List<EntityKineticBullet.EntityResult> entities = new ArrayList<>();
+        if (to.subtract(from).dot(ray.dir) > EPSILON) {
+            entities.addAll(EntityUtil.findEntitiesOnPath(bullet, from, to));
+            entities.sort(Comparator.comparingDouble(hit -> ray.distance(hit.getHitPos())));
+        }
+        Plan plan = resolve(ray, path.walls, entities, pierce, previousCost);
         event.setCanceled(true);
-
-        Vec3 tickStart = bullet.position();
-        Vec3 tickEnd = tickStart.add(bullet.getDeltaMovement());
-        Vec3 effectEnd = scanRemaining(level, bullet, hit, tickEnd);
-        boolean stoppedOnBlock = bullet.isRemoved() && effectEnd != null;
-        Vec3 scanEnd = effectEnd != null ? effectEnd : tickEnd;
-        scanHitEffects(level, bullet, tickStart, scanEnd, stoppedOnBlock ? scanEnd : null);
+        execute(level, bullet, ray, path, plan, initialMultiplier, divisor);
     }
 
     /**
-     * 挡弹方块费用：{@code 2.5 × √硬度} 四舍五入。空气、TaCZ 原生穿透方块、以及
+     * 挡弹方块费用：固定 {@link #PIERCE_COST}。空气、TaCZ 原生穿透方块、以及
      * {@code DestroyGlass} 可打碎的玻璃返回 0。硬度小于 0 的方块（基岩）视为穿不过。
      */
     public static int pierceCost(Level level, BlockState state, BlockPos pos) {
@@ -214,7 +174,7 @@ public final class PenetrableGunSkillEvents {
         if (hardness == 0.0F) {
             return 0;
         }
-        return Math.round(PIERCE_COST_FACTOR * (float) Math.sqrt(hardness));
+        return PIERCE_COST;
     }
 
     public static boolean contains(ResourceLocation gunId) {
@@ -260,159 +220,193 @@ public final class PenetrableGunSkillEvents {
         return hit == null && spent[0] + PIERCE_EPSILON < pierce;
     }
 
-    /** @return 停弹命中点；扫完本 tick 后半段则返回 {@code null} */
-    private static Vec3 scanRemaining(
-            ServerLevel level, EntityKineticBullet bullet, BlockHitResult firstHit, Vec3 tickEnd) {
-        Vec3 cursor = exitPoint(level, firstHit, bullet.getDeltaMovement());
-        for (int step = 0; step < MAX_SCAN_STEPS; step++) {
-            if (bullet.isRemoved()) {
-                return cursor;
-            }
-            if (cursor.distanceToSqr(tickEnd) <= MIN_ADVANCE * MIN_ADVANCE) {
-                clearPaidBlock(bullet);
+    private record Ray(Vec3 start, Vec3 end, Vec3 dir, double length) {
+        double distance(Vec3 point) {
+            return point.subtract(start).dot(dir);
+        }
+    }
+
+    // Distances can extend beyond this tick. Only entries in [0, length) consume pierce.
+    private record Span(BlockHitResult entry, BlockHitResult exit, double begin, double finish) {}
+
+    private record Wall(Span span, BlockState state, float pierceLeft, int cumulativeCost) {}
+
+    private static final class Prediction {
+        final List<Span> spans = new ArrayList<>();
+        final List<Wall> walls = new ArrayList<>();
+        Vec3 limit;
+
+        Prediction(Vec3 end) {
+            limit = end;
+        }
+    }
+
+    private static Prediction traceBlocks(ServerLevel level, EntityKineticBullet bullet, Ray ray,
+                                          float pierce, int previousCost, int divisor) {
+        Prediction path = new Prediction(ray.end);
+        ClipContext context = new ClipContext(ray.start, ray.end, ClipContext.Block.COLLIDER,
+                ClipContext.Fluid.NONE, bullet);
+        // Both clip origins must be outside the box, even when a tick starts or ends inside.
+        Vec3 before = ray.start.subtract(ray.dir.scale(4));
+        Vec3 after = ray.end.add(ray.dir.scale(4));
+        // Include the two neighbouring faces when a tick splits a continuous wall exactly at a seam.
+        Vec3 margin = ray.dir.scale(EPSILON * 2);
+        BlockGetter.traverseBlocks(ray.start.subtract(margin), ray.end.add(margin), level, (world, cursor) -> {
+            BlockState state = world.getBlockState(cursor);
+            if (state.isAir() || isNativePassthrough(state)) {
                 return null;
             }
+            VoxelShape shape = context.getBlockShape(state, world, cursor);
+            if (shape.isEmpty()) {
+                return null;
+            }
+            BlockPos pos = cursor.immutable();
+            Span earliest = null;
+            boolean glass = canDestroyGlass(world, state, pos);
+            for (AABB box : shape.toAabbs()) {
+                List<AABB> single = List.of(box);
+                BlockHitResult in = AABB.clip(single, before, after, pos);
+                BlockHitResult out = AABB.clip(single, after, before, pos);
+                if (in == null || out == null) {
+                    continue;
+                }
+                double begin = ray.distance(in.getLocation());
+                double finish = ray.distance(out.getLocation());
+                if (finish <= begin + EPSILON || finish < -EPSILON || begin > ray.length + EPSILON) {
+                    continue;
+                }
+                Span span = new Span(in, out, begin, finish);
+                if (!glass) {
+                    path.spans.add(span);
+                }
+                // A neighbouring box only touching the tick boundary can hide a face, never cost pierce.
+                if (finish <= EPSILON || begin >= ray.length - EPSILON) {
+                    continue;
+                }
+                if (earliest == null || begin < earliest.begin) {
+                    earliest = span;
+                }
+            }
+            // A shape already occupied at tick start has no new entry.
+            if (earliest == null || earliest.begin < -EPSILON) {
+                return null;
+            }
+            int cost = pierceCost(world, state, pos);
+            Wall last = path.walls.isEmpty() ? null : path.walls.get(path.walls.size() - 1);
+            float left = (last == null ? pierce : last.pierceLeft) - cost;
+            int spent = last == null ? previousCost : last.cumulativeCost;
+            // Unbreakable blocks use Integer.MAX_VALUE. Never add that sentinel to the prefix.
+            if (left > PIERCE_EPSILON) {
+                spent += cost;
+            }
+            if (spent >= divisor) {
+                left = 0;
+            }
+            path.walls.add(new Wall(earliest, state, left, spent));
+            if (left <= PIERCE_EPSILON) {
+                path.limit = earliest.entry.getLocation();
+                return earliest.entry;
+            }
+            return null;
+        }, ignored -> null);
+        path.spans.sort(Comparator.comparingDouble(Span::begin));
+        return path;
+    }
 
-            BlockHitResult blockHit = rayTrace(level, bullet, cursor, tickEnd);
-            Vec3 clipEnd =
-                    blockHit.getType() == HitResult.Type.MISS ? tickEnd : blockHit.getLocation();
-            if (blockHit.getType() != HitResult.Type.MISS) {
-                BlockPos pos = blockHit.getBlockPos();
+    private record Impact(Wall wall, EntityKineticBullet.EntityResult target, int cost, double distance) {}
+
+    private record Plan(List<Impact> impacts, float remaining, int cumulativeCost) {}
+
+    private static Plan resolve(Ray ray, List<Wall> walls, List<EntityKineticBullet.EntityResult> entities,
+                                float pierce, int previousCost) {
+        List<Impact> impacts = new ArrayList<>();
+        int block = 0;
+        int entity = 0;
+        int spent = previousCost;
+        float left = pierce;
+        while (left > PIERCE_EPSILON && (block < walls.size() || entity < entities.size())) {
+            double nextEntity = entity < entities.size()
+                    ? ray.distance(entities.get(entity).getHitPos()) : Double.POSITIVE_INFINITY;
+            if (block < walls.size() && walls.get(block).span.begin <= nextEntity + EPSILON) {
+                Wall wall = walls.get(block++);
+                left = wall.pierceLeft - entity;
+                spent = wall.cumulativeCost;
+                impacts.add(new Impact(wall, null, spent, wall.span.begin));
+            } else {
+                impacts.add(new Impact(null, entities.get(entity++), spent, nextEntity));
+                left -= 1;
+            }
+        }
+        return new Plan(impacts, left, spent);
+    }
+
+    private static void execute(ServerLevel level, EntityKineticBullet bullet, Ray ray, Prediction path,
+                                Plan plan, float initialMultiplier, int divisor) {
+        boolean stopped = plan.remaining <= PIERCE_EPSILON;
+        double stop = stopped ? plan.impacts.get(plan.impacts.size() - 1).distance : ray.length;
+        int appliedCost = bullet.getPersistentData().getInt(TAG_WALL_F);
+        for (Impact impact : plan.impacts) {
+            if (impact.wall != null) {
+                BlockHitResult entry = impact.wall.span.entry;
+                BlockPos pos = entry.getBlockPos();
                 BlockState state = level.getBlockState(pos);
-                float pierce = remainingPierce(bullet);
-                boolean alreadyPaid = isPaidBlock(bullet, pos);
-                float cost = alreadyPaid ? 0.0F : pierceCost(level, state, pos);
-                if (pierce < 0.0F || cost > pierce + PIERCE_EPSILON) {
-                    if (!hitEntitiesOnSegment(bullet, cursor, clipEnd)) {
-                        return clipEnd;
-                    }
-                    stopOnBlock(bullet, blockHit, cursor, clipEnd);
-                    return blockHit.getLocation();
+                if (state == impact.wall.state) {
+                    state.onProjectileHit(level, state, entry, bullet);
+                    destroyGlassIfNeeded(level, bullet, state, pos);
                 }
-                if (cost > 0.0F) {
-                    pierce -= cost;
-                    if (!setRemainingPierce(bullet, pierce)) {
-                        if (!hitEntitiesOnSegment(bullet, cursor, clipEnd)) {
-                            return clipEnd;
-                        }
-                        stopOnBlock(bullet, blockHit, cursor, clipEnd);
-                        return blockHit.getLocation();
-                    }
+            } else if (impact.target.getEntity().isAlive()) {
+                if (appliedCost != impact.cost) {
+                    bullet.setShotDamageMultiplier(initialMultiplier * (1.0F - (float) impact.cost / divisor));
+                    appliedCost = impact.cost;
                 }
-                destroyGlassIfNeeded(level, bullet, state, pos);
-                markPaidBlock(bullet, pos);
-                if (pierce <= PIERCE_EPSILON) {
-                    if (!hitEntitiesOnSegment(bullet, cursor, clipEnd)) {
-                        return clipEnd;
-                    }
-                    stopOnBlock(bullet, blockHit, cursor, clipEnd);
-                    return blockHit.getLocation();
-                }
-                if (cost > 0.0F && !applyWallDamage(bullet, Math.round(cost))) {
-                    return cursor;
-                }
+                invokeOnHitEntity(bullet, impact.target, ray.start, path.limit);
             }
-            if (!hitEntitiesOnSegment(bullet, cursor, clipEnd)) {
-                return clipEnd;
+            if (bullet.isRemoved()) {
+                stopped = true;
+                stop = impact.distance;
+                break;
             }
-            if (blockHit.getType() == HitResult.Type.MISS) {
-                clearPaidBlock(bullet);
-                return null;
-            }
-            cursor = exitPoint(level, blockHit, bullet.getDeltaMovement());
         }
-        bullet.discard();
-        return cursor;
-    }
-
-    /**
-     * 双 bool：上次采样、当前采样是否在挡弹碰撞里。false→true 为进入，true→false 为离开。
-     * 真实停弹的那一面由原生 onHitBlock 播放，跳过重复特效。
-     */
-    private static void scanHitEffects(
-            ServerLevel level,
-            EntityKineticBullet bullet,
-            Vec3 start,
-            Vec3 end,
-            Vec3 stopHit) {
-        Vec3 delta = end.subtract(start);
-        double length = delta.length();
-        if (length < MIN_ADVANCE) {
+        emitSurfaces(level, bullet, path.spans, stop, stopped);
+        if (stopped) {
+            if (!bullet.isRemoved()) {
+                bullet.discard();
+            }
             return;
         }
-        Vec3 dir = delta.scale(1.0D / length);
-        boolean lastColliding = isBlocking(level, start);
-        Vec3 lastPoint = start;
-        int steps = Math.min(MAX_EFFECT_STEPS, Math.max(1, (int) Math.ceil(length / EFFECT_STEP)));
-        for (int i = 1; i <= steps; i++) {
-            double traveled = Math.min(length, i * EFFECT_STEP);
-            Vec3 point = i == steps ? end : start.add(dir.scale(traveled));
-            boolean colliding = isBlocking(level, point);
-            if (colliding != lastColliding) {
-                boolean entering = colliding;
-                if (!(stopHit != null
-                        && entering
-                        && point.distanceToSqr(stopHit) <= MIN_EFFECT_DISTANCE * MIN_EFFECT_DISTANCE)) {
-                    emitHitEffect(level, bullet, lastPoint, point, entering);
+        if (appliedCost != plan.cumulativeCost) {
+            bullet.setShotDamageMultiplier(initialMultiplier * (1.0F - (float) plan.cumulativeCost / divisor));
+        }
+        bullet.getPersistentData().putInt(TAG_WALL_F, plan.cumulativeCost);
+        if (!setRemainingPierce(bullet, plan.remaining)) {
+            bullet.discard();
+        }
+    }
+
+    // Merge touching boxes for visuals only. Every entered block still has its own cost.
+    private static void emitSurfaces(ServerLevel level, EntityKineticBullet bullet, List<Span> spans,
+                                     double stop, boolean stopped) {
+        Span outer = null;
+        for (Span span : spans) {
+            if (span.begin > stop + EPSILON) {
+                break;
+            }
+            if (outer == null || span.begin > outer.finish + EPSILON) {
+                if (outer != null && outer.finish > EPSILON) {
+                    applyHitEffectsWithoutDiscard(level, bullet, outer.exit);
+                }
+                if (span.begin >= -EPSILON && (stopped || span.begin < stop - EPSILON)) {
+                    applyHitEffectsWithoutDiscard(level, bullet, span.entry);
                 }
             }
-            lastColliding = colliding;
-            lastPoint = point;
-        }
-    }
-
-    private static void emitHitEffect(
-            ServerLevel level,
-            EntityKineticBullet bullet,
-            Vec3 from,
-            Vec3 to,
-            boolean entering) {
-        Vec3 hitVec = entering ? to : from;
-        if (!canEmitEffect(bullet, hitVec)) {
-            return;
-        }
-        BlockPos blockPos = BlockPos.containing(entering ? to : from);
-        BlockState state = level.getBlockState(blockPos);
-        if (state.isAir() || isNativePassthrough(state) || canDestroyGlass(level, state, blockPos)) {
-            BlockPos fallback = BlockPos.containing(entering ? from : to);
-            BlockState fallbackState = level.getBlockState(fallback);
-            if (fallbackState.isAir()
-                    || isNativePassthrough(fallbackState)
-                    || canDestroyGlass(level, fallbackState, fallback)) {
-                return;
+            if (outer == null || span.finish > outer.finish) {
+                outer = span;
             }
-            blockPos = fallback;
         }
-        Direction face = faceDirection(from, to, entering);
-        BlockHitResult hit = new BlockHitResult(hitVec, face, blockPos, false);
-        applyHitEffectsWithoutDiscard(level, bullet, hit);
-        rememberEffect(bullet, hitVec);
-    }
-
-    private static boolean canEmitEffect(EntityKineticBullet bullet, Vec3 hitVec) {
-        CompoundTag data = bullet.getPersistentData();
-        if (!data.contains(TAG_LAST_EFFECT)) {
-            return true;
+        if (outer != null && outer.finish > EPSILON && (outer.finish < stop - EPSILON
+                || (!stopped && outer.finish <= stop + EPSILON))) {
+            applyHitEffectsWithoutDiscard(level, bullet, outer.exit);
         }
-        CompoundTag last = data.getCompound(TAG_LAST_EFFECT);
-        Vec3 lastVec = new Vec3(last.getDouble("X"), last.getDouble("Y"), last.getDouble("Z"));
-        return lastVec.distanceToSqr(hitVec) >= MIN_EFFECT_DISTANCE * MIN_EFFECT_DISTANCE;
-    }
-
-    private static void rememberEffect(EntityKineticBullet bullet, Vec3 hitVec) {
-        CompoundTag last = new CompoundTag();
-        last.putDouble("X", hitVec.x);
-        last.putDouble("Y", hitVec.y);
-        last.putDouble("Z", hitVec.z);
-        bullet.getPersistentData().put(TAG_LAST_EFFECT, last);
-    }
-
-    private static Direction faceDirection(Vec3 from, Vec3 to, boolean entering) {
-        Vec3 outward = entering ? from.subtract(to) : to.subtract(from);
-        if (outward.lengthSqr() < 1.0E-12D) {
-            return Direction.UP;
-        }
-        return Direction.getNearest(outward.x, outward.y, outward.z);
     }
 
     private static void applyHitEffectsWithoutDiscard(
@@ -420,9 +414,8 @@ public final class PenetrableGunSkillEvents {
         Vec3 hitVec = hit.getLocation();
         BlockPos pos = hit.getBlockPos();
         try {
-            if (projectileOnHitBlockMethod != null) {
-                projectileOnHitBlockMethod.invoke(bullet, hit);
-            }
+            Vec3 smoke = hitVec.add(Vec3.atLowerCornerOf(hit.getDirection().getNormal()).scale(0.06D));
+            level.sendParticles(ParticleTypes.SMOKE, smoke.x, smoke.y, smoke.z, 4, 0.04, 0.04, 0.04, 0.02);
             boolean igniteEntity =
                     igniteEntityField != null && igniteEntityField.getBoolean(bullet);
             boolean igniteBlock = igniteBlockField != null && igniteBlockField.getBoolean(bullet);
@@ -467,65 +460,6 @@ public final class PenetrableGunSkillEvents {
         }
     }
 
-    private static boolean isBlocking(Level level, Vec3 point) {
-        BlockPos pos = BlockPos.containing(point);
-        BlockState state = level.getBlockState(pos);
-        if (state.isAir() || isNativePassthrough(state) || canDestroyGlass(level, state, pos)) {
-            return false;
-        }
-        VoxelShape shape = state.getCollisionShape(level, pos);
-        if (shape.isEmpty()) {
-            return false;
-        }
-        return insideShape(shape, pos, point);
-    }
-
-    /** @return false if the bullet was discarded after an entity hit */
-    private static boolean hitEntitiesOnSegment(EntityKineticBullet bullet, Vec3 start, Vec3 end) {
-        float pierce = remainingPierce(bullet);
-        if (pierce < 0.0F) {
-            return false;
-        }
-        List<EntityKineticBullet.EntityResult> hits;
-        if (pierce <= 1.0F + PIERCE_EPSILON) {
-            EntityKineticBullet.EntityResult closest = EntityUtil.findEntityOnPath(bullet, start, end);
-            hits = closest == null ? List.of() : List.of(closest);
-        } else {
-            hits = new ArrayList<>(EntityUtil.findEntitiesOnPath(bullet, start, end));
-            hits.sort(Comparator.comparingDouble(result -> result.getHitPos().distanceToSqr(start)));
-        }
-        for (EntityKineticBullet.EntityResult result : hits) {
-            invokeOnHitEntity(bullet, result, start, end);
-            pierce = remainingPierce(bullet) - 1.0F;
-            if (!setRemainingPierce(bullet, pierce) || pierce < 1.0F - PIERCE_EPSILON) {
-                bullet.discard();
-                return false;
-            }
-        }
-        return !bullet.isRemoved();
-    }
-
-    private static void stopOnBlock(
-            EntityKineticBullet bullet, BlockHitResult hit, Vec3 start, Vec3 end) {
-        clearPaidBlock(bullet);
-        if (onHitBlockMethod == null) {
-            bullet.discard();
-            return;
-        }
-        REENTRANT.set(Boolean.TRUE);
-        try {
-            onHitBlockMethod.invoke(bullet, hit, start, end);
-        } catch (ReflectiveOperationException e) {
-            LOGGER.warn(
-                    "[{}] Penetrable gun wall pierce could not invoke onHitBlock",
-                    Tacz_MoreLevel.MOD_ID,
-                    e);
-            bullet.discard();
-        } finally {
-            REENTRANT.set(Boolean.FALSE);
-        }
-    }
-
     private static void invokeOnHitEntity(
             EntityKineticBullet bullet, EntityKineticBullet.EntityResult result, Vec3 start, Vec3 end) {
         if (onHitEntityMethod == null) {
@@ -539,42 +473,6 @@ public final class PenetrableGunSkillEvents {
                     Tacz_MoreLevel.MOD_ID,
                     e);
         }
-    }
-
-    private static BlockHitResult rayTrace(
-            Level level, EntityKineticBullet bullet, Vec3 start, Vec3 end) {
-        return BlockRayTrace.rayTraceBlocks(
-                level,
-                new ClipContext(start, end, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, bullet));
-    }
-
-    private static Vec3 exitPoint(Level level, BlockHitResult hit, Vec3 movement) {
-        Vec3 dir = movement.normalize();
-        if (dir.lengthSqr() < 1.0E-12D) {
-            return hit.getLocation();
-        }
-        BlockPos pos = hit.getBlockPos();
-        VoxelShape shape = level.getBlockState(pos).getCollisionShape(level, pos);
-        Vec3 point = hit.getLocation().add(dir.scale(MIN_ADVANCE));
-        if (shape.isEmpty()) {
-            return point;
-        }
-        for (int i = 0; i < 256; i++) {
-            if (!insideShape(shape, pos, point)) {
-                return point;
-            }
-            point = point.add(dir.scale(MIN_ADVANCE));
-        }
-        return point;
-    }
-
-    private static boolean insideShape(VoxelShape shape, BlockPos pos, Vec3 point) {
-        for (AABB box : shape.toAabbs()) {
-            if (box.move(pos).inflate(1.0E-6D).contains(point)) {
-                return true;
-            }
-        }
-        return false;
     }
 
     private static boolean isNativePassthrough(BlockState state) {
@@ -662,26 +560,6 @@ public final class PenetrableGunSkillEvents {
         data.putInt(TAG_WALL_F, 0);
     }
 
-    /** @return false if damage is gone and the bullet was discarded */
-    private static boolean applyWallDamage(EntityKineticBullet bullet, int cost) {
-        if (cost <= 0 || bullet.isRemoved()) {
-            return !bullet.isRemoved();
-        }
-        lockDamageState(bullet);
-        CompoundTag data = bullet.getPersistentData();
-        int spent = data.getInt(TAG_WALL_F) + cost;
-        data.putInt(TAG_WALL_F, spent);
-        int divisor = Math.max(1, data.getInt(TAG_DAMAGE_DIVISOR));
-        float factor = 1.0F - (float) spent / (float) divisor;
-        float initial = data.getFloat(TAG_SHOT_MULT);
-        bullet.setShotDamageMultiplier(initial * Math.max(factor, 0.0F));
-        if (factor <= PIERCE_EPSILON) {
-            bullet.discard();
-            return false;
-        }
-        return true;
-    }
-
     private static float getShotDamageMultiplier(EntityKineticBullet bullet) {
         if (shotDamageMultiplierField == null) {
             return 1.0F;
@@ -694,16 +572,4 @@ public final class PenetrableGunSkillEvents {
         }
     }
 
-    private static boolean isPaidBlock(EntityKineticBullet bullet, BlockPos pos) {
-        return bullet.getPersistentData().contains(TAG_PAID_BLOCK)
-                && bullet.getPersistentData().getLong(TAG_PAID_BLOCK) == pos.asLong();
-    }
-
-    private static void markPaidBlock(EntityKineticBullet bullet, BlockPos pos) {
-        bullet.getPersistentData().putLong(TAG_PAID_BLOCK, pos.asLong());
-    }
-
-    private static void clearPaidBlock(EntityKineticBullet bullet) {
-        bullet.getPersistentData().remove(TAG_PAID_BLOCK);
-    }
 }
